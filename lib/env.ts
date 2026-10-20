@@ -23,7 +23,6 @@ const envSchema = z.object({
   ADMIN_SESSION_SECRET: z.string().min(32, "ADMIN_SESSION_SECRET must be at least 32 characters"),
 
   // Uploads
-  UPLOAD_DIR: z.string().default("public/uploads"),
   UPLOAD_PUBLIC_PATH: z.string().default("/uploads"),
   UPLOAD_MAX_BYTES: z.coerce.number().int().positive().default(2 * 1024 * 1024),
 });

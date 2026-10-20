@@ -5,7 +5,8 @@ import { OPTION_KEYS } from "@/lib/scoring";
 
 const optionKey = z.enum(OPTION_KEYS);
 const trimmed = z.string().trim();
-const optionalText = trimmed.optional().transform((v) => (v ? v : null));
+// Accepts missing, null or blank and normalises all three to null.
+const optionalText = trimmed.nullish().transform((v) => (v ? v : null));
 const optionalNumber = z.number().finite().nullable().optional();
 
 export const questionInput = z
@@ -98,7 +99,11 @@ export const lessonBlock = z.discriminatedUnion("type", [
     type: z.literal("example"),
     title: optionalText,
     question: trimmed.min(1),
-    steps: z.array(trimmed.min(1)).min(1),
+    // Blank lines from the editor's one-step-per-line box are dropped.
+    steps: z
+      .array(trimmed)
+      .transform((s) => s.filter(Boolean))
+      .pipe(z.array(z.string()).min(1, "Add at least one step")),
     answer: trimmed.min(1),
   }),
   z.object({

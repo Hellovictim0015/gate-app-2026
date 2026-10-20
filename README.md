@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prashn admin + API
 
-## Getting Started
+Backend and admin panel for **Prashn**, the GATE previous-year-papers and prep app.
 
-First, run the development server:
+- **Mobile API** at `/api/v1`. The contract the Flutter app codes against is [docs/api.md](docs/api.md).
+- **Admin panel** at `/admin` (email + password, separate from app users).
+
+Stack: Next.js 16 (App Router, Cache Components), PostgreSQL + Prisma 7, Zod, JWT (jose).
+
+## Setup
+
+1. Copy `.env.example` to `.env` and fill it in (DATABASE_URL, JWT_SECRET, OTP_PEPPER, ADMIN_SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD).
+2. Install, migrate and seed:
 
 ```bash
+npm install
+npx prisma migrate deploy
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open http://localhost:3000/admin and sign in with ADMIN_EMAIL / ADMIN_PASSWORD.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm run admin:create -- you@example.com "a long password" "Your Name"` adds or resets an admin later.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The seed is safe to re-run. It adds all 30 branches, the ME 2027 course with the General Aptitude topics, and **sample** ME papers 2017–2026. Sample questions start with `[Sample]` and are published, so don't seed a production database.
 
-## Learn More
+## OTP in development
 
-To learn more about Next.js, take a look at the following resources:
+No SMS is sent while `SMS_PROVIDER="console"`: the code is printed in the server console (`[otp] +91… → 123456`), and `OTP_DEV_CODE` is also accepted unless `NODE_ENV=production`. To add a real provider, implement `SmsSender` in [lib/otp/sms.ts](lib/otp/sms.ts).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Script | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run lint` / `npm run typecheck` | ESLint / route typegen + `tsc` |
+| `npm run db:migrate` | Create and apply a migration after editing `prisma/schema.prisma` |
+| `npm run db:deploy` | Apply migrations (production) |
+| `npm run db:seed` | Seed sample data |
+| `npm run admin:create` | Create or reset an admin |
 
-## Deploy on Vercel
+## Layout
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Path | |
+|---|---|
+| `app/api/v1/` | Mobile API route handlers |
+| `app/admin/` | Admin panel (login + `(panel)` pages) |
+| `app/api/admin/` | Admin-only upload and import-template endpoints |
+| `app/uploads/[...key]` | Serves uploaded images from `storage/uploads/` |
+| `lib/validation/content.ts` | Zod schemas for questions, MCQs and lesson blocks (used by admin, import and seed) |
+| `lib/admin/` | Admin server actions and bulk import |
+| `prisma/` | Schema, migrations, seed |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Uploaded images are stored on local disk in `storage/uploads/` (git-ignored). On a host without a persistent disk, swap `LocalDiskStorage` in [lib/storage.ts](lib/storage.ts) for S3/R2.

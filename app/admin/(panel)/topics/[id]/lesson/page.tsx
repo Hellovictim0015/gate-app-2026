@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { requireAdmin } from "@/lib/auth/admin";
+import { db } from "@/lib/db";
+import { lessonBlocks, type LessonBlock } from "@/lib/validation/content";
+import { PageShell } from "@/components/admin/page-shell";
+import { PageHeader } from "@/components/admin/ui";
+import { LessonEditor } from "./lesson-editor";
+
+export const metadata: Metadata = { title: "Lesson" };
+
+export default function LessonPage({ params }: PageProps<"/admin/topics/[id]/lesson">) {
+  return (
+    <PageShell>
+      <Lesson params={params} />
+    </PageShell>
+  );
+}
+
+async function Lesson({ params }: { params: PageProps<"/admin/topics/[id]/lesson">["params"] }) {
+  await requireAdmin();
+  const { id } = await params;
+  const topic = await db.topic.findUnique({ where: { id }, include: { lesson: true, subject: true } });
+  if (!topic) notFound();
+
+  // Stored JSON is validated on save; fall back to empty if it was edited outside the admin.
+  const parsed = lessonBlocks.safeParse(topic.lesson?.blocks ?? []);
+  const blocks: LessonBlock[] = parsed.success ? parsed.data : [];
+
+  return (
+    <>
+      <PageHeader
+        back={{ href: `/admin/topics/${id}`, label: topic.name }}
+        eyebrow={`${topic.subject.name} · Lesson`}
+        title={topic.name}
+        description="Blocks appear in the app top to bottom. Use text for concepts, callouts for traps, formula, example and table blocks for the rest."
+      />
+      {!parsed.success && (
+        <p className="mb-4 rounded-xl bg-bad-bg px-3 py-2 text-sm font-semibold text-bad-ink">
+          The stored lesson is not in a valid format, so the editor starts empty. Saving will replace it.
+        </p>
+      )}
+      <LessonEditor topicId={id} topicName={topic.name} subjectName={topic.subject.name} initial={blocks} />
+    </>
+  );
+}

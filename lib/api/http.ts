@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { Prisma } from "@/generated/prisma/client";
 
@@ -53,6 +54,7 @@ export function handle<C>(fn: Handler<C>): Handler<C> {
     try {
       return await fn(req, ctx);
     } catch (err) {
+      unstable_rethrow(err); // let Next's own control-flow errors (prerender bail-out, etc.) through
       return errorResponse(err);
     }
   };

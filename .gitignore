@@ -45,4 +45,4 @@ next-env.d.ts
 /generated/
 
 # local uploads
-/public/uploads/
+/storage/
