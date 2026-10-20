@@ -1,0 +1,291 @@
+// Prashn — GATE PYQ + preparation backend.
+// Connection URL lives in prisma.config.ts (Prisma 7).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── Enums ─────────────────────────
+
+enum QuestionSection {
+  GA
+  CORE
+}
+
+enum QuestionType {
+  MCQ
+  MSQ
+  NAT
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum AttemptKind {
+  PAPER
+  PRACTICE
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+}
+
+// ───────────────────── App users & auth ─────────────────────
+
+model User {
+  id               String   @id @default(cuid())
+  phone            String   @unique // E.164, e.g. +919876543210
+  name             String?
+  selectedBranch   Branch?  @relation(fields: [selectedBranchId], references: [id], onDelete: SetNull)
+  selectedBranchId String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  attempts  Attempt[]
+  bookmarks Bookmark[]
+}
+
+model OtpRequest {
+  id         String    @id @default(cuid())
+  phone      String
+  codeHash   String // sha256(code + OTP_PEPPER); the plain code is never stored
+  expiresAt  DateTime // createdAt + 10 min
+  attempts   Int       @default(0) // wrong guesses; locked at 5
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now()) // resend allowed 30 s after the latest row
+
+  @@index([phone, createdAt])
+}
+
+// Admin panel accounts — separate from app users.
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String // bcrypt
+  createdAt    DateTime @default(now())
+}
+
+// ───────────────────────── PYQ papers ─────────────────────────
+
+model Branch {
+  id       String  @id @default(cuid())
+  code     String  @unique // ME, CE, CS, ...
+  name     String
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+
+  papers  Paper[]
+  courses Course[]
+  users   User[]
+}
+
+model Paper {
+  id             String   @id @default(cuid())
+  branch         Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  branchId       String
+  year           Int
+  session        Int      @default(1) // some years have 2 sets (e.g. CS 2021)
+  totalQuestions Int      @default(65)
+  totalMarks     Int      @default(100)
+  durationMin    Int      @default(180)
+  isPublished    Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  questions Question[]
+  attempts  Attempt[]
+
+  @@unique([branchId, year, session])
+}
+
+model Question {
+  id             String          @id @default(cuid())
+  paper          Paper           @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  paperId        String
+  number         Int // 1–65
+  section        QuestionSection
+  type           QuestionType
+  marks          Int // 1 | 2
+  negativeMarks  Float           @default(0) // 1/3 or 2/3 for MCQ, 0 for MSQ/NAT
+  text           String
+  imageUrl       String?
+  options        String[] // option texts in order A, B, C, D; empty for NAT
+  correctOptions String[] // option keys, e.g. ["B"] or ["A","C"]; empty for NAT
+  natMin         Float?
+  natMax         Float?
+  solution       String?
+  topic          Topic?          @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  topicId        String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  answers   AttemptAnswer[]
+  bookmarks Bookmark[]
+
+  @@unique([paperId, number])
+  @@index([topicId])
+}
+
+// ─────────────────────── Prep course tree ───────────────────────
+
+model Course {
+  id          String   @id @default(cuid())
+  branch      Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  branchId    String
+  examYear    Int // e.g. 2027
+  title       String // "GATE 2027 ME course"
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sections CourseSection[]
+
+  @@unique([branchId, examYear])
+}
+
+model CourseSection {
+  id       String @id @default(cuid())
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  courseId String
+  name     String
+  order    Int    @default(0)
+
+  subjects Subject[]
+
+  @@index([courseId, order])
+}
+
+model Subject {
+  id        String        @id @default(cuid())
+  section   CourseSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  sectionId String
+  name      String
+  order     Int           @default(0)
+
+  topics Topic[]
+
+  @@index([sectionId, order])
+}
+
+model Topic {
+  id          String   @id @default(cuid())
+  subject     Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  subjectId   String
+  name        String
+  group       String? // sub-heading inside the subject, e.g. "Quantitative Aptitude"
+  order       Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  lesson       Lesson?
+  practiceMcqs PracticeMcq[]
+  questions    Question[] // PYQs linked to this topic
+  attempts     Attempt[]
+
+  @@index([subjectId, order])
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  topicId   String   @unique
+  // Ordered array of typed blocks, validated by Zod (lib/validation/lesson.ts):
+  // text | formula | image | table | example | callout
+  blocks    Json     @default("[]")
+  updatedAt DateTime @updatedAt
+}
+
+model PracticeMcq {
+  id            String     @id @default(cuid())
+  topic         Topic      @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  topicId       String
+  difficulty    Difficulty
+  order         Int        @default(0) // position 1–100 within the topic
+  text          String
+  imageUrl      String?
+  options       String[] // A, B, C, D
+  correctOption String // "A" | "B" | "C" | "D"
+  explanation   String
+  tag           String? // concept label for "weak areas", e.g. "Successive % change"
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  answers   AttemptAnswer[]
+  bookmarks Bookmark[]
+
+  @@index([topicId, difficulty, order])
+}
+
+// ─────────────────────── Attempts & bookmarks ───────────────────────
+
+// PAPER: one row per full-paper submission.
+// PRACTICE: one open row per (user, topic) that answers are upserted into.
+model Attempt {
+  id           String        @id @default(cuid())
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+  kind         AttemptKind
+  status       AttemptStatus @default(IN_PROGRESS)
+  paper        Paper?        @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  paperId      String?
+  topic        Topic?        @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  topicId      String?
+  score        Float         @default(0)
+  maxScore     Float         @default(0)
+  correctCount Int           @default(0)
+  wrongCount   Int           @default(0)
+  skippedCount Int           @default(0)
+  timeTakenSec Int           @default(0)
+  startedAt    DateTime      @default(now())
+  submittedAt  DateTime?
+
+  answers AttemptAnswer[]
+
+  @@index([userId, kind, startedAt])
+  @@index([userId, topicId])
+}
+
+model AttemptAnswer {
+  id              String       @id @default(cuid())
+  attempt         Attempt      @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  attemptId       String
+  question        Question?    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId      String?
+  practiceMcq     PracticeMcq? @relation(fields: [practiceMcqId], references: [id], onDelete: Cascade)
+  practiceMcqId   String?
+  selectedOptions String[]
+  natValue        Float?
+  isCorrect       Boolean? // null = skipped
+  marksAwarded    Float        @default(0)
+  timeTakenSec    Int?
+  answeredAt      DateTime     @default(now())
+
+  @@unique([attemptId, questionId])
+  @@unique([attemptId, practiceMcqId])
+}
+
+model Bookmark {
+  id            String       @id @default(cuid())
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String
+  question      Question?    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionId    String?
+  practiceMcq   PracticeMcq? @relation(fields: [practiceMcqId], references: [id], onDelete: Cascade)
+  practiceMcqId String?
+  createdAt     DateTime     @default(now())
+
+  @@unique([userId, questionId])
+  @@unique([userId, practiceMcqId])
+  @@index([userId, createdAt])
+}
