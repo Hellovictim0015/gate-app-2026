@@ -11,6 +11,7 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:branches": "tsx scripts/branches.ts",
     "db:papers": "tsx scripts/papers.ts",
+    "db:courses": "tsx scripts/courses.ts",
     "db:seed": "tsx scripts/seed.ts",
     "admin:create": "tsx scripts/create-admin.ts"
   },

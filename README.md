@@ -38,6 +38,7 @@ No SMS is sent while `SMS_PROVIDER="console"`: the code is printed in the server
 | `npm run db:migrate` | Create the database if needed and apply new `db/migrations/*.sql` files |
 | `npm run db:branches` | Add all GATE papers as branches (official names and order); safe to re-run |
 | `npm run db:papers` | Create draft paper slots for 2022–2026 for every branch (two-session years get morning + afternoon); skips existing |
+| `npm run db:courses` | Create a draft GATE 2027 course per paper from the official syllabus (`db/data/gate2027-syllabus.json`): General Aptitude, then sections → subjects → topics; skips branches that have one |
 | `npm run db:seed` | Seed sample data |
 | `npm run admin:create` | Create or reset an admin |
 

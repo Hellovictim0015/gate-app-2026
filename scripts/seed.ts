@@ -10,6 +10,7 @@ import type { RowDataPacket } from "mysql2/promise";
 import { lessonBlocks, practiceMcqInput, questionInput } from "../lib/validation/content";
 import { connect, newId } from "./script-db";
 import { BRANCHES, upsertBranches } from "./branch-list";
+import { GA_TOPICS } from "./ga-topics";
 
 const pool = connect();
 
@@ -37,31 +38,6 @@ const ME_SECTIONS: { name: string; subjects: string[] }[] = [
       "Inventory Control",
       "Operations Research",
     ],
-  },
-];
-
-// General Aptitude topics (screens/07_subject.html).
-const GA_TOPICS: { group: string; topics: string[] }[] = [
-  {
-    group: "Verbal Aptitude",
-    topics: ["Grammar & sentence completion", "Vocabulary: words, idioms, phrases", "Reading comprehension", "Narrative sequencing"],
-  },
-  {
-    group: "Quantitative Aptitude",
-    topics: [
-      "Data interpretation: graphs & tables",
-      "Ratios & percentages",
-      "Powers, exponents & logarithms",
-      "Permutations & combinations",
-      "Series",
-      "Mensuration & geometry",
-      "Statistics & probability",
-    ],
-  },
-  { group: "Analytical Aptitude", topics: ["Deduction & induction", "Analogy", "Numerical relations & reasoning"] },
-  {
-    group: "Spatial Aptitude",
-    topics: ["Transformations: rotate, mirror, scale", "Assembling & grouping shapes", "Paper folding, cutting & patterns"],
   },
 ];
 
