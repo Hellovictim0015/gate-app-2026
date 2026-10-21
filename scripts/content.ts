@@ -12,6 +12,8 @@ import { GA_REASONING } from "./content/ga-reasoning";
 import { GA_VERBAL } from "./content/ga-verbal";
 import { ME_DESIGN } from "./content/me-design";
 import { ME_FLUIDS } from "./content/me-fluids";
+import { ME_INDUSTRIAL } from "./content/me-industrial";
+import { ME_MANUFACTURING } from "./content/me-manufacturing";
 import { ME_MATH } from "./content/me-math";
 import { ME_MECHANICS } from "./content/me-mechanics";
 import { ME_THERMAL } from "./content/me-thermal";
@@ -28,7 +30,15 @@ interface ContentSet {
 
 const CONTENT: ContentSet[] = [
   { branches: "ALL", subject: "General Aptitude", topics: { ...GA_VERBAL, ...GA_QUANT, ...GA_REASONING } },
-  ...Object.entries({ ...ME_MATH, ...ME_MECHANICS, ...ME_DESIGN, ...ME_FLUIDS, ...ME_THERMAL }).map(
+  ...Object.entries({
+      ...ME_MATH,
+      ...ME_MECHANICS,
+      ...ME_DESIGN,
+      ...ME_FLUIDS,
+      ...ME_THERMAL,
+      ...ME_MANUFACTURING,
+      ...ME_INDUSTRIAL,
+    }).map(
     ([subject, topics]): ContentSet => ({ branches: ["ME"], subject, topics }),
   ),
 ];
