@@ -10,7 +10,9 @@ import { lessonBlocks, practiceMcqInput } from "../lib/validation/content";
 import { GA_QUANT } from "./content/ga-quant";
 import { GA_REASONING } from "./content/ga-reasoning";
 import { GA_VERBAL } from "./content/ga-verbal";
+import { ME_DESIGN } from "./content/me-design";
 import { ME_MATH } from "./content/me-math";
+import { ME_MECHANICS } from "./content/me-mechanics";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -24,7 +26,9 @@ interface ContentSet {
 
 const CONTENT: ContentSet[] = [
   { branches: "ALL", subject: "General Aptitude", topics: { ...GA_VERBAL, ...GA_QUANT, ...GA_REASONING } },
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["ME"], subject, topics })),
+  ...Object.entries({ ...ME_MATH, ...ME_MECHANICS, ...ME_DESIGN }).map(
+    ([subject, topics]): ContentSet => ({ branches: ["ME"], subject, topics }),
+  ),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
