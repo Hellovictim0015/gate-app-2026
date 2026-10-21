@@ -9,7 +9,7 @@ Stack: Next.js 16 (App Router, Cache Components), MySQL 8 with plain SQL (mysql2
 
 ## Setup
 
-1. Copy `.env.example` to `.env` and fill it in (DATABASE_URL, JWT_SECRET, OTP_PEPPER, ADMIN_SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD).
+1. Copy `.env.example` to `.env` and fill it in (DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET, OTP_PEPPER, ADMIN_SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD).
 2. Install, migrate and seed:
 
 ```bash

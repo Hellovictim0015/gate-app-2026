@@ -1,7 +1,7 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import mysql, { type Pool, type PoolConnection, type ResultSetHeader } from "mysql2/promise";
-import { env } from "./env";
+import { dbConfig, migrate } from "@/db/setup";
 
 // Plain MySQL through mysql2: no ORM. Every query is written by hand with `?` placeholders,
 // which mysql2 escapes (arrays expand for `IN (?)`, objects for `SET ?`).
@@ -19,12 +19,17 @@ export interface Queryable {
   exec(sql: string, params?: Params): Promise<ResultSetHeader>;
 }
 
-const globalForDb = globalThis as unknown as { mysqlPool?: Pool };
+const globalForDb = globalThis as unknown as { mysqlPool?: Pool; dbReady?: Promise<void> };
 
 function pool(): Pool {
   if (!globalForDb.mysqlPool) {
+    const c = dbConfig();
     const p = mysql.createPool({
-      uri: env().DATABASE_URL,
+      host: c.host,
+      port: c.port,
+      user: c.user,
+      password: c.password,
+      database: c.database,
       connectionLimit: 10,
       timezone: "Z", // store and read DATETIME as UTC
       supportBigNumbers: true,
@@ -48,6 +53,23 @@ function pool(): Pool {
   return globalForDb.mysqlPool;
 }
 
+/**
+ * Creates the database and tables (and the first admin) once per server process, before the first query.
+ * A failure is not cached, so fixing .env and reloading retries it.
+ */
+function ready(): Promise<void> {
+  globalForDb.dbReady ??= migrate(dbConfig()).then(
+    (applied) => {
+      if (applied.length) console.log(`[db] applied ${applied.join(", ")}`);
+    },
+    (err) => {
+      globalForDb.dbReady = undefined;
+      throw err;
+    },
+  );
+  return globalForDb.dbReady;
+}
+
 function wrap(runner: Pool | PoolConnection): Queryable {
   return {
     async query<T>(sql: string, params?: Params) {
@@ -65,15 +87,16 @@ function wrap(runner: Pool | PoolConnection): Queryable {
   };
 }
 
-/** Pool-backed queries. Created on first use, so importing this module never needs DATABASE_URL. */
+/** Pool-backed queries. Created on first use, so importing this module never needs the DB settings. */
 export const db: Queryable = {
-  query: (sql, params) => wrap(pool()).query(sql, params),
-  one: (sql, params) => wrap(pool()).one(sql, params),
-  exec: (sql, params) => wrap(pool()).exec(sql, params),
+  query: async (sql, params) => (await ready(), wrap(pool()).query(sql, params)),
+  one: async (sql, params) => (await ready(), wrap(pool()).one(sql, params)),
+  exec: async (sql, params) => (await ready(), wrap(pool()).exec(sql, params)),
 };
 
 /** Runs `fn` in one transaction; rolls back if it throws. */
 export async function transaction<T>(fn: (tx: Queryable) => Promise<T>): Promise<T> {
+  await ready();
   const conn = await pool().getConnection();
   try {
     await conn.beginTransaction();

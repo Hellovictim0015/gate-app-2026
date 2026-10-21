@@ -11,8 +11,8 @@ async function main() {
   const email = (emailArg ?? process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
   const password = passwordArg ?? process.env.ADMIN_PASSWORD ?? "";
   const name = nameArg ?? "Admin";
-  if (!email || password.length < 10) {
-    console.error("Usage: npm run admin:create -- <email> <password (10+ chars)> [name]");
+  if (!email || password.length < 8) {
+    console.error("Usage: npm run admin:create -- <email> <password (8+ chars)> [name]");
     process.exit(1);
   }
 

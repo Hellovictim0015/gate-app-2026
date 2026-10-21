@@ -2,11 +2,10 @@
 import "dotenv/config";
 import { randomBytes } from "node:crypto";
 import mysql from "mysql2/promise";
+import { dbConfig } from "../db/setup";
 
 export function connect() {
-  const uri = process.env.DATABASE_URL;
-  if (!uri) throw new Error("DATABASE_URL is not set (see .env.example)");
-  const pool = mysql.createPool({ uri, connectionLimit: 2, timezone: "Z", decimalNumbers: true });
+  const pool = mysql.createPool({ ...dbConfig(), connectionLimit: 2, timezone: "Z", decimalNumbers: true });
   // Same as lib/db.ts: CURRENT_TIMESTAMP defaults must be written in UTC.
   pool.on("connection", (conn) => {
     conn.query("SET time_zone = '+00:00'");
