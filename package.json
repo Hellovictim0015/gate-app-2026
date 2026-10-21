@@ -12,6 +12,7 @@
     "db:branches": "tsx scripts/branches.ts",
     "db:papers": "tsx scripts/papers.ts",
     "db:courses": "tsx scripts/courses.ts",
+    "db:rebuild-course": "tsx scripts/rebuild-course.ts",
     "db:content": "tsx scripts/content.ts",
     "db:seed": "tsx scripts/seed.ts",
     "admin:create": "tsx scripts/create-admin.ts"

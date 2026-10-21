@@ -5565,60 +5565,63 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Matrix algebra, systems of linear equations, eigen values and eigen vectors"
+       "Matrix algebra",
+       "Systems of linear equations",
+       "Eigenvalues and eigenvectors"
       ]
      },
      {
       "name": "Calculus",
       "topics": [
-       "Functions of single variable, limit, continuity and differentiability, mean value theorems, indeterminate forms",
-       "Evaluation of definite and improper integrals",
+       "Limits, continuity and differentiability",
+       "Mean value theorems and indeterminate forms",
+       "Definite and improper integrals",
        "Double and triple integrals",
-       "Partial derivatives, total derivative, Taylor series (in one and two variables), maxima and minima, Fourier series",
-       "Gradient",
-       "Divergence and curl",
-       "Vector identities",
+       "Partial and total derivatives",
+       "Taylor series (one and two variables)",
+       "Maxima and minima",
+       "Fourier series",
+       "Gradient, divergence and curl; vector identities",
        "Directional derivatives",
-       "Line",
-       "Surface and volume integrals",
-       "Applications of Gauss",
-       "Stokes and Green’s theorems"
+       "Line, surface and volume integrals",
+       "Gauss, Stokes and Green's theorems"
       ]
      },
      {
       "name": "Differential Equations",
       "topics": [
        "First order equations (linear and nonlinear)",
-       "Higher order linear differential equations with constant coefficients",
-       "Euler-Cauchy equation",
+       "Higher order linear equations with constant coefficients",
+       "Euler–Cauchy equation",
        "Initial and boundary value problems",
        "Laplace transforms",
-       "Solutions of heat, wave and Laplace's equations"
+       "Heat, wave and Laplace's equations"
       ]
      },
      {
       "name": "Complex Variables",
       "topics": [
        "Analytic functions",
-       "Cauchy-Riemann equations",
-       "Cauchy’s integral theorem and contour integral formula",
+       "Cauchy–Riemann equations",
+       "Cauchy's integral theorem and integral formula",
        "Taylor and Laurent series"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Definitions of probability, sampling theorems, conditional probability",
+       "Probability, sampling theorems and conditional probability",
        "Mean, median, mode and standard deviation",
-       "Random variables, binomial, Poisson and normal distributions"
+       "Random variables",
+       "Binomial, Poisson and normal distributions"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Numerical solutions of linear and non-linear algebraic equations",
-       "Integration by trapezoidal and Simpson’s rules",
-       "Single and multi-step methods for ordinary differential equations"
+       "Solving linear and non-linear algebraic equations",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs"
       ]
      }
     ]
@@ -5671,11 +5674,12 @@
      {
       "name": "Vibrations",
       "topics": [
-       "Free and forced vibration of linear systems with single and two degrees of freedom, damping estimation and effects",
-       "Vibration isolation, transmissibility ratio",
+       "Free and forced vibration (single and two degrees of freedom)",
+       "Damping estimation and effects",
+       "Vibration isolation and transmissibility",
        "Resonance",
        "Critical speeds of shafts",
-       "Control system, PID controller, transfer function"
+       "Control systems: PID controller, transfer function"
       ]
      },
      {
@@ -5684,8 +5688,11 @@
        "Design for static and dynamic loading",
        "Failure theories",
        "Fatigue strength and the S-N diagram",
-       "Principles and design of machine elements such as bolted, riveted and welded joints",
-       "Shafts, gears, belt drives, rolling and sliding contact bearings, brakes and clutches, springs"
+       "Bolted, riveted and welded joints",
+       "Shafts",
+       "Gears and belt drives",
+       "Rolling and sliding contact bearings",
+       "Brakes, clutches and springs"
       ]
      }
     ]
@@ -5701,11 +5708,14 @@
        "Control-volume analysis of mass, momentum and energy",
        "Fluid acceleration",
        "Differential equations of continuity and momentum",
-       "Concept of velocity potential",
-       "Bernoulli’s equation",
+       "Velocity potential",
+       "Bernoulli's equation",
        "Dimensional analysis",
-       "Viscous flow of incompressible fluids, boundary layer, elementary turbulent flow, flow through pipes, head losses in pipes, bends and fittings",
-       "One dimensional high speed compressible fluid flow",
+       "Viscous flow of incompressible fluids",
+       "Boundary layer",
+       "Elementary turbulent flow",
+       "Flow through pipes and head losses in pipes, bends and fittings",
+       "One-dimensional compressible flow",
        "Flow through converging and converging-diverging nozzles"
       ]
      },
@@ -5713,48 +5723,63 @@
       "name": "Heat Transfer",
       "topics": [
        "Modes of heat transfer",
-       "One dimensional heat conduction, resistance concept and electrical analogy, heat transfer through fins",
+       "One-dimensional conduction and the electrical analogy",
+       "Heat transfer through fins",
        "Unsteady heat conduction",
        "Lumped parameter system",
        "Thermal boundary layer",
-       "Dimensionless parameters in free and forced convective heat transfer",
-       "Heat transfer correlations for flow over flat plates and through pipes",
+       "Dimensionless numbers in free and forced convection",
+       "Correlations for flow over flat plates and through pipes",
        "Boiling and condensation",
        "Effect of turbulence",
-       "Heat exchanger performance, LMTD and NTU methods",
-       "Radiative heat transfer, Stefan- Boltzmann law, Wien's displacement law, black and grey surfaces, view factors, radiation network analysis"
+       "Heat exchangers: LMTD and NTU methods",
+       "Radiation: Stefan–Boltzmann and Wien's laws, black and grey surfaces",
+       "View factors and radiation network analysis"
       ]
      },
      {
       "name": "Thermodynamics",
       "topics": [
        "Thermodynamic systems and processes",
-       "Properties of pure substances, behaviour of ideal and real gases",
-       "Zeroth, first and second laws of thermodynamics, calculation of work, heat, energy changes and entropy changes in various processes",
-       "Application of first and second laws for analysis of closed and open systems",
-       "Thermodynamic property charts and tables, availability and irreversibility",
+       "Properties of pure substances",
+       "Ideal and real gases",
+       "Zeroth and first laws",
+       "Second law and entropy",
+       "Analysis of closed and open systems",
+       "Property charts and tables",
+       "Availability and irreversibility",
        "Thermodynamic relations"
       ]
      },
      {
-      "name": "Applications",
+      "name": "Power Engineering",
       "topics": [
-       "Power Engineering: vapour and gas power cycles, concepts of regeneration and reheat",
-       "I.C"
+       "Vapour power cycles",
+       "Gas power cycles",
+       "Regeneration and reheat"
       ]
      },
      {
-      "name": "Engines",
+      "name": "I.C. Engines",
       "topics": [
        "Air-standard Otto, Diesel and dual cycles",
-       "Basics of Combustion: Air- Fuel Ratio, Equivalence Ratio",
-       "Refrigeration and air-conditioning: Vapour and gas refrigeration and heat pump cycles",
+       "Basics of combustion: air–fuel ratio and equivalence ratio"
+      ]
+     },
+     {
+      "name": "Refrigeration and Air-conditioning",
+      "topics": [
+       "Vapour and gas refrigeration and heat pump cycles",
        "Properties of moist air",
-       "Psychrometric chart",
-       "Basic psychrometric processes",
-       "Turbomachinery: Impulse and reaction principles",
+       "Psychrometric chart and basic psychrometric processes"
+      ]
+     },
+     {
+      "name": "Turbomachinery",
+      "topics": [
+       "Impulse and reaction principles",
        "Velocity diagrams",
-       "Pelton-wheel",
+       "Pelton wheel",
        "Francis and Kaplan turbines",
        "Steam and gas turbines",
        "Air and gas compressors",
@@ -5852,7 +5877,11 @@
      {
       "name": "Operations Research",
       "topics": [
-       "Linear programming, Simplex method, Transportation, Assignment, Network flow models, Simple queuing models, PERT and CPM"
+       "Linear programming and the simplex method",
+       "Transportation and assignment problems",
+       "Network flow models",
+       "Simple queuing models",
+       "PERT and CPM"
       ]
      }
     ]
