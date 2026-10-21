@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
 import type { Paper, Topic } from "@/lib/db-types";
+import { paperLabel } from "@/lib/shifts";
 import { PageShell } from "@/components/admin/page-shell";
 import { PageHeader } from "@/components/admin/ui";
 import { Importer } from "./importer";
@@ -24,7 +25,7 @@ async function Import({ searchParams }: { searchParams: PageProps<"/admin/import
       `SELECT p.*, b.code AS branchCode, b.name AS branchName,
               (SELECT COUNT(*) FROM questions q WHERE q.paperId = p.id) AS questionCount
          FROM papers p JOIN branches b ON b.id = p.branchId
-        ORDER BY b.\`order\`, p.year DESC, p.session`,
+        ORDER BY b.\`order\`, p.year DESC, p.shift`,
     ),
     db.query<Topic & { branchCode: string; examYear: number; subjectName: string; mcqCount: number }>(
       `SELECT t.*, b.code AS branchCode, c.examYear, su.name AS subjectName,
@@ -54,7 +55,7 @@ async function Import({ searchParams }: { searchParams: PageProps<"/admin/import
         papers={papers.map((p) => ({
           id: p.id,
           group: `${p.branchCode} · ${p.branchName}`,
-          label: `${p.branchCode} ${p.year}${p.session > 1 ? ` set ${p.session}` : ""} (${p.questionCount}/${p.totalQuestions})`,
+          label: `${paperLabel(p.branchCode, p.year, p.shift)} (${p.questionCount}/${p.totalQuestions})`,
         }))}
         topics={topics.map((t) => ({
           id: t.id,

@@ -1,3 +1,4 @@
+import type { PaperShift } from "@/lib/shifts";
 import { requireUser } from "@/lib/auth/app-auth";
 import { db } from "@/lib/db";
 import type { Attempt, AttemptAnswer, PracticeMcq, Question } from "@/lib/db-types";
@@ -7,7 +8,7 @@ import { round2 } from "@/lib/scoring";
 
 type AttemptRow = Attempt & {
   paperYear: number | null;
-  paperSession: number | null;
+  paperShift: PaperShift | null;
   branchCode: string | null;
   topicName: string | null;
 };
@@ -15,7 +16,7 @@ type AttemptRow = Attempt & {
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/attempts/[id]/result">) => {
   const user = await requireUser(req);
   const attempt = await db.one<AttemptRow>(
-    `SELECT a.*, p.year AS paperYear, p.session AS paperSession, b.code AS branchCode, t.name AS topicName
+    `SELECT a.*, p.year AS paperYear, p.shift AS paperShift, b.code AS branchCode, t.name AS topicName
        FROM attempts a
        LEFT JOIN papers p ON p.id = a.paperId
        LEFT JOIN branches b ON b.id = p.branchId
@@ -38,7 +39,7 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/attempts/[id]/r
     startedAt: attempt.startedAt,
     submittedAt: attempt.submittedAt,
     paper: attempt.paperId
-      ? { id: attempt.paperId, branchCode: attempt.branchCode, year: attempt.paperYear, session: attempt.paperSession }
+      ? { id: attempt.paperId, branchCode: attempt.branchCode, year: attempt.paperYear, shift: attempt.paperShift }
       : null,
     topic: attempt.topicId ? { id: attempt.topicId, name: attempt.topicName } : null,
   };

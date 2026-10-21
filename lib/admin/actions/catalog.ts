@@ -7,6 +7,7 @@ import { requireAdmin } from "@/lib/auth/admin";
 import { db, newId } from "@/lib/db";
 import type { Paper } from "@/lib/db-types";
 import { ActionError, type ActionState, bool, num, runAction, str } from "@/lib/admin/action-state";
+import { PAPER_SHIFTS, SHIFT_NAMES } from "@/lib/shifts";
 
 // ───────────── Branches ─────────────
 
@@ -63,7 +64,7 @@ export async function deleteBranch(fd: FormData) {
 const paperSchema = z.object({
   branchId: z.string().min(1, "Choose a branch"),
   year: z.number().int().min(1990, "Year looks wrong").max(2100, "Year looks wrong"),
-  session: z.number().int().min(1).max(9).default(1),
+  shift: z.enum(PAPER_SHIFTS, { message: "Choose a shift" }),
   totalQuestions: z.number().int().min(1).max(200).default(65),
   totalMarks: z.number().int().min(1).max(1000).default(100),
   durationMin: z.number().int().min(1).max(600).default(180),
@@ -73,23 +74,40 @@ const readPaper = (fd: FormData) =>
   paperSchema.parse({
     branchId: str(fd, "branchId"),
     year: num(fd, "year"),
-    session: num(fd, "session"),
+    shift: str(fd, "shift") || "FULL",
     totalQuestions: num(fd, "totalQuestions"),
     totalMarks: num(fd, "totalMarks"),
     durationMin: num(fd, "durationMin"),
   });
+
+/**
+ * A branch's year has either one single-shift paper, or a morning and an afternoon paper.
+ * `exceptId` is the paper being edited.
+ */
+async function checkShift(data: z.infer<typeof paperSchema>, exceptId = "") {
+  const others = await db.query<Pick<Paper, "shift">>(
+    "SELECT shift FROM papers WHERE branchId = ? AND year = ? AND id <> ?",
+    [data.branchId, data.year, exceptId],
+  );
+  if (others.some((p) => p.shift === data.shift)) {
+    throw new ActionError(
+      data.shift === "FULL" ? `${data.year} already has a paper` : `${data.year} already has a ${SHIFT_NAMES[data.shift].toLowerCase()} paper`,
+    );
+  }
+  if (data.shift === "FULL" && others.length) {
+    throw new ActionError(`${data.year} has morning/afternoon papers. Pick Morning or Afternoon`);
+  }
+  if (data.shift !== "FULL" && others.some((p) => p.shift === "FULL")) {
+    throw new ActionError(`${data.year} has a single-shift paper. Edit it to Morning or Afternoon first`);
+  }
+}
 
 export async function createPaper(_: ActionState, fd: FormData): Promise<ActionState> {
   let id = "";
   const result = await runAction(async () => {
     await requireAdmin();
     const data = readPaper(fd);
-    const exists = await db.one<Paper>("SELECT id FROM papers WHERE branchId = ? AND year = ? AND session = ?", [
-      data.branchId,
-      data.year,
-      data.session,
-    ]);
-    if (exists) throw new ActionError("That paper already exists");
+    await checkShift(data);
     id = newId();
     await db.exec("INSERT INTO papers SET ?", [{ id, ...data }]);
   });
@@ -101,7 +119,9 @@ export async function updatePaper(_: ActionState, fd: FormData): Promise<ActionS
   return runAction(async () => {
     await requireAdmin();
     const id = z.string().min(1).parse(fd.get("id"));
-    await db.exec("UPDATE papers SET ? WHERE id = ?", [readPaper(fd), id]);
+    const data = readPaper(fd);
+    await checkShift(data, id);
+    await db.exec("UPDATE papers SET ? WHERE id = ?", [data, id]);
     refresh();
     return "Paper saved";
   });

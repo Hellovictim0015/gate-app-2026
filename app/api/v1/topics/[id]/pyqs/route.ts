@@ -1,3 +1,4 @@
+import type { PaperShift } from "@/lib/shifts";
 import { requireUser } from "@/lib/auth/app-auth";
 import { db } from "@/lib/db";
 import type { Question } from "@/lib/db-types";
@@ -5,7 +6,7 @@ import { handle } from "@/lib/api/http";
 import { getPublishedTopic } from "@/lib/api/published";
 import { publicQuestion } from "@/lib/api/serializers";
 
-type Row = Question & { paperYear: number; paperSession: number; branchCode: string };
+type Row = Question & { paperYear: number; paperShift: PaperShift; branchCode: string };
 
 // PYQs tagged with this topic, newest first. Answers via POST /papers/:paperId/questions/:number/check.
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/topics/[id]/pyqs">) => {
@@ -13,7 +14,7 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/topics/[id]/pyq
   const topic = await getPublishedTopic((await ctx.params).id);
 
   const questions = await db.query<Row>(
-    `SELECT q.*, p.year AS paperYear, p.session AS paperSession, b.code AS branchCode
+    `SELECT q.*, p.year AS paperYear, p.shift AS paperShift, b.code AS branchCode
        FROM questions q
        JOIN papers p ON p.id = q.paperId
        JOIN branches b ON b.id = p.branchId
@@ -26,7 +27,7 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/topics/[id]/pyq
     topic: { id: topic.id, name: topic.name },
     questions: questions.map((q) => ({
       ...publicQuestion(q),
-      paper: { id: q.paperId, branchCode: q.branchCode, year: q.paperYear, session: q.paperSession },
+      paper: { id: q.paperId, branchCode: q.branchCode, year: q.paperYear, shift: q.paperShift },
     })),
   });
 });

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
 import type { Branch, Paper as PaperRow, Question } from "@/lib/db-types";
+import { paperLabel } from "@/lib/shifts";
 import { deletePaper, togglePaperPublish } from "@/lib/admin/actions/catalog";
 import { deleteQuestion } from "@/lib/admin/actions/questions";
 import { PageShell } from "@/components/admin/page-shell";
@@ -41,7 +42,7 @@ async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["para
 
   const byNumber = new Map(questions.map((q) => [q.number, q]));
   const marks = questions.reduce((s, q) => s + q.marks, 0);
-  const label = `${paper.branchCode} ${paper.year}${paper.session > 1 ? ` · Set ${paper.session}` : ""}`;
+  const label = paperLabel(paper.branchCode, paper.year, paper.shift);
 
   return (
     <>

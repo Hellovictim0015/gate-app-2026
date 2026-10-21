@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
 import type { Branch, Paper } from "@/lib/db-types";
+import { SHIFT_NAMES } from "@/lib/shifts";
 import { togglePaperPublish } from "@/lib/admin/actions/catalog";
 import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
@@ -34,7 +35,7 @@ async function Papers({ searchParams }: { searchParams: PageProps<"/admin/papers
             (SELECT COUNT(*) FROM attempts a WHERE a.paperId = p.id) AS attemptCount
        FROM papers p JOIN branches b ON b.id = p.branchId
       ${current ? "WHERE p.branchId = ?" : ""}
-      ORDER BY p.year DESC, b.\`order\`, p.session
+      ORDER BY p.year DESC, b.\`order\`, p.shift
       LIMIT 300`,
     current ? [current.id] : [],
   );
@@ -90,7 +91,7 @@ async function Papers({ searchParams }: { searchParams: PageProps<"/admin/papers
                       <span className="font-mono text-base font-bold">
                         {p.branchCode} {p.year}
                       </span>
-                      {p.session > 1 && <Badge mono>Set {p.session}</Badge>}
+                      {p.shift !== "FULL" && <Badge tone="yellow">{SHIFT_NAMES[p.shift]}</Badge>}
                       <span className="hidden text-xs text-muted sm:inline">{p.branchName}</span>
                     </Link>
                   </td>

@@ -1,7 +1,7 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import mysql, { type Pool, type PoolConnection, type ResultSetHeader } from "mysql2/promise";
-import { dbConfig, migrate } from "@/db/setup";
+import { dbConfig, migrate, migrationFiles } from "@/db/setup";
 
 // Plain MySQL through mysql2: no ORM. Every query is written by hand with `?` placeholders,
 // which mysql2 escapes (arrays expand for `IN (?)`, objects for `SET ?`).
@@ -19,7 +19,7 @@ export interface Queryable {
   exec(sql: string, params?: Params): Promise<ResultSetHeader>;
 }
 
-const globalForDb = globalThis as unknown as { mysqlPool?: Pool; dbReady?: Promise<void> };
+const globalForDb = globalThis as unknown as { mysqlPool?: Pool; dbReady?: Promise<void>; dbReadyFor?: string };
 
 function pool(): Pool {
   if (!globalForDb.mysqlPool) {
@@ -58,6 +58,14 @@ function pool(): Pool {
  * A failure is not cached, so fixing .env and reloading retries it.
  */
 function ready(): Promise<void> {
+  // In development a new migration file is picked up without restarting the server.
+  if (process.env.NODE_ENV !== "production") {
+    const files = migrationFiles().join(",");
+    if (globalForDb.dbReadyFor !== files) {
+      globalForDb.dbReady = undefined;
+      globalForDb.dbReadyFor = files;
+    }
+  }
   globalForDb.dbReady ??= migrate(dbConfig()).then(
     (applied) => {
       if (applied.length) console.log(`[db] applied ${applied.join(", ")}`);

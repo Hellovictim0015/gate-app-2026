@@ -26,7 +26,7 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/papers/[id]">) 
       id: paper.id,
       branch: { code: paper.branchCode, name: paper.branchName },
       year: paper.year,
-      session: paper.session,
+      shift: paper.shift,
       totalQuestions: paper.totalQuestions,
       totalMarks: paper.totalMarks,
       durationMin: paper.durationMin,

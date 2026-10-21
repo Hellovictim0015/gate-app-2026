@@ -29,6 +29,14 @@ export function dbConfig(source: NodeJS.ProcessEnv = process.env): DbConfig {
   };
 }
 
+/** db/migrations/*.sql file names in the order they apply. */
+export function migrationFiles(): string[] {
+  return fs
+    .readdirSync(path.join(process.cwd(), "db", "migrations"))
+    .filter((f) => f.endsWith(".sql"))
+    .sort();
+}
+
 /**
  * Creates the database if needed and applies db/migrations/*.sql in name order, once each
  * (recorded in `schema_migrations`). Returns the files it applied.
@@ -56,7 +64,7 @@ export async function migrate(config: DbConfig): Promise<string[]> {
     const [rows] = await conn.query("SELECT name FROM schema_migrations");
     const done = new Set((rows as { name: string }[]).map((r) => r.name));
     const dir = path.join(process.cwd(), "db", "migrations");
-    const files = fs.readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
+    const files = migrationFiles();
 
     const applied: string[] = [];
     for (const file of files) {

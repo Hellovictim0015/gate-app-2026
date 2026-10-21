@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
 import type { Paper, Question as QuestionRow, Topic } from "@/lib/db-types";
+import { paperLabel as labelOf } from "@/lib/shifts";
 import { PageShell } from "@/components/admin/page-shell";
 import { LinkButton, PageHeader } from "@/components/admin/ui";
 import { QuestionEditor } from "./question-editor";
@@ -43,7 +44,7 @@ async function Question({ params }: { params: PageProps<"/admin/papers/[id]/ques
   ]);
 
   const base = `/admin/papers/${paper.id}/questions`;
-  const paperLabel = `${paper.branchCode} ${paper.year}${paper.session > 1 ? ` · Set ${paper.session}` : ""}`;
+  const paperLabel = labelOf(paper.branchCode, paper.year, paper.shift);
 
   return (
     <>

@@ -1,3 +1,5 @@
+import type { PaperShift } from "@/lib/shifts";
+
 // Row shapes of the MySQL tables in db/migrations. Column names match these fields exactly.
 // TINYINT(1) arrives as boolean, JSON columns arrive parsed, DATETIME arrives as Date (see lib/db.ts).
 
@@ -46,7 +48,7 @@ export interface Paper {
   id: string;
   branchId: string;
   year: number;
-  session: number;
+  shift: PaperShift;
   totalQuestions: number;
   totalMarks: number;
   durationMin: number;

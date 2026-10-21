@@ -125,14 +125,14 @@ Published papers for the latest 10 years, newest first. `code` is case-insensiti
 {
   "branch": { "code": "ME", "name": "Mechanical Engineering" },
   "papers": [
-    { "id": "cm…", "year": 2026, "session": 1, "isLatest": true,
+    { "id": "cm…", "year": 2026, "shift": "FULL", "isLatest": true,
       "totalQuestions": 65, "totalMarks": 100, "durationMin": 180, "availableQuestions": 65,
       "lastAttempt": { "id": "cm…", "score": 54.33, "maxScore": 100, "submittedAt": "…" } }
   ]
 }
 ```
 
-`session` is 1 unless a year had more than one set (e.g. CS 2021 set 1 / set 2). `lastAttempt` is this user's most recent submitted attempt, or `null`. `availableQuestions` is how many questions have been entered so far.
+`shift` is `"FULL"` when the year had one paper, or `"MORNING"` / `"AFTERNOON"` when it was held in two shifts with different questions (both are listed, morning first, and both have `isLatest` in the newest year). A year never mixes `FULL` with the two shifts. `lastAttempt` is this user's most recent submitted attempt, or `null`. `availableQuestions` is how many questions have been entered so far.
 
 ### `GET /papers/:id`
 
@@ -140,7 +140,7 @@ The paper with all its questions, **without answers**.
 
 ```json
 {
-  "paper": { "id": "cm…", "branch": { "code": "ME", "name": "…" }, "year": 2025, "session": 1,
+  "paper": { "id": "cm…", "branch": { "code": "ME", "name": "…" }, "year": 2025, "shift": "FULL",
              "totalQuestions": 65, "totalMarks": 100, "durationMin": 180 },
   "questions": [
     { "id": "cm…", "number": 1, "section": "GA", "type": "MCQ", "marks": 1, "negativeMarks": 0.3333,
@@ -220,7 +220,7 @@ Only the attempt's owner can read it. For a **paper** attempt:
   "attempt": { "id": "cm…", "kind": "PAPER", "status": "SUBMITTED", "score": 54.33, "maxScore": 100,
                "correctCount": 40, "wrongCount": 9, "skippedCount": 16, "timeTakenSec": 9420,
                "startedAt": "…", "submittedAt": "…",
-               "paper": { "id": "cm…", "branchCode": "ME", "year": 2025, "session": 1 }, "topic": null },
+               "paper": { "id": "cm…", "branchCode": "ME", "year": 2025, "shift": "FULL" }, "topic": null },
   "sections": [
     { "section": "GA", "score": 12.67, "maxScore": 15, "correct": 8, "wrong": 1, "skipped": 1 },
     { "section": "CORE", "score": 41.66, "maxScore": 85, "correct": 32, "wrong": 8, "skipped": 15 }
@@ -304,7 +304,7 @@ Previous-year questions tagged with this topic, from published papers of any bra
 ```json
 { "topic": { "id": "cm…", "name": "…" },
   "questions": [ { "...": "question fields as in GET /papers/:id",
-                   "paper": { "id": "cm…", "branchCode": "ME", "year": 2025, "session": 1 } } ] }
+                   "paper": { "id": "cm…", "branchCode": "ME", "year": 2025, "shift": "FULL" } } ] }
 ```
 
 ---

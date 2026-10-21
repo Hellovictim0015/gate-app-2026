@@ -17,7 +17,7 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/branches/[code]
     `SELECT p.*, (SELECT COUNT(*) FROM questions q WHERE q.paperId = p.id) AS availableQuestions
        FROM papers p
       WHERE p.branchId = ? AND p.isPublished = 1
-      ORDER BY p.year DESC, p.session`,
+      ORDER BY p.year DESC, p.shift`,
     [branch.id],
   );
   const years = [...new Set(papers.map((p) => p.year))].slice(0, YEARS_SHOWN);
@@ -37,13 +37,13 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/branches/[code]
 
   return Response.json({
     branch: { code: branch.code, name: branch.name },
-    papers: shown.map((p, i) => {
+    papers: shown.map((p) => {
       const a = lastAttempt.get(p.id);
       return {
         id: p.id,
         year: p.year,
-        session: p.session,
-        isLatest: i === 0,
+        shift: p.shift,
+        isLatest: p.year === papers[0].year, // both shifts of the newest year
         totalQuestions: p.totalQuestions,
         totalMarks: p.totalMarks,
         durationMin: p.durationMin,

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import { SHIFT_NAMES, type PaperShift } from "@/lib/shifts";
 import { PageShell } from "@/components/admin/page-shell";
 import { Badge, Card, Empty, LinkButton, PageHeader, Stat, Table } from "@/components/admin/ui";
 
@@ -91,13 +92,13 @@ async function Dashboard() {
   const partial = await db.query<{
     id: string;
     year: number;
-    session: number;
+    shift: PaperShift;
     totalQuestions: number;
     branchCode: string;
     questionCount: number;
   }>(
     `SELECT * FROM (
-       SELECT p.id, p.year, p.session, p.totalQuestions, b.code AS branchCode,
+       SELECT p.id, p.year, p.shift, p.totalQuestions, b.code AS branchCode,
               (SELECT COUNT(*) FROM questions q WHERE q.paperId = p.id) AS questionCount
          FROM papers p JOIN branches b ON b.id = p.branchId
         WHERE p.isPublished = 1) x
@@ -173,7 +174,7 @@ async function Dashboard() {
                     <td>
                       <Link href={`/admin/papers/${p.id}`} className="font-mono font-bold hover:text-accent-ink">
                         {p.branchCode} {p.year}
-                        {p.session > 1 && ` · S${p.session}`}
+                        {p.shift !== "FULL" && ` · ${SHIFT_NAMES[p.shift]}`}
                       </Link>
                     </td>
                     <td className="text-right font-mono">

@@ -3,12 +3,13 @@
 import { createPaper, updatePaper } from "@/lib/admin/actions/catalog";
 import { ActionForm, SubmitButton } from "@/components/admin/forms";
 import { Field, inputCls } from "@/components/admin/ui";
+import { PAPER_SHIFTS, SHIFT_NAMES, type PaperShift } from "@/lib/shifts";
 
 type Defaults = {
   id?: string;
   branchId?: string;
   year?: number;
-  session?: number;
+  shift?: PaperShift;
   totalQuestions?: number;
   totalMarks?: number;
   durationMin?: number;
@@ -25,7 +26,7 @@ export function PaperForm({
   return (
     <ActionForm action={editing ? updatePaper : createPaper}>
       {(errors) => (
-        <div className="grid items-end gap-3 sm:grid-cols-3 xl:grid-cols-[1.5fr_100px_80px_100px_100px_110px_auto]">
+        <div className="grid items-end gap-3 sm:grid-cols-3 xl:grid-cols-[1.5fr_100px_140px_100px_100px_110px_auto]">
           {editing && <input type="hidden" name="id" value={defaults.id} />}
           <Field label="Branch" error={errors.branchId}>
             <select name="branchId" defaultValue={defaults.branchId ?? ""} required className={inputCls}>
@@ -42,8 +43,14 @@ export function PaperForm({
           <Field label="Year" error={errors.year}>
             <input name="year" type="number" min={1990} max={2100} defaultValue={defaults.year} required className={`${inputCls} font-mono`} />
           </Field>
-          <Field label="Set" error={errors.session} hint="1 unless 2 sets">
-            <input name="session" type="number" min={1} max={9} defaultValue={defaults.session ?? 1} className={`${inputCls} font-mono`} />
+          <Field label="Shift" error={errors.shift} hint="Two papers a year? Add both">
+            <select name="shift" defaultValue={defaults.shift ?? "FULL"} className={inputCls}>
+              {PAPER_SHIFTS.map((s) => (
+                <option key={s} value={s}>
+                  {SHIFT_NAMES[s]}
+                </option>
+              ))}
+            </select>
           </Field>
           <Field label="Questions" error={errors.totalQuestions}>
             <input name="totalQuestions" type="number" min={1} defaultValue={defaults.totalQuestions ?? 65} className={`${inputCls} font-mono`} />

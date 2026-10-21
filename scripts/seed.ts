@@ -286,7 +286,7 @@ async function main() {
 
   // ME papers 2017–2026 with a few sample questions each
   for (let year = 2017; year <= 2026; year++) {
-    const paperId = await idOf("papers", { branchId: meId, year, session: 1 }, { isPublished: true });
+    const paperId = await idOf("papers", { branchId: meId, year, shift: "FULL" }, { isPublished: true });
     for (const { topic, ...raw } of SAMPLE_PAPER_QUESTIONS) {
       const q = questionInput.parse(raw);
       await pool.query("INSERT IGNORE INTO questions SET ?", [
