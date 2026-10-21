@@ -7,6 +7,8 @@
  * that have none. Safe to run again.
  */
 import { lessonBlocks, practiceMcqInput } from "../lib/validation/content";
+import { CS_HARDWARE } from "./content/cs-hardware";
+import { CS_MATH } from "./content/cs-math";
 import { GA_QUANT } from "./content/ga-quant";
 import { GA_REASONING } from "./content/ga-reasoning";
 import { GA_VERBAL } from "./content/ga-verbal";
@@ -40,6 +42,9 @@ const CONTENT: ContentSet[] = [
       ...ME_INDUSTRIAL,
     }).map(
     ([subject, topics]): ContentSet => ({ branches: ["ME"], subject, topics }),
+  ),
+  ...Object.entries({ ...CS_MATH, ...CS_HARDWARE }).map(
+    ([subject, topics]): ContentSet => ({ branches: ["CS"], subject, topics }),
   ),
 ];
 

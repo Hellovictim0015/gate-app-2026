@@ -2364,28 +2364,37 @@
       "name": "Discrete Mathematics",
       "topics": [
        "Propositional and first order logic",
-       "Sets, relations, functions, partial orders and lattices",
-       "Monoids, Groups",
+       "Sets, relations and functions",
+       "Partial orders and lattices",
+       "Monoids and groups",
        "Graphs: connectivity, matching, colouring",
-       "Combinatorics: counting, recurrence relations, generating functions"
+       "Combinatorics: counting",
+       "Recurrence relations and generating functions"
       ]
      },
      {
       "name": "Linear Algebra",
       "topics": [
-       "Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition"
+       "Matrices and determinants",
+       "Systems of linear equations",
+       "Eigenvalues and eigenvectors",
+       "LU decomposition"
       ]
      },
      {
       "name": "Calculus",
       "topics": [
-       "Limits, continuity and differentiability, Maxima and minima, Mean value theorem, Integration"
+       "Limits, continuity and differentiability",
+       "Maxima and minima",
+       "Mean value theorem",
+       "Integration"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Random variables, Uniform, normal, exponential, Poisson and binomial distributions",
+       "Random variables",
+       "Uniform, normal, exponential, Poisson and binomial distributions",
        "Mean, median, mode and standard deviation",
        "Conditional probability and Bayes theorem"
       ]
@@ -2398,9 +2407,12 @@
      {
       "name": "Digital Logic",
       "topics": [
-       "Boolean algebra and minimization – algebraic technique, Karnaugh map, tabular method",
-       "Design of combinational and sequential circuits",
-       "Number representation and arithmetic (fixed and floating point)"
+       "Boolean algebra",
+       "Minimization: K-maps and the tabular method",
+       "Combinational circuits",
+       "Sequential circuits",
+       "Number representation",
+       "Fixed and floating point arithmetic"
       ]
      }
     ]
@@ -2412,11 +2424,12 @@
       "name": "Computer Organization and Architecture",
       "topics": [
        "Instruction set and addressing modes",
-       "Design of arithmetic and logic unit (ALU)",
-       "Design of control unit – hardwired and microprogrammed",
-       "Memory interfacing and hierarchy: performance, cache memory mapping",
-       "I/O interface (interrupt and DMA)",
-       "Instruction pipelining, pipeline hazards"
+       "ALU design",
+       "Control unit: hardwired and microprogrammed",
+       "Memory interfacing and hierarchy",
+       "Cache memory mapping",
+       "I/O interface: interrupts and DMA",
+       "Instruction pipelining and pipeline hazards"
       ]
      }
     ]
@@ -2427,8 +2440,14 @@
      {
       "name": "Programming and Data Structures",
       "topics": [
-       "Programming in C. Recursion",
-       "Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs"
+       "Programming in C",
+       "Recursion",
+       "Arrays",
+       "Stacks and queues",
+       "Linked lists",
+       "Trees and binary search trees",
+       "Binary heaps",
+       "Graphs"
       ]
      }
     ]
@@ -2439,10 +2458,16 @@
      {
       "name": "Algorithms",
       "topics": [
-       "Searching, sorting, hashing",
-       "Asymptotic worst case time and space complexity",
-       "Algorithm design techniques: greedy, dynamic programming and divide‐and‐conquer",
-       "Graph traversals, minimum spanning trees, shortest paths"
+       "Searching",
+       "Sorting",
+       "Hashing",
+       "Asymptotic time and space complexity",
+       "Greedy algorithms",
+       "Dynamic programming",
+       "Divide and conquer",
+       "Graph traversals",
+       "Minimum spanning trees",
+       "Shortest paths"
       ]
      }
     ]
@@ -2467,15 +2492,13 @@
      {
       "name": "Compiler Design",
       "topics": [
-       "Lexical analysis, parsing, syntax-directed translation",
+       "Lexical analysis",
+       "Parsing",
+       "Syntax-directed translation",
        "Runtime environments",
-       "Intermediate code generation"
-      ]
-     },
-     {
-      "name": "Local optimisation, Data flow analyses",
-      "topics": [
-       "Constant propagation, liveness analysis, common sub expression elimination"
+       "Intermediate code generation",
+       "Local optimisation",
+       "Data flow analyses: constant propagation, liveness, common subexpression elimination"
       ]
      }
     ]
@@ -2486,10 +2509,14 @@
      {
       "name": "Operating System",
       "topics": [
-       "System calls, processes, threads, inter‐process communication, concurrency and synchronization",
+       "System calls",
+       "Processes and threads",
+       "Inter-process communication",
+       "Concurrency and synchronization",
        "Deadlock",
        "CPU and I/O scheduling",
-       "Memory management and virtual memory",
+       "Memory management",
+       "Virtual memory",
        "File systems"
       ]
      }
@@ -2501,9 +2528,11 @@
      {
       "name": "Databases",
       "topics": [
-       "ER‐model",
-       "Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms",
-       "File organization, indexing (e.g., B and B+ trees)",
+       "ER model",
+       "Relational algebra and tuple calculus",
+       "SQL",
+       "Integrity constraints and normal forms",
+       "File organization and indexing (B and B+ trees)",
        "Transactions and concurrency control"
       ]
      }
@@ -2515,17 +2544,14 @@
      {
       "name": "Computer Networks",
       "topics": [
-       "Principles of Layering",
-       "Basics of switching (circuit, packet and virtual circuit) and performance metrics"
-      ]
-     },
-     {
-      "name": "Data link layer",
-      "topics": [
-       "Error detection, Medium Access Control, Ethernet",
-       "Distance vector and link state routing",
-       "IPv4 - Fragmentation, CIDR Notation, Network Address Translation",
-       "TCP- flow control and congestion control, socket API",
+       "Principles of layering",
+       "Switching and performance metrics",
+       "Data link layer: error detection",
+       "Medium Access Control and Ethernet",
+       "Routing: distance vector and link state",
+       "IPv4: fragmentation, CIDR, NAT",
+       "TCP: flow control and congestion control",
+       "Socket API",
        "DNS and HTTP"
       ]
      }
