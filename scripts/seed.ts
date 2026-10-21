@@ -11,6 +11,7 @@ import { lessonBlocks, practiceMcqInput, questionInput } from "../lib/validation
 import { connect, newId } from "./script-db";
 import { BRANCHES, upsertBranches } from "./branch-list";
 import { GA_TOPICS } from "./ga-topics";
+import { GA_QUANT } from "./content/ga-quant";
 
 const pool = connect();
 
@@ -42,78 +43,9 @@ const ME_SECTIONS: { name: string; subjects: string[] }[] = [
 ];
 
 // Lesson for "Ratios & percentages" (screens/08_lesson.html).
-const RATIO_LESSON = lessonBlocks.parse([
-  {
-    id: "concept",
-    type: "text",
-    heading: "A percentage is just a ratio out of 100",
-    body: "25% means 25 parts out of every 100, which is the same as 1/4. Learn the common fractions by heart and most GATE percentage questions become mental maths.",
-  },
-  {
-    id: "fractions",
-    type: "table",
-    caption: "Fractions to know by heart",
-    headers: ["Fraction", "Percent"],
-    rows: [
-      ["1/2", "50%"],
-      ["1/3", "33.33%"],
-      ["1/4", "25%"],
-      ["1/5", "20%"],
-      ["1/6", "16.67%"],
-      ["1/8", "12.5%"],
-    ],
-  },
-  {
-    id: "see-it",
-    type: "image",
-    url: "/seed/percent-grid.svg",
-    alt: "A 10 by 10 grid with 25 squares shaded",
-    caption: "25 shaded squares out of 100 = 25% = 1/4 of the whole.",
-  },
-  {
-    id: "trap",
-    type: "callout",
-    variant: "trap",
-    title: "+20% and then −20% does not bring you back to 100",
-    body: "100 → +20 → 120 → −24 → 96. The 20% cut is taken on 120, not on 100, so it removes 24. Net result: 96, a 4% fall.",
-  },
-  {
-    id: "formula",
-    type: "formula",
-    label: "Successive change of a% then b%",
-    expression: "Net % = a + b + (a × b) / 100",
-    note: "Use a negative sign for a decrease. For +20 then −20: 20 − 20 − 400/100 = −4%.",
-  },
-  {
-    id: "example",
-    type: "example",
-    title: "Worked example",
-    question: "A price rises by 25% and then falls by 20%. What is the net change?",
-    steps: [
-      "Write the changes with signs: a = +25, b = −20.",
-      "Net % = 25 + (−20) + (25 × −20) / 100 = 25 − 20 − 5.",
-      "Net % = 0, so the price ends exactly where it started.",
-    ],
-    answer: "No change (0%). Check: 100 → 125 → 100.",
-  },
-]);
-
+const RATIO_LESSON = lessonBlocks.parse(GA_QUANT["Ratios & percentages"].lesson);
 const S = "[Sample] ";
-const RATIO_MCQS = [
-  ["EASY", "25% written as a fraction is", ["1/3", "1/4", "2/5", "1/5"], "B", "25/100 = 1/4.", "Fraction ↔ percent"],
-  ["EASY", "12.5% of 640 is", ["64", "72", "80", "96"], "C", "12.5% = 1/8, and 640 / 8 = 80.", "Fraction ↔ percent"],
-  ["EASY", "₹64 is split in the ratio 3 : 5. The larger share is", ["₹24", "₹36", "₹40", "₹48"], "C", "5/8 × 64 = 40.", "Mixtures & ratio splits"],
-  ["EASY", "An item bought for ₹200 is sold for ₹250. The profit is", ["20%", "25%", "50%", "30%"], "B", "Profit 50 on cost 200 = 25%.", "Profit, loss & discount"],
-  ["EASY", "20 is what percent of 80?", ["20%", "25%", "40%", "16%"], "B", "20 / 80 = 1/4 = 25%.", "Fraction ↔ percent"],
-  ["MEDIUM", "A shirt's price is first increased by 10% and then decreased by 10%. The net change is", ["No change", "1% decrease", "1% increase", "2% decrease"], "B", "Net % = 10 + (−10) + (10 × −10)/100 = −1. On ₹100: 100 → 110 → 99.", "Successive % change"],
-  ["MEDIUM", "Two successive increases of 20% equal a single increase of", ["40%", "42%", "44%", "48%"], "C", "20 + 20 + (20 × 20)/100 = 44%.", "Successive % change"],
-  ["MEDIUM", "Marked price ₹500, discount 20%, profit still 25%. The cost price is", ["₹300", "₹320", "₹340", "₹375"], "B", "Selling price = 400. Cost = 400 / 1.25 = 320.", "Profit, loss & discount"],
-  ["MEDIUM", "A earns 25% more than B. B earns what percent less than A?", ["25%", "20%", "22.5%", "15%"], "B", "If B = 100, A = 125. Difference 25 on base 125 = 20%.", "Fraction ↔ percent"],
-  ["MEDIUM", "40 L of milk and water is in the ratio 3 : 1. How much water must be added to make it 3 : 2?", ["5 L", "8 L", "10 L", "12 L"], "C", "Milk 30 L, water 10 L. For 3 : 2 water must be 20 L, so add 10 L.", "Mixtures & ratio splits"],
-  ["HARD", "A population rises 10%, then 20%, then falls 25%. The net change is", ["No change", "1% decrease", "5% increase", "2% decrease"], "B", "1.1 × 1.2 × 0.75 = 0.99, a 1% decrease.", "Successive % change"],
-  ["HARD", "A shopkeeper uses a 900 g weight for 1 kg and sells at cost price. His profit is", ["10%", "11.11%", "9.09%", "12.5%"], "B", "He gains 100 g on every 900 g: 100/900 = 11.11%.", "Profit, loss & discount"],
-  ["HARD", "Price rises 25%. By how much must consumption fall to keep spending the same?", ["25%", "20%", "15%", "33.33%"], "B", "New consumption = 1/1.25 = 0.8 of old, a 20% fall.", "Successive % change"],
-] as const;
+const RATIO_MCQS = GA_QUANT["Ratios & percentages"].mcqs;
 
 type Q = z.input<typeof questionInput> & { topic?: string };
 const SAMPLE_PAPER_QUESTIONS: Q[] = [
