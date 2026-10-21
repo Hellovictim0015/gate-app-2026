@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import type { Attempt, User as UserRow } from "@/lib/db-types";
 import { PageShell } from "@/components/admin/page-shell";
 import { Badge, Card, Empty, PageHeader, Stat, Table, fmtDate, fmtDuration } from "@/components/admin/ui";
 
@@ -19,24 +20,28 @@ export default function UserPage({ params }: PageProps<"/admin/users/[id]">) {
 async function User({ params }: { params: PageProps<"/admin/users/[id]">["params"] }) {
   await requireAdmin();
   const { id } = await params;
-  const user = await db.user.findUnique({
-    where: { id },
-    include: {
-      selectedBranch: true,
-      attempts: {
-        orderBy: { startedAt: "desc" },
-        include: {
-          paper: { include: { branch: true } },
-          topic: { include: { subject: true } },
-        },
-      },
-      _count: { select: { bookmarks: true } },
-    },
-  });
+  const user = await db.one<UserRow & { branchName: string | null; bookmarkCount: number }>(
+    `SELECT u.*, b.name AS branchName, (SELECT COUNT(*) FROM bookmarks k WHERE k.userId = u.id) AS bookmarkCount
+       FROM users u LEFT JOIN branches b ON b.id = u.selectedBranchId WHERE u.id = ?`,
+    [id],
+  );
   if (!user) notFound();
+  const attempts = await db.query<
+    Attempt & { paperYear: number | null; branchCode: string | null; topicName: string | null; subjectName: string | null }
+  >(
+    `SELECT a.*, p.year AS paperYear, b.code AS branchCode, t.name AS topicName, su.name AS subjectName
+       FROM attempts a
+       LEFT JOIN papers p ON p.id = a.paperId
+       LEFT JOIN branches b ON b.id = p.branchId
+       LEFT JOIN topics t ON t.id = a.topicId
+       LEFT JOIN subjects su ON su.id = t.subjectId
+      WHERE a.userId = ?
+      ORDER BY a.startedAt DESC`,
+    [id],
+  );
 
-  const papers = user.attempts.filter((a) => a.kind === "PAPER");
-  const practice = user.attempts.filter((a) => a.kind === "PRACTICE");
+  const papers = attempts.filter((a) => a.kind === "PAPER");
+  const practice = attempts.filter((a) => a.kind === "PRACTICE");
   const answered = practice.reduce((s, a) => s + a.correctCount + a.wrongCount, 0);
   const correct = practice.reduce((s, a) => s + a.correctCount, 0);
 
@@ -44,7 +49,7 @@ async function User({ params }: { params: PageProps<"/admin/users/[id]">["params
     <>
       <PageHeader
         back={{ href: "/admin/users", label: "App users" }}
-        eyebrow={user.selectedBranch ? user.selectedBranch.name : "No branch chosen"}
+        eyebrow={user.branchName ?? "No branch chosen"}
         title={<span className="font-mono">{user.phone}</span>}
         description={`${user.name ?? "No name"} · joined ${fmtDate(user.createdAt)}`}
       />
@@ -53,7 +58,7 @@ async function User({ params }: { params: PageProps<"/admin/users/[id]">["params
         <Stat label="Paper attempts" value={papers.length} />
         <Stat label="Practice topics" value={practice.length} />
         <Stat label="Practice accuracy" value={answered ? `${Math.round((correct / answered) * 100)}%` : "—"} sub={`${correct}/${answered} correct`} />
-        <Stat label="Bookmarks" value={user._count.bookmarks} />
+        <Stat label="Bookmarks" value={user.bookmarkCount} />
       </div>
 
       <Card title="Paper attempts" className="mb-6">
@@ -74,9 +79,9 @@ async function User({ params }: { params: PageProps<"/admin/users/[id]">["params
               {papers.map((a) => (
                 <tr key={a.id}>
                   <td>
-                    {a.paper ? (
-                      <Link href={`/admin/papers/${a.paper.id}`} className="font-mono font-bold hover:text-accent-ink">
-                        {a.paper.branch.code} {a.paper.year}
+                    {a.paperId ? (
+                      <Link href={`/admin/papers/${a.paperId}`} className="font-mono font-bold hover:text-accent-ink">
+                        {a.branchCode} {a.paperYear}
                       </Link>
                     ) : (
                       "—"
@@ -116,10 +121,10 @@ async function User({ params }: { params: PageProps<"/admin/users/[id]">["params
                 return (
                   <tr key={a.id}>
                     <td>
-                      {a.topic ? (
-                        <Link href={`/admin/topics/${a.topic.id}`} className="hover:text-accent-ink">
-                          <span className="font-semibold">{a.topic.name}</span>
-                          <span className="ml-2 text-xs text-muted">{a.topic.subject.name}</span>
+                      {a.topicId ? (
+                        <Link href={`/admin/topics/${a.topicId}`} className="hover:text-accent-ink">
+                          <span className="font-semibold">{a.topicName}</span>
+                          <span className="ml-2 text-xs text-muted">{a.subjectName}</span>
                         </Link>
                       ) : (
                         "—"

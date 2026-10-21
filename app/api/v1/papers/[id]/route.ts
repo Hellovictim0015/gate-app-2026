@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth/app-auth";
 import { db } from "@/lib/db";
+import type { Question } from "@/lib/db-types";
 import { handle } from "@/lib/api/http";
 import { getPublishedPaper } from "@/lib/api/published";
 import { publicQuestion } from "@/lib/api/serializers";
@@ -11,18 +12,19 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/papers/[id]">) 
   const paper = await getPublishedPaper((await ctx.params).id);
 
   const [questions, bookmarks] = await Promise.all([
-    db.question.findMany({ where: { paperId: paper.id }, orderBy: { number: "asc" } }),
-    db.bookmark.findMany({
-      where: { userId: user.id, question: { paperId: paper.id } },
-      select: { questionId: true },
-    }),
+    db.query<Question>("SELECT * FROM questions WHERE paperId = ? ORDER BY number", [paper.id]),
+    db.query<{ questionId: string }>(
+      `SELECT b.questionId FROM bookmarks b JOIN questions q ON q.id = b.questionId
+        WHERE b.userId = ? AND q.paperId = ?`,
+      [user.id, paper.id],
+    ),
   ]);
   const saved = new Set(bookmarks.map((b) => b.questionId));
 
   return Response.json({
     paper: {
       id: paper.id,
-      branch: { code: paper.branch.code, name: paper.branch.name },
+      branch: { code: paper.branchCode, name: paper.branchName },
       year: paper.year,
       session: paper.session,
       totalQuestions: paper.totalQuestions,

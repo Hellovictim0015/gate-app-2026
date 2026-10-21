@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import type { Paper, Question as QuestionRow, Topic } from "@/lib/db-types";
 import { PageShell } from "@/components/admin/page-shell";
 import { LinkButton, PageHeader } from "@/components/admin/ui";
 import { QuestionEditor } from "./question-editor";
@@ -20,21 +21,29 @@ async function Question({ params }: { params: PageProps<"/admin/papers/[id]/ques
   await requireAdmin();
   const { id, number } = await params;
   const n = Number(number);
-  const paper = await db.paper.findUnique({ where: { id }, include: { branch: true } });
+  const paper = await db.one<Paper & { branchCode: string; branchName: string }>(
+    "SELECT p.*, b.code AS branchCode, b.name AS branchName FROM papers p JOIN branches b ON b.id = p.branchId WHERE p.id = ?",
+    [id],
+  );
   if (!paper || !Number.isInteger(n) || n < 1 || n > paper.totalQuestions) notFound();
 
   const [question, topics] = await Promise.all([
-    db.question.findUnique({ where: { paperId_number: { paperId: id, number: n } } }),
+    db.one<QuestionRow>("SELECT * FROM questions WHERE paperId = ? AND number = ?", [id, n]),
     // Topics from this branch's courses, for linking the PYQ to a topic.
-    db.topic.findMany({
-      where: { subject: { section: { course: { branchId: paper.branchId } } } },
-      include: { subject: { include: { section: { include: { course: true } } } } },
-      orderBy: [{ subject: { section: { course: { examYear: "desc" } } } }, { subject: { section: { order: "asc" } } }, { subject: { order: "asc" } }, { order: "asc" }],
-    }),
+    db.query<Topic & { examYear: number; subjectName: string }>(
+      `SELECT t.*, c.examYear, su.name AS subjectName
+         FROM topics t
+         JOIN subjects su ON su.id = t.subjectId
+         JOIN course_sections s ON s.id = su.sectionId
+         JOIN courses c ON c.id = s.courseId
+        WHERE c.branchId = ?
+        ORDER BY c.examYear DESC, s.\`order\`, su.\`order\`, t.\`order\``,
+      [paper.branchId],
+    ),
   ]);
 
   const base = `/admin/papers/${paper.id}/questions`;
-  const paperLabel = `${paper.branch.code} ${paper.year}${paper.session > 1 ? ` · Set ${paper.session}` : ""}`;
+  const paperLabel = `${paper.branchCode} ${paper.year}${paper.session > 1 ? ` · Set ${paper.session}` : ""}`;
 
   return (
     <>
@@ -57,12 +66,12 @@ async function Question({ params }: { params: PageProps<"/admin/papers/[id]/ques
         key={question?.id ?? `new-${n}`}
         paperId={paper.id}
         totalQuestions={paper.totalQuestions}
-        branchName={paper.branch.name}
+        branchName={paper.branchName}
         paperLabel={paperLabel}
         nextHref={n < paper.totalQuestions ? `${base}/${n + 1}` : null}
         topics={topics.map((t) => ({
           id: t.id,
-          label: `${t.subject.section.course.examYear} · ${t.subject.name} › ${t.name}`,
+          label: `${t.examYear} · ${t.subjectName} › ${t.name}`,
         }))}
         initial={
           question

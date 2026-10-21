@@ -12,7 +12,8 @@ export async function proxy(req: NextRequest) {
     if (pathname !== "/admin") url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
   }
-  if (signedIn && onLogin) return NextResponse.redirect(new URL("/admin", req.url));
+  // The login page stays reachable with a cookie: its admin may no longer exist (deleted, or the
+  // database was reset), and bouncing to /admin would loop back here via requireAdmin().
   return NextResponse.next();
 }
 

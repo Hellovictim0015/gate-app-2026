@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
-import { Prisma } from "@/generated/prisma/client";
+import { isDuplicate, isReferenced } from "@/lib/db";
 
 export type ActionState = {
   ok: boolean;
@@ -38,11 +38,8 @@ export async function runAction(fn: () => Promise<string | void>): Promise<Actio
       return { ok: false, message: "Fix the highlighted fields", fieldErrors: zodFieldErrors(err), at: Date.now() };
     }
     if (err instanceof ActionError) return { ok: false, message: err.message, at: Date.now() };
-    if (err instanceof Prisma.PrismaClientKnownRequestError) {
-      if (err.code === "P2002") return { ok: false, message: "Something with these values already exists", at: Date.now() };
-      if (err.code === "P2025") return { ok: false, message: "It was deleted in the meantime", at: Date.now() };
-      if (err.code === "P2003") return { ok: false, message: "It is still used elsewhere", at: Date.now() };
-    }
+    if (isDuplicate(err)) return { ok: false, message: "Something with these values already exists", at: Date.now() };
+    if (isReferenced(err)) return { ok: false, message: "It is still used elsewhere", at: Date.now() };
     console.error("[admin action]", err);
     return { ok: false, message: "Something went wrong, check the server log", at: Date.now() };
   }

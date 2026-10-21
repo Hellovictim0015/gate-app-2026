@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import type { Branch } from "@/lib/db-types";
 import { deleteBranch, toggleBranch } from "@/lib/admin/actions/catalog";
 import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
@@ -19,10 +20,13 @@ export default function BranchesPage() {
 
 async function Branches() {
   await requireAdmin();
-  const branches = await db.branch.findMany({
-    orderBy: [{ order: "asc" }, { code: "asc" }],
-    include: { _count: { select: { papers: true, courses: true, users: true } } },
-  });
+  const branches = await db.query<Branch & { papers: number; courses: number; users: number }>(
+    `SELECT b.*,
+            (SELECT COUNT(*) FROM papers p WHERE p.branchId = b.id) AS papers,
+            (SELECT COUNT(*) FROM courses c WHERE c.branchId = b.id) AS courses,
+            (SELECT COUNT(*) FROM users u WHERE u.selectedBranchId = b.id) AS users
+       FROM branches b ORDER BY b.\`order\`, b.code`,
+  );
   const nextOrder = Math.max(0, ...branches.map((b) => b.order)) + 1;
 
   return (
@@ -69,8 +73,8 @@ async function Branches() {
                 </details>
               </td>
               <td>{b.isActive ? <Badge tone="ok">Active</Badge> : <Badge>Hidden</Badge>}</td>
-              <td className="text-right font-mono">{b._count.papers}</td>
-              <td className="text-right font-mono">{b._count.users}</td>
+              <td className="text-right font-mono">{b.papers}</td>
+              <td className="text-right font-mono">{b.users}</td>
               <td>
                 <div className="flex justify-end gap-2">
                   <LinkButton href={`/admin/papers?branch=${b.code}`} className="h-8 px-3 text-xs">
@@ -79,7 +83,7 @@ async function Branches() {
                   <ActionButton action={toggleBranch} fields={{ id: b.id }}>
                     {b.isActive ? "Hide" : "Activate"}
                   </ActionButton>
-                  {b._count.papers + b._count.courses === 0 && (
+                  {b.papers + b.courses === 0 && (
                     <ActionButton action={deleteBranch} fields={{ id: b.id }} variant="danger" confirm={`Delete ${b.code}?`}>
                       Delete
                     </ActionButton>

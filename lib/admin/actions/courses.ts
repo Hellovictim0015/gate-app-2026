@@ -4,7 +4,8 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/admin";
-import { db } from "@/lib/db";
+import { db, json, newId, transaction } from "@/lib/db";
+import type { Course, CourseSection, Subject, Topic } from "@/lib/db-types";
 import { ActionError, type ActionState, bool, num, runAction, str } from "@/lib/admin/action-state";
 import { lessonBlocks } from "@/lib/validation/content";
 
@@ -27,11 +28,12 @@ export async function saveCourse(_: ActionState, fd: FormData): Promise<ActionSt
     const data = courseSchema.parse({ branchId: str(fd, "branchId"), examYear: num(fd, "examYear"), title: str(fd, "title") });
     const courseId = str(fd, "id");
     if (courseId) {
-      await db.course.update({ where: { id: courseId }, data });
+      await db.exec("UPDATE courses SET ? WHERE id = ?", [data, courseId]);
       refresh();
       return "Course saved";
     }
-    createdId = (await db.course.create({ data })).id;
+    createdId = newId();
+    await db.exec("INSERT INTO courses SET ?", [{ id: createdId, ...data }]);
   });
   if (result?.ok && createdId) redirect(`/admin/courses/${createdId}`);
   return result;
@@ -39,53 +41,60 @@ export async function saveCourse(_: ActionState, fd: FormData): Promise<ActionSt
 
 export async function toggleCoursePublish(fd: FormData) {
   await requireAdmin();
-  const c = await db.course.findUniqueOrThrow({ where: { id: id.parse(fd.get("id")) } });
-  await db.course.update({ where: { id: c.id }, data: { isPublished: !c.isPublished } });
+  await db.exec("UPDATE courses SET isPublished = NOT isPublished WHERE id = ?", [id.parse(fd.get("id"))]);
   refresh();
 }
 
 export async function deleteCourse(fd: FormData) {
   await requireAdmin();
-  await db.course.delete({ where: { id: id.parse(fd.get("id")) } });
+  await db.exec("DELETE FROM courses WHERE id = ?", [id.parse(fd.get("id"))]);
   redirect("/admin/courses");
 }
 
 /** Copies sections, subjects and topics (not lessons or MCQs) into a new exam year. */
 export async function cloneCourse(_: ActionState, fd: FormData): Promise<ActionState> {
-  let newId = "";
+  let createdId = "";
   const result = await runAction(async () => {
     await requireAdmin();
-    const src = await db.course.findUniqueOrThrow({
-      where: { id: id.parse(fd.get("id")) },
-      include: { sections: { include: { subjects: { include: { topics: true } } } } },
-    });
+    const src = await db.one<Course>("SELECT * FROM courses WHERE id = ?", [id.parse(fd.get("id"))]);
+    if (!src) throw new ActionError("Course not found");
     const examYear = z.number().int().min(2000).max(2100).parse(num(fd, "examYear"));
-    if (await db.course.findUnique({ where: { branchId_examYear: { branchId: src.branchId, examYear } } })) {
+    if (await db.one("SELECT id FROM courses WHERE branchId = ? AND examYear = ?", [src.branchId, examYear])) {
       throw new ActionError(`A ${examYear} course already exists for this branch`);
     }
-    const created = await db.course.create({
-      data: {
-        branchId: src.branchId,
+    const sections = await db.query<CourseSection>("SELECT * FROM course_sections WHERE courseId = ?", [src.id]);
+    const subjects = sections.length
+      ? await db.query<Subject>("SELECT * FROM subjects WHERE sectionId IN (?)", [sections.map((x) => x.id)])
+      : [];
+    const topics = subjects.length
+      ? await db.query<Topic>("SELECT * FROM topics WHERE subjectId IN (?)", [subjects.map((x) => x.id)])
+      : [];
+
+    createdId = newId();
+    await transaction(async (tx) => {
+      await tx.exec("INSERT INTO courses (id, branchId, examYear, title) VALUES (?, ?, ?, ?)", [
+        createdId,
+        src.branchId,
         examYear,
-        title: src.title.replace(String(src.examYear), String(examYear)),
-        sections: {
-          create: src.sections.map((s) => ({
-            name: s.name,
-            order: s.order,
-            subjects: {
-              create: s.subjects.map((sub) => ({
-                name: sub.name,
-                order: sub.order,
-                topics: { create: sub.topics.map((t) => ({ name: t.name, group: t.group, order: t.order })) },
-              })),
-            },
-          })),
-        },
-      },
+        src.title.replace(String(src.examYear), String(examYear)),
+      ]);
+      for (const sec of sections) {
+        const secId = newId();
+        await tx.exec("INSERT INTO course_sections SET ?", [{ id: secId, courseId: createdId, name: sec.name, order: sec.order }]);
+        for (const sub of subjects.filter((x) => x.sectionId === sec.id)) {
+          const subId = newId();
+          await tx.exec("INSERT INTO subjects SET ?", [{ id: subId, sectionId: secId, name: sub.name, order: sub.order }]);
+          // Copied topics start as drafts.
+          for (const t of topics.filter((x) => x.subjectId === sub.id)) {
+            await tx.exec("INSERT INTO topics SET ?", [
+              { id: newId(), subjectId: subId, name: t.name, group: t.group, order: t.order },
+            ]);
+          }
+        }
+      }
     });
-    newId = created.id;
   });
-  if (result?.ok && newId) redirect(`/admin/courses/${newId}`);
+  if (result?.ok && createdId) redirect(`/admin/courses/${createdId}`);
   return result;
 }
 
@@ -96,8 +105,8 @@ export async function saveSection(_: ActionState, fd: FormData): Promise<ActionS
     await requireAdmin();
     const data = { name: name.parse(str(fd, "name")), order: order.parse(num(fd, "order")) };
     const sectionId = str(fd, "id");
-    if (sectionId) await db.courseSection.update({ where: { id: sectionId }, data });
-    else await db.courseSection.create({ data: { ...data, courseId: id.parse(str(fd, "courseId")) } });
+    if (sectionId) await db.exec("UPDATE course_sections SET ? WHERE id = ?", [data, sectionId]);
+    else await db.exec("INSERT INTO course_sections SET ?", [{ id: newId(), ...data, courseId: id.parse(str(fd, "courseId")) }]);
     refresh();
     return sectionId ? "Section saved" : "Section added";
   });
@@ -105,7 +114,7 @@ export async function saveSection(_: ActionState, fd: FormData): Promise<ActionS
 
 export async function deleteSection(fd: FormData) {
   await requireAdmin();
-  await db.courseSection.delete({ where: { id: id.parse(fd.get("id")) } });
+  await db.exec("DELETE FROM course_sections WHERE id = ?", [id.parse(fd.get("id"))]);
   refresh();
 }
 
@@ -114,8 +123,8 @@ export async function saveSubject(_: ActionState, fd: FormData): Promise<ActionS
     await requireAdmin();
     const data = { name: name.parse(str(fd, "name")), order: order.parse(num(fd, "order")) };
     const subjectId = str(fd, "id");
-    if (subjectId) await db.subject.update({ where: { id: subjectId }, data });
-    else await db.subject.create({ data: { ...data, sectionId: id.parse(str(fd, "sectionId")) } });
+    if (subjectId) await db.exec("UPDATE subjects SET ? WHERE id = ?", [data, subjectId]);
+    else await db.exec("INSERT INTO subjects SET ?", [{ id: newId(), ...data, sectionId: id.parse(str(fd, "sectionId")) }]);
     refresh();
     return subjectId ? "Subject saved" : "Subject added";
   });
@@ -123,7 +132,7 @@ export async function saveSubject(_: ActionState, fd: FormData): Promise<ActionS
 
 export async function deleteSubject(fd: FormData) {
   await requireAdmin();
-  await db.subject.delete({ where: { id: id.parse(fd.get("id")) } });
+  await db.exec("DELETE FROM subjects WHERE id = ?", [id.parse(fd.get("id"))]);
   refresh();
 }
 
@@ -137,9 +146,9 @@ export async function saveTopic(_: ActionState, fd: FormData): Promise<ActionSta
     };
     const topicId = str(fd, "id");
     if (topicId) {
-      await db.topic.update({ where: { id: topicId }, data: { ...data, isPublished: bool(fd, "isPublished") } });
+      await db.exec("UPDATE topics SET ? WHERE id = ?", [{ ...data, isPublished: bool(fd, "isPublished") }, topicId]);
     } else {
-      await db.topic.create({ data: { ...data, subjectId: id.parse(str(fd, "subjectId")) } });
+      await db.exec("INSERT INTO topics SET ?", [{ id: newId(), ...data, subjectId: id.parse(str(fd, "subjectId")) }]);
     }
     refresh();
     return topicId ? "Topic saved" : "Topic added";
@@ -148,15 +157,20 @@ export async function saveTopic(_: ActionState, fd: FormData): Promise<ActionSta
 
 export async function toggleTopicPublish(fd: FormData) {
   await requireAdmin();
-  const t = await db.topic.findUniqueOrThrow({ where: { id: id.parse(fd.get("id")) } });
-  await db.topic.update({ where: { id: t.id }, data: { isPublished: !t.isPublished } });
+  await db.exec("UPDATE topics SET isPublished = NOT isPublished WHERE id = ?", [id.parse(fd.get("id"))]);
   refresh();
 }
 
 export async function deleteTopic(fd: FormData) {
   await requireAdmin();
-  const t = await db.topic.delete({ where: { id: id.parse(fd.get("id")) }, include: { subject: { include: { section: true } } } });
-  redirect(`/admin/courses/${t.subject.section.courseId}`);
+  const topicId = id.parse(fd.get("id"));
+  const owner = await db.one<{ courseId: string }>(
+    `SELECT cs.courseId FROM topics t JOIN subjects s ON s.id = t.subjectId JOIN course_sections cs ON cs.id = s.sectionId
+      WHERE t.id = ?`,
+    [topicId],
+  );
+  await db.exec("DELETE FROM topics WHERE id = ?", [topicId]);
+  redirect(owner ? `/admin/courses/${owner.courseId}` : "/admin/courses");
 }
 
 // ───────────── Lessons ─────────────
@@ -171,11 +185,10 @@ export async function saveLesson(topicId: string, blocks: unknown): Promise<Acti
       const idx = typeof i.path[0] === "number" ? i.path[0] : -1;
       throw new ActionError(idx >= 0 ? `Block ${idx + 1}: ${String(i.path.slice(1).join(".") || "block")} ${i.message}` : i.message);
     }
-    await db.lesson.upsert({
-      where: { topicId },
-      create: { topicId, blocks: parsed.data },
-      update: { blocks: parsed.data },
-    });
+    await db.exec(
+      "INSERT INTO lessons (id, topicId, blocks) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE blocks = VALUES(blocks), updatedAt = CURRENT_TIMESTAMP(3)",
+      [newId(), topicId, json(parsed.data)],
+    );
     refresh();
     return "Lesson saved";
   });

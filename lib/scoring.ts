@@ -1,4 +1,4 @@
-import type { QuestionType } from "@/generated/prisma/client";
+import type { QuestionType } from "@/lib/db-types";
 
 export const OPTION_KEYS = ["A", "B", "C", "D", "E", "F"] as const;
 export type OptionKey = (typeof OPTION_KEYS)[number];

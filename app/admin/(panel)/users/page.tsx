@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import type { User } from "@/lib/db-types";
 import { PageShell } from "@/components/admin/page-shell";
 import { Badge, Empty, PageHeader, Table, btn, cx, fmtDate, inputCls } from "@/components/admin/ui";
 
@@ -23,22 +24,24 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
   const page = Math.max(1, Number(sp.page) || 1);
 
-  const where = q
-    ? { OR: [{ phone: { contains: q.replace(/\s/g, "") } }, { name: { contains: q, mode: "insensitive" as const } }] }
-    : {};
-  const [users, total] = await Promise.all([
-    db.user.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip: (page - 1) * PAGE_SIZE,
-      take: PAGE_SIZE,
-      include: {
-        selectedBranch: true,
-        _count: { select: { attempts: { where: { kind: "PAPER" } }, bookmarks: true } },
-      },
-    }),
-    db.user.count({ where }),
+  // The column collation is case-insensitive, so LIKE matches names regardless of case.
+  const like = (s: string) => `%${s.replace(/[\\%_]/g, "\\$&")}%`;
+  const where = q ? "WHERE u.phone LIKE ? OR u.name LIKE ?" : "";
+  const whereArgs = q ? [like(q.replace(/\s/g, "")), like(q)] : [];
+  const [users, totalRow] = await Promise.all([
+    db.query<User & { branchCode: string | null; paperAttempts: number; bookmarkCount: number }>(
+      `SELECT u.*, b.code AS branchCode,
+              (SELECT COUNT(*) FROM attempts a WHERE a.userId = u.id AND a.kind = 'PAPER') AS paperAttempts,
+              (SELECT COUNT(*) FROM bookmarks k WHERE k.userId = u.id) AS bookmarkCount
+         FROM users u LEFT JOIN branches b ON b.id = u.selectedBranchId
+        ${where}
+        ORDER BY u.createdAt DESC
+        LIMIT ? OFFSET ?`,
+      [...whereArgs, PAGE_SIZE, (page - 1) * PAGE_SIZE],
+    ),
+    db.one<{ n: number }>(`SELECT COUNT(*) AS n FROM users u ${where}`, whereArgs),
   ]);
+  const total = totalRow?.n ?? 0;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const pageHref = (p: number) => `/admin/users?${new URLSearchParams({ ...(q && { q }), page: String(p) })}`;
 
@@ -74,10 +77,10 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
                   </Link>
                 </td>
                 <td>{u.name ?? <span className="text-muted">—</span>}</td>
-                <td>{u.selectedBranch ? <Badge tone="accent" mono>{u.selectedBranch.code}</Badge> : <span className="text-muted">—</span>}</td>
+                <td>{u.branchCode ? <Badge tone="accent" mono>{u.branchCode}</Badge> : <span className="text-muted">—</span>}</td>
                 <td className="text-xs text-muted">{fmtDate(u.createdAt)}</td>
-                <td className="text-right font-mono">{u._count.attempts}</td>
-                <td className="text-right font-mono">{u._count.bookmarks}</td>
+                <td className="text-right font-mono">{u.paperAttempts}</td>
+                <td className="text-right font-mono">{u.bookmarkCount}</td>
               </tr>
             ))}
           </tbody>

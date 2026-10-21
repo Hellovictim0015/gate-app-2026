@@ -1,43 +1,53 @@
 import { requireUser } from "@/lib/auth/app-auth";
 import { db } from "@/lib/db";
+import type { Topic } from "@/lib/db-types";
 import { handle, notFound } from "@/lib/api/http";
+
+type TopicRow = Topic & { hasLesson: number; practiceCount: number; pyqCount: number };
 
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/subjects/[id]/topics">) => {
   const user = await requireUser(req);
-  const subject = await db.subject.findFirst({
-    where: { id: (await ctx.params).id, section: { course: { isPublished: true } } },
-    include: {
-      topics: {
-        where: { isPublished: true },
-        orderBy: { order: "asc" },
-        include: {
-          lesson: { select: { id: true } },
-          _count: { select: { practiceMcqs: true, questions: true } },
-        },
-      },
-    },
-  });
+  const subject = await db.one<{ id: string; name: string }>(
+    `SELECT s.id, s.name FROM subjects s
+       JOIN course_sections cs ON cs.id = s.sectionId
+       JOIN courses c ON c.id = cs.courseId
+      WHERE s.id = ? AND c.isPublished = 1`,
+    [(await ctx.params).id],
+  );
   if (!subject) throw notFound("Subject");
 
-  // Practice progress per topic, from the user's open practice attempts.
-  const attempts = await db.attempt.findMany({
-    where: { userId: user.id, kind: "PRACTICE", topicId: { in: subject.topics.map((t) => t.id) } },
-    select: { topicId: true, correctCount: true, wrongCount: true },
-  });
-  const progress = new Map(attempts.map((a) => [a.topicId, a]));
+  const topics = await db.query<TopicRow>(
+    `SELECT t.*,
+            EXISTS (SELECT 1 FROM lessons l WHERE l.topicId = t.id) AS hasLesson,
+            (SELECT COUNT(*) FROM practice_mcqs m WHERE m.topicId = t.id) AS practiceCount,
+            (SELECT COUNT(*) FROM questions q WHERE q.topicId = t.id) AS pyqCount
+       FROM topics t
+      WHERE t.subjectId = ? AND t.isPublished = 1
+      ORDER BY t.\`order\``,
+    [subject.id],
+  );
+
+  // Practice progress per topic, from the user's practice attempts.
+  const progress = topics.length
+    ? await db.query<{ topicId: string; correctCount: number; wrongCount: number }>(
+        "SELECT topicId, correctCount, wrongCount FROM attempts WHERE userId = ? AND kind = 'PRACTICE' AND topicId IN (?)",
+        [user.id, topics.map((t) => t.id)],
+      )
+    : [];
+  const progressOf = new Map(progress.map((a) => [a.topicId, a]));
 
   return Response.json({
     subject: { id: subject.id, name: subject.name },
-    topics: subject.topics.map((t) => {
-      const p = progress.get(t.id);
+    topics: topics.map((t) => {
+      const p = progressOf.get(t.id);
       return {
         id: t.id,
         name: t.name,
         group: t.group,
         order: t.order,
-        hasLesson: !!t.lesson,
-        practiceCount: t._count.practiceMcqs,
-        pyqCount: t._count.questions,
+        hasLesson: t.hasLesson === 1,
+        practiceCount: t.practiceCount,
+        pyqCount: t.pyqCount,
         answeredCount: p ? p.correctCount + p.wrongCount : 0,
         correctCount: p?.correctCount ?? 0,
       };

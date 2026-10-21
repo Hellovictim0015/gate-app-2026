@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import type { Difficulty, Lesson, PracticeMcq, Question, Topic as TopicRow } from "@/lib/db-types";
 import { deleteTopic, toggleTopicPublish } from "@/lib/admin/actions/courses";
 import { deletePracticeMcq } from "@/lib/admin/actions/questions";
 import { PageShell } from "@/components/admin/page-shell";
@@ -31,32 +32,47 @@ async function Topic({ params, searchParams }: Pick<PageProps<"/admin/topics/[id
   const level = LEVELS.find((l) => l === sp.difficulty);
   const page = Math.max(1, Number(sp.page) || 1);
 
-  const topic = await db.topic.findUnique({
-    where: { id },
-    include: {
-      lesson: true,
-      subject: { include: { section: { include: { course: { include: { branch: true } } } } } },
-    },
-  });
+  const topic = await db.one<
+    TopicRow & { subjectName: string; courseId: string; examYear: number; courseIsPublished: boolean; branchCode: string }
+  >(
+    `SELECT t.*, su.name AS subjectName, c.id AS courseId, c.examYear, c.isPublished AS courseIsPublished, b.code AS branchCode
+       FROM topics t
+       JOIN subjects su ON su.id = t.subjectId
+       JOIN course_sections s ON s.id = su.sectionId
+       JOIN courses c ON c.id = s.courseId
+       JOIN branches b ON b.id = c.branchId
+      WHERE t.id = ?`,
+    [id],
+  );
   if (!topic) notFound();
-  const course = topic.subject.section.course;
 
-  const where = { topicId: id, ...(level && { difficulty: level }) };
-  const [mcqs, filtered, counts, pyqs] = await Promise.all([
-    db.practiceMcq.findMany({ where, orderBy: [{ order: "asc" }, { createdAt: "asc" }], skip: (page - 1) * PAGE_SIZE, take: PAGE_SIZE }),
-    db.practiceMcq.count({ where }),
-    db.practiceMcq.groupBy({ by: ["difficulty"], where: { topicId: id }, _count: true }),
-    db.question.findMany({
-      where: { topicId: id },
-      include: { paper: { include: { branch: true } } },
-      orderBy: [{ paper: { year: "desc" } }, { number: "asc" }],
-      take: 30,
-    }),
+  const filter = level ? "AND difficulty = ?" : "";
+  const filterArgs = level ? [level] : [];
+  const [lesson, mcqs, filteredRow, counts, pyqs] = await Promise.all([
+    db.one<Lesson>("SELECT * FROM lessons WHERE topicId = ?", [id]),
+    db.query<PracticeMcq>(
+      `SELECT * FROM practice_mcqs WHERE topicId = ? ${filter} ORDER BY \`order\`, createdAt LIMIT ? OFFSET ?`,
+      [id, ...filterArgs, PAGE_SIZE, (page - 1) * PAGE_SIZE],
+    ),
+    db.one<{ n: number }>(`SELECT COUNT(*) AS n FROM practice_mcqs WHERE topicId = ? ${filter}`, [id, ...filterArgs]),
+    db.query<{ difficulty: Difficulty; n: number }>(
+      "SELECT difficulty, COUNT(*) AS n FROM practice_mcqs WHERE topicId = ? GROUP BY difficulty",
+      [id],
+    ),
+    db.query<Question & { paperYear: number; branchCode: string }>(
+      `SELECT q.*, p.year AS paperYear, b.code AS branchCode
+         FROM questions q JOIN papers p ON p.id = q.paperId JOIN branches b ON b.id = p.branchId
+        WHERE q.topicId = ?
+        ORDER BY p.year DESC, q.number
+        LIMIT 30`,
+      [id],
+    ),
   ]);
-  const count = (l: (typeof LEVELS)[number]) => counts.find((c) => c.difficulty === l)?._count ?? 0;
+  const filtered = filteredRow?.n ?? 0;
+  const count = (l: (typeof LEVELS)[number]) => counts.find((c) => c.difficulty === l)?.n ?? 0;
   const total = LEVELS.reduce((s, l) => s + count(l), 0);
   const pages = Math.max(1, Math.ceil(filtered / PAGE_SIZE));
-  const blocks = Array.isArray(topic.lesson?.blocks) ? topic.lesson.blocks.length : 0;
+  const blocks = Array.isArray(lesson?.blocks) ? lesson.blocks.length : 0;
   const href = (q: Record<string, string | number | undefined>) => {
     const u = new URLSearchParams();
     for (const [k, v] of Object.entries(q)) if (v !== undefined) u.set(k, String(v));
@@ -67,8 +83,8 @@ async function Topic({ params, searchParams }: Pick<PageProps<"/admin/topics/[id
   return (
     <>
       <PageHeader
-        back={{ href: `/admin/courses/${course.id}`, label: `${course.branch.code} ${course.examYear} course` }}
-        eyebrow={`${topic.subject.name}${topic.group ? ` · ${topic.group}` : ""}`}
+        back={{ href: `/admin/courses/${topic.courseId}`, label: `${topic.branchCode} ${topic.examYear} course` }}
+        eyebrow={`${topic.subjectName}${topic.group ? ` · ${topic.group}` : ""}`}
         title={topic.name}
         actions={
           <>
@@ -79,17 +95,17 @@ async function Topic({ params, searchParams }: Pick<PageProps<"/admin/topics/[id
           </>
         }
       />
-      {!course.isPublished && (
+      {!topic.courseIsPublished && (
         <p className="-mt-3 mb-6 rounded-xl bg-warn-bg px-3 py-2 text-sm font-semibold text-warn-ink">
           The course is a draft, so this topic is hidden in the app even when published.
         </p>
       )}
 
       <div className="mb-6 grid gap-6 lg:grid-cols-2">
-        <Card title="Lesson" actions={<LinkButton href={`/admin/topics/${id}/lesson`} variant="primary" className="h-8 px-3 text-xs">{topic.lesson ? "Edit lesson" : "Write lesson"}</LinkButton>}>
-          {topic.lesson ? (
+        <Card title="Lesson" actions={<LinkButton href={`/admin/topics/${id}/lesson`} variant="primary" className="h-8 px-3 text-xs">{lesson ? "Edit lesson" : "Write lesson"}</LinkButton>}>
+          {lesson ? (
             <p className="text-sm text-muted">
-              <span className="font-mono font-bold text-ink">{blocks}</span> blocks · updated {fmtDate(topic.lesson.updatedAt)}
+              <span className="font-mono font-bold text-ink">{blocks}</span> blocks · updated {fmtDate(lesson.updatedAt)}
             </p>
           ) : (
             <p className="text-sm text-muted">No lesson yet. The app hides the Learn tab until one is written.</p>
@@ -205,7 +221,7 @@ async function Topic({ params, searchParams }: Pick<PageProps<"/admin/topics/[id
               {pyqs.map((q) => (
                 <li key={q.id} className="flex gap-3 py-2 text-sm">
                   <Link href={`/admin/papers/${q.paperId}/questions/${q.number}`} className="shrink-0 font-mono font-bold hover:text-accent-ink">
-                    {q.paper.branch.code} {q.paper.year} Q{q.number}
+                    {q.branchCode} {q.paperYear} Q{q.number}
                   </Link>
                   <span className="line-clamp-1 text-muted">{q.text}</span>
                 </li>

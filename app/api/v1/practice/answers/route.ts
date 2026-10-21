@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth/app-auth";
-import { db } from "@/lib/db";
+import { db, json, newId } from "@/lib/db";
+import type { PracticeMcq } from "@/lib/db-types";
 import { handle, notFound, readJson } from "@/lib/api/http";
 import { getPracticeAttempt, refreshPracticeTotals } from "@/lib/api/practice";
 import { getPublishedTopic } from "@/lib/api/published";
@@ -10,24 +11,20 @@ export const POST = handle(async (req) => {
   const user = await requireUser(req);
   const body = await readJson(req, practiceAnswerBody);
 
-  const mcq = await db.practiceMcq.findUnique({ where: { id: body.mcqId } });
+  const mcq = await db.one<PracticeMcq>("SELECT * FROM practice_mcqs WHERE id = ?", [body.mcqId]);
   if (!mcq) throw notFound("Practice question");
   await getPublishedTopic(mcq.topicId);
 
   const attempt = await getPracticeAttempt(user.id, mcq.topicId, true);
   const isCorrect = body.selectedOption === mcq.correctOption;
-  const data = {
-    selectedOptions: [body.selectedOption],
-    isCorrect,
-    marksAwarded: isCorrect ? 1 : 0,
-    timeTakenSec: body.timeTakenSec,
-    answeredAt: new Date(),
-  };
-  await db.attemptAnswer.upsert({
-    where: { attemptId_practiceMcqId: { attemptId: attempt.id, practiceMcqId: mcq.id } },
-    create: { attemptId: attempt.id, practiceMcqId: mcq.id, ...data },
-    update: data,
-  });
+  // One row per (attempt, MCQ): answering again overwrites the earlier answer.
+  await db.exec(
+    `INSERT INTO attempt_answers (id, attemptId, practiceMcqId, selectedOptions, isCorrect, marksAwarded, timeTakenSec, answeredAt)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE selectedOptions = VALUES(selectedOptions), isCorrect = VALUES(isCorrect),
+       marksAwarded = VALUES(marksAwarded), timeTakenSec = VALUES(timeTakenSec), answeredAt = VALUES(answeredAt)`,
+    [newId(), attempt.id, mcq.id, json([body.selectedOption]), isCorrect, isCorrect ? 1 : 0, body.timeTakenSec ?? null, new Date()],
+  );
   await refreshPracticeTotals(attempt.id);
 
   return Response.json({

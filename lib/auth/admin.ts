@@ -11,7 +11,7 @@ export type CurrentAdmin = { id: string; email: string; name: string };
 export async function getAdmin(): Promise<CurrentAdmin | null> {
   const id = await verifyAdminToken((await cookies()).get(ADMIN_COOKIE)?.value);
   if (!id) return null;
-  return db.adminUser.findUnique({ where: { id }, select: { id: true, email: true, name: true } });
+  return db.one<CurrentAdmin>("SELECT id, email, name FROM admin_users WHERE id = ?", [id]);
 }
 
 export async function requireAdmin(): Promise<CurrentAdmin> {

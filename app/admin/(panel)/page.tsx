@@ -25,7 +25,26 @@ async function Dashboard() {
   await connection();
   const weekAgo = daysAgo(7);
 
-  const [
+  // One round trip for every headline number.
+  const counts = (await db.one<Record<string, number>>(
+    `SELECT
+       (SELECT COUNT(*) FROM branches) AS branches,
+       (SELECT COUNT(*) FROM branches WHERE isActive = 1) AS activeBranches,
+       (SELECT COUNT(*) FROM papers) AS papers,
+       (SELECT COUNT(*) FROM papers WHERE isPublished = 1) AS publishedPapers,
+       (SELECT COUNT(*) FROM questions) AS questions,
+       (SELECT COUNT(*) FROM courses) AS courses,
+       (SELECT COUNT(*) FROM topics) AS topics,
+       (SELECT COUNT(*) FROM topics WHERE isPublished = 1) AS publishedTopics,
+       (SELECT COUNT(*) FROM lessons) AS lessons,
+       (SELECT COUNT(*) FROM practice_mcqs) AS mcqs,
+       (SELECT COUNT(*) FROM users) AS users,
+       (SELECT COUNT(*) FROM users WHERE createdAt >= ?) AS newUsers,
+       (SELECT COUNT(*) FROM attempts WHERE kind = 'PAPER' AND status = 'SUBMITTED') AS attempts,
+       (SELECT COUNT(*) FROM attempts WHERE kind = 'PAPER' AND status = 'SUBMITTED' AND submittedAt >= ?) AS weekAttempts`,
+    [weekAgo, weekAgo],
+  ))!;
+  const {
     branches,
     activeBranches,
     papers,
@@ -40,41 +59,52 @@ async function Dashboard() {
     newUsers,
     attempts,
     weekAttempts,
-  ] = await Promise.all([
-    db.branch.count(),
-    db.branch.count({ where: { isActive: true } }),
-    db.paper.count(),
-    db.paper.count({ where: { isPublished: true } }),
-    db.question.count(),
-    db.course.count(),
-    db.topic.count(),
-    db.topic.count({ where: { isPublished: true } }),
-    db.lesson.count(),
-    db.practiceMcq.count(),
-    db.user.count(),
-    db.user.count({ where: { createdAt: { gte: weekAgo } } }),
-    db.attempt.count({ where: { kind: "PAPER", status: "SUBMITTED" } }),
-    db.attempt.count({ where: { kind: "PAPER", status: "SUBMITTED", submittedAt: { gte: weekAgo } } }),
-  ]);
+  } = counts;
 
   // Published topics that still need content: no lesson or fewer than 100 practice MCQs.
-  const gaps = await db.topic.findMany({
-    where: { isPublished: true },
-    include: {
-      lesson: { select: { id: true } },
-      _count: { select: { practiceMcqs: true } },
-      subject: { select: { name: true, section: { select: { course: { select: { examYear: true, branch: { select: { code: true } } } } } } } },
-    },
-    orderBy: [{ subjectId: "asc" }, { order: "asc" }],
-  });
-  const todo = gaps.filter((t) => !t.lesson || t._count.practiceMcqs < PRACTICE_TARGET).slice(0, 12);
+  const todo = await db.query<{
+    id: string;
+    name: string;
+    subjectName: string;
+    examYear: number;
+    branchCode: string;
+    hasLesson: number;
+    mcqCount: number;
+  }>(
+    `SELECT * FROM (
+       SELECT t.id, t.name, s.name AS subjectName, c.examYear, b.code AS branchCode,
+              EXISTS (SELECT 1 FROM lessons l WHERE l.topicId = t.id) AS hasLesson,
+              (SELECT COUNT(*) FROM practice_mcqs m WHERE m.topicId = t.id) AS mcqCount,
+              t.subjectId, t.\`order\`
+         FROM topics t
+         JOIN subjects s ON s.id = t.subjectId
+         JOIN course_sections cs ON cs.id = s.sectionId
+         JOIN courses c ON c.id = cs.courseId
+         JOIN branches b ON b.id = c.branchId
+        WHERE t.isPublished = 1) x
+      WHERE x.hasLesson = 0 OR x.mcqCount < ?
+      ORDER BY x.subjectId, x.\`order\`
+      LIMIT 12`,
+    [PRACTICE_TARGET],
+  );
 
-  const incompletePapers = await db.paper.findMany({
-    where: { isPublished: true },
-    include: { branch: true, _count: { select: { questions: true } } },
-    orderBy: [{ year: "desc" }],
-  });
-  const partial = incompletePapers.filter((p) => p._count.questions < p.totalQuestions).slice(0, 8);
+  const partial = await db.query<{
+    id: string;
+    year: number;
+    session: number;
+    totalQuestions: number;
+    branchCode: string;
+    questionCount: number;
+  }>(
+    `SELECT * FROM (
+       SELECT p.id, p.year, p.session, p.totalQuestions, b.code AS branchCode,
+              (SELECT COUNT(*) FROM questions q WHERE q.paperId = p.id) AS questionCount
+         FROM papers p JOIN branches b ON b.id = p.branchId
+        WHERE p.isPublished = 1) x
+      WHERE x.questionCount < x.totalQuestions
+      ORDER BY x.year DESC
+      LIMIT 8`,
+  );
 
   return (
     <>
@@ -111,13 +141,13 @@ async function Dashboard() {
                   <Link href={`/admin/topics/${t.id}`} className="min-w-0 hover:text-accent-ink">
                     <p className="truncate text-sm font-semibold">{t.name}</p>
                     <p className="truncate text-xs text-muted">
-                      {t.subject.section.course.branch.code} {t.subject.section.course.examYear} · {t.subject.name}
+                      {t.branchCode} {t.examYear} · {t.subjectName}
                     </p>
                   </Link>
                   <div className="flex shrink-0 gap-1.5">
-                    {!t.lesson && <Badge tone="warn">No lesson</Badge>}
-                    <Badge tone={t._count.practiceMcqs >= PRACTICE_TARGET ? "ok" : "neutral"} mono>
-                      {t._count.practiceMcqs}/{PRACTICE_TARGET}
+                    {!t.hasLesson && <Badge tone="warn">No lesson</Badge>}
+                    <Badge tone={t.mcqCount >= PRACTICE_TARGET ? "ok" : "neutral"} mono>
+                      {t.mcqCount}/{PRACTICE_TARGET}
                     </Badge>
                   </div>
                 </li>
@@ -142,12 +172,12 @@ async function Dashboard() {
                   <tr key={p.id}>
                     <td>
                       <Link href={`/admin/papers/${p.id}`} className="font-mono font-bold hover:text-accent-ink">
-                        {p.branch.code} {p.year}
+                        {p.branchCode} {p.year}
                         {p.session > 1 && ` · S${p.session}`}
                       </Link>
                     </td>
                     <td className="text-right font-mono">
-                      {p._count.questions}/{p.totalQuestions}
+                      {p.questionCount}/{p.totalQuestions}
                     </td>
                   </tr>
                 ))}

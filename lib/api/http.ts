@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
-import { Prisma } from "@/generated/prisma/client";
+import { isDuplicate } from "@/lib/db";
 
 export class ApiError extends Error {
   constructor(
@@ -39,8 +39,8 @@ export function errorResponse(err: unknown): Response {
       { status: 400 },
     );
   }
-  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-    return Response.json({ error: { code: "NOT_FOUND", message: "Resource not found" } }, { status: 404 });
+  if (isDuplicate(err)) {
+    return Response.json({ error: { code: "CONFLICT", message: "That already exists" } }, { status: 409 });
   }
   console.error("[api] unhandled error", err);
   return Response.json({ error: { code: "INTERNAL", message: "Something went wrong" } }, { status: 500 });

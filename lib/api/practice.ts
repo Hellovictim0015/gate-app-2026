@@ -1,35 +1,32 @@
 import "server-only";
-import { db } from "@/lib/db";
+import { db, newId } from "@/lib/db";
 
 /** The user's single running practice attempt for a topic; created on first answer. */
 export async function getPracticeAttempt(userId: string, topicId: string, create: true): Promise<{ id: string }>;
 export async function getPracticeAttempt(userId: string, topicId: string, create?: false): Promise<{ id: string } | null>;
 export async function getPracticeAttempt(userId: string, topicId: string, create = false) {
-  const existing = await db.attempt.findFirst({
-    where: { userId, topicId, kind: "PRACTICE" },
-    orderBy: { startedAt: "asc" },
-    select: { id: true },
-  });
+  const existing = await db.one<{ id: string }>(
+    "SELECT id FROM attempts WHERE userId = ? AND topicId = ? AND kind = 'PRACTICE' ORDER BY startedAt LIMIT 1",
+    [userId, topicId],
+  );
   if (existing || !create) return existing;
-  return db.attempt.create({ data: { userId, topicId, kind: "PRACTICE" }, select: { id: true } });
+  const id = newId();
+  await db.exec("INSERT INTO attempts (id, userId, topicId, kind) VALUES (?, ?, ?, 'PRACTICE')", [id, userId, topicId]);
+  return { id };
 }
 
 /** Recomputes the cached counters on a practice attempt from its answers. */
 export async function refreshPracticeTotals(attemptId: string) {
-  const answers = await db.attemptAnswer.findMany({
-    where: { attemptId },
-    select: { isCorrect: true, timeTakenSec: true },
-  });
-  const correctCount = answers.filter((a) => a.isCorrect).length;
-  const wrongCount = answers.length - correctCount;
-  await db.attempt.update({
-    where: { id: attemptId },
-    data: {
-      correctCount,
-      wrongCount,
-      score: correctCount,
-      maxScore: answers.length,
-      timeTakenSec: answers.reduce((s, a) => s + (a.timeTakenSec ?? 0), 0),
-    },
-  });
+  await db.exec(
+    `UPDATE attempts a
+       JOIN (SELECT attemptId,
+                    SUM(isCorrect = 1) AS correct,
+                    SUM(isCorrect = 0) AS wrong,
+                    COUNT(*) AS answered,
+                    COALESCE(SUM(timeTakenSec), 0) AS secs
+               FROM attempt_answers WHERE attemptId = ? GROUP BY attemptId) t ON t.attemptId = a.id
+        SET a.correctCount = t.correct, a.wrongCount = t.wrong, a.score = t.correct,
+            a.maxScore = t.answered, a.timeTakenSec = t.secs`,
+    [attemptId],
+  );
 }

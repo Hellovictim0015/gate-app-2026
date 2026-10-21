@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import type { Branch, Course } from "@/lib/db-types";
 import { toggleCoursePublish } from "@/lib/admin/actions/courses";
 import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
@@ -21,14 +22,16 @@ export default function CoursesPage() {
 async function Courses() {
   await requireAdmin();
   const [courses, branches] = await Promise.all([
-    db.course.findMany({
-      orderBy: [{ examYear: "desc" }, { branch: { order: "asc" } }],
-      include: {
-        branch: true,
-        sections: { select: { subjects: { select: { _count: { select: { topics: true } } } } } },
-      },
-    }),
-    db.branch.findMany({ orderBy: [{ order: "asc" }, { code: "asc" }] }),
+    db.query<Course & { branchCode: string; sectionCount: number; subjectCount: number; topicCount: number }>(
+      `SELECT c.*, b.code AS branchCode,
+              (SELECT COUNT(*) FROM course_sections s WHERE s.courseId = c.id) AS sectionCount,
+              (SELECT COUNT(*) FROM subjects su JOIN course_sections s ON s.id = su.sectionId WHERE s.courseId = c.id) AS subjectCount,
+              (SELECT COUNT(*) FROM topics t JOIN subjects su ON su.id = t.subjectId JOIN course_sections s ON s.id = su.sectionId
+                WHERE s.courseId = c.id) AS topicCount
+         FROM courses c JOIN branches b ON b.id = c.branchId
+        ORDER BY c.examYear DESC, b.\`order\``,
+    ),
+    db.query<Branch>("SELECT * FROM branches ORDER BY `order`, code"),
   ]);
 
   return (
@@ -59,14 +62,12 @@ async function Courses() {
           </thead>
           <tbody>
             {courses.map((c) => {
-              const subjects = c.sections.flatMap((s) => s.subjects);
-              const topics = subjects.reduce((n, s) => n + s._count.topics, 0);
               return (
                 <tr key={c.id}>
                   <td>
                     <Link href={`/admin/courses/${c.id}`} className="flex items-center gap-2 hover:text-accent-ink">
                       <Badge tone="accent" mono>
-                        {c.branch.code} {c.examYear}
+                        {c.branchCode} {c.examYear}
                       </Badge>
                       <span className="font-semibold">{c.title}</span>
                     </Link>
@@ -74,9 +75,9 @@ async function Courses() {
                   <td>
                     <PublishedBadge published={c.isPublished} />
                   </td>
-                  <td className="text-right font-mono">{c.sections.length}</td>
-                  <td className="text-right font-mono">{subjects.length}</td>
-                  <td className="text-right font-mono">{topics}</td>
+                  <td className="text-right font-mono">{c.sectionCount}</td>
+                  <td className="text-right font-mono">{c.subjectCount}</td>
+                  <td className="text-right font-mono">{c.topicCount}</td>
                   <td>
                     <div className="flex justify-end gap-2">
                       <LinkButton href={`/admin/courses/${c.id}`} className="h-8 px-3 text-xs">

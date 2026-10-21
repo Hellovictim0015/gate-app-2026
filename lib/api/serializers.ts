@@ -1,15 +1,18 @@
 import "server-only";
-import type { Branch, PracticeMcq, Question, User } from "@/generated/prisma/client";
+import type { PracticeMcq, Question, User } from "@/lib/db-types";
 import { optionKey } from "@/lib/scoring";
 
 export const options = (texts: string[]) => texts.map((text, i) => ({ key: optionKey(i), text }));
 
-export function publicUser(user: User & { selectedBranch?: Branch | null }) {
+/** User row joined with its selected branch (see USER_WITH_BRANCH in lib/auth/app-auth.ts). */
+export type UserWithBranch = User & { branchCode: string | null; branchName: string | null };
+
+export function publicUser(user: UserWithBranch) {
   return {
     id: user.id,
     phone: user.phone,
     name: user.name,
-    selectedBranch: user.selectedBranch ? { code: user.selectedBranch.code, name: user.selectedBranch.name } : null,
+    selectedBranch: user.branchCode ? { code: user.branchCode, name: user.branchName } : null,
     createdAt: user.createdAt,
   };
 }

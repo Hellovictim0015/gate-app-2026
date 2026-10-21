@@ -5,7 +5,7 @@ Backend and admin panel for **Prashn**, the GATE previous-year-papers and prep a
 - **Mobile API** at `/api/v1`. The contract the Flutter app codes against is [docs/api.md](docs/api.md).
 - **Admin panel** at `/admin` (email + password, separate from app users).
 
-Stack: Next.js 16 (App Router, Cache Components), PostgreSQL + Prisma 7, Zod, JWT (jose).
+Stack: Next.js 16 (App Router, Cache Components), MySQL 8 with plain SQL (mysql2, no ORM), Zod, JWT (jose).
 
 ## Setup
 
@@ -14,7 +14,7 @@ Stack: Next.js 16 (App Router, Cache Components), PostgreSQL + Prisma 7, Zod, JW
 
 ```bash
 npm install
-npx prisma migrate deploy
+npm run db:migrate
 npm run db:seed
 npm run dev
 ```
@@ -35,8 +35,7 @@ No SMS is sent while `SMS_PROVIDER="console"`: the code is printed in the server
 |---|---|
 | `npm run dev` | Dev server |
 | `npm run lint` / `npm run typecheck` | ESLint / route typegen + `tsc` |
-| `npm run db:migrate` | Create and apply a migration after editing `prisma/schema.prisma` |
-| `npm run db:deploy` | Apply migrations (production) |
+| `npm run db:migrate` | Create the database if needed and apply new `db/migrations/*.sql` files |
 | `npm run db:seed` | Seed sample data |
 | `npm run admin:create` | Create or reset an admin |
 
@@ -50,6 +49,8 @@ No SMS is sent while `SMS_PROVIDER="console"`: the code is printed in the server
 | `app/uploads/[...key]` | Serves uploaded images from `storage/uploads/` |
 | `lib/validation/content.ts` | Zod schemas for questions, MCQs and lesson blocks (used by admin, import and seed) |
 | `lib/admin/` | Admin server actions and bulk import |
-| `prisma/` | Schema, migrations, seed |
+| `lib/db.ts`, `lib/db-types.ts` | MySQL pool and query helpers, row types |
+| `db/migrations/` | SQL migrations, applied in name order and recorded in `schema_migrations` |
+| `scripts/` | Migrate, seed and admin scripts |
 
 Uploaded images are stored on local disk in `storage/uploads/` (git-ignored). On a host without a persistent disk, swap `LocalDiskStorage` in [lib/storage.ts](lib/storage.ts) for S3/R2.

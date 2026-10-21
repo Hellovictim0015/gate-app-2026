@@ -6,26 +6,33 @@ import { getPublishedTopic } from "@/lib/api/published";
 
 const LEVELS = ["EASY", "MEDIUM", "HARD"] as const;
 
+type AnswerRow = { isCorrect: boolean | null; timeTakenSec: number | null; difficulty: string; tag: string | null };
+
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/topics/[id]/practice/summary">) => {
   const user = await requireUser(req);
   const topic = await getPublishedTopic((await ctx.params).id);
 
   const [available, attempt] = await Promise.all([
-    db.practiceMcq.groupBy({ by: ["difficulty"], where: { topicId: topic.id }, _count: true }),
+    db.query<{ difficulty: string; n: number }>(
+      "SELECT difficulty, COUNT(*) AS n FROM practice_mcqs WHERE topicId = ? GROUP BY difficulty",
+      [topic.id],
+    ),
     getPracticeAttempt(user.id, topic.id),
   ]);
   const answers = attempt
-    ? await db.attemptAnswer.findMany({
-        where: { attemptId: attempt.id, practiceMcqId: { not: null } },
-        include: { practiceMcq: { select: { difficulty: true, tag: true } } },
-      })
+    ? await db.query<AnswerRow>(
+        `SELECT aa.isCorrect, aa.timeTakenSec, m.difficulty, m.tag
+           FROM attempt_answers aa JOIN practice_mcqs m ON m.id = aa.practiceMcqId
+          WHERE aa.attemptId = ?`,
+        [attempt.id],
+      )
     : [];
 
   const levels = LEVELS.map((level) => {
-    const at = answers.filter((a) => a.practiceMcq?.difficulty === level);
+    const at = answers.filter((a) => a.difficulty === level);
     return {
       difficulty: level,
-      total: available.find((g) => g.difficulty === level)?._count ?? 0,
+      total: available.find((g) => g.difficulty === level)?.n ?? 0,
       answered: at.length,
       correct: at.filter((a) => a.isCorrect).length,
     };
@@ -33,9 +40,7 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/topics/[id]/pra
 
   const wrongByTag = new Map<string, number>();
   for (const a of answers) {
-    if (a.isCorrect === false && a.practiceMcq?.tag) {
-      wrongByTag.set(a.practiceMcq.tag, (wrongByTag.get(a.practiceMcq.tag) ?? 0) + 1);
-    }
+    if (a.isCorrect === false && a.tag) wrongByTag.set(a.tag, (wrongByTag.get(a.tag) ?? 0) + 1);
   }
 
   const answered = answers.length;

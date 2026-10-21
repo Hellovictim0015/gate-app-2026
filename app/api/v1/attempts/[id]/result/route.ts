@@ -1,19 +1,28 @@
 import { requireUser } from "@/lib/auth/app-auth";
 import { db } from "@/lib/db";
+import type { Attempt, AttemptAnswer, PracticeMcq, Question } from "@/lib/db-types";
 import { handle, notFound } from "@/lib/api/http";
 import { revealedMcq, revealedQuestion } from "@/lib/api/serializers";
 import { round2 } from "@/lib/scoring";
 
+type AttemptRow = Attempt & {
+  paperYear: number | null;
+  paperSession: number | null;
+  branchCode: string | null;
+  topicName: string | null;
+};
+
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/attempts/[id]/result">) => {
   const user = await requireUser(req);
-  const attempt = await db.attempt.findFirst({
-    where: { id: (await ctx.params).id, userId: user.id },
-    include: {
-      paper: { include: { branch: true } },
-      topic: true,
-      answers: { include: { question: true, practiceMcq: true } },
-    },
-  });
+  const attempt = await db.one<AttemptRow>(
+    `SELECT a.*, p.year AS paperYear, p.session AS paperSession, b.code AS branchCode, t.name AS topicName
+       FROM attempts a
+       LEFT JOIN papers p ON p.id = a.paperId
+       LEFT JOIN branches b ON b.id = p.branchId
+       LEFT JOIN topics t ON t.id = a.topicId
+      WHERE a.id = ? AND a.userId = ?`,
+    [(await ctx.params).id, user.id],
+  );
   if (!attempt) throw notFound("Attempt");
 
   const summary = {
@@ -28,34 +37,37 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/attempts/[id]/r
     timeTakenSec: attempt.timeTakenSec,
     startedAt: attempt.startedAt,
     submittedAt: attempt.submittedAt,
-    paper: attempt.paper
-      ? { id: attempt.paper.id, branchCode: attempt.paper.branch.code, year: attempt.paper.year, session: attempt.paper.session }
+    paper: attempt.paperId
+      ? { id: attempt.paperId, branchCode: attempt.branchCode, year: attempt.paperYear, session: attempt.paperSession }
       : null,
-    topic: attempt.topic ? { id: attempt.topic.id, name: attempt.topic.name } : null,
+    topic: attempt.topicId ? { id: attempt.topicId, name: attempt.topicName } : null,
   };
+  const answers = await db.query<AttemptAnswer>("SELECT * FROM attempt_answers WHERE attemptId = ?", [attempt.id]);
 
   if (attempt.kind === "PAPER") {
-    const rows = attempt.answers
-      .filter((a) => a.question)
-      .sort((a, b) => a.question!.number - b.question!.number);
+    const questions = await db.query<Question>("SELECT * FROM questions WHERE paperId = ? ORDER BY number", [
+      attempt.paperId,
+    ]);
+    const answerOf = new Map(answers.map((a) => [a.questionId, a]));
+    const rows = questions.filter((q) => answerOf.has(q.id)).map((q) => ({ q, a: answerOf.get(q.id)! }));
 
     const sections = (["GA", "CORE"] as const).map((section) => {
-      const inSection = rows.filter((a) => a.question!.section === section);
+      const inSection = rows.filter((r) => r.q.section === section);
       return {
         section,
-        score: round2(inSection.reduce((s, a) => s + a.marksAwarded, 0)),
-        maxScore: inSection.reduce((s, a) => s + a.question!.marks, 0),
-        correct: inSection.filter((a) => a.isCorrect === true).length,
-        wrong: inSection.filter((a) => a.isCorrect === false).length,
-        skipped: inSection.filter((a) => a.isCorrect === null).length,
+        score: round2(inSection.reduce((s, r) => s + r.a.marksAwarded, 0)),
+        maxScore: inSection.reduce((s, r) => s + r.q.marks, 0),
+        correct: inSection.filter((r) => r.a.isCorrect === true).length,
+        wrong: inSection.filter((r) => r.a.isCorrect === false).length,
+        skipped: inSection.filter((r) => r.a.isCorrect === null).length,
       };
     });
 
     return Response.json({
       attempt: summary,
       sections,
-      questions: rows.map((a) => ({
-        ...revealedQuestion(a.question!),
+      questions: rows.map(({ q, a }) => ({
+        ...revealedQuestion(q),
         yourAnswer: { selectedOptions: a.selectedOptions, natValue: a.natValue },
         isCorrect: a.isCorrect,
         marksAwarded: a.marksAwarded,
@@ -63,15 +75,17 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/attempts/[id]/r
     });
   }
 
+  const mcqIds = answers.map((a) => a.practiceMcqId).filter((id): id is string => !!id);
+  const mcqs = mcqIds.length
+    ? await db.query<PracticeMcq>("SELECT * FROM practice_mcqs WHERE id IN (?) ORDER BY `order`", [mcqIds])
+    : [];
+  const answerOf = new Map(answers.map((a) => [a.practiceMcqId, a]));
   return Response.json({
     attempt: summary,
-    questions: attempt.answers
-      .filter((a) => a.practiceMcq)
-      .sort((a, b) => a.practiceMcq!.order - b.practiceMcq!.order)
-      .map((a) => ({
-        ...revealedMcq(a.practiceMcq!),
-        yourAnswer: a.selectedOptions[0] ?? null,
-        isCorrect: a.isCorrect,
-      })),
+    questions: mcqs.map((m) => ({
+      ...revealedMcq(m),
+      yourAnswer: answerOf.get(m.id)?.selectedOptions[0] ?? null,
+      isCorrect: answerOf.get(m.id)?.isCorrect ?? null,
+    })),
   });
 });

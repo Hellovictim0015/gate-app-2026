@@ -1,17 +1,16 @@
 /**
- * Development seed. Safe to run more than once (upserts / skip-if-present).
- *   npm run db:seed
+ * Development seed. Safe to run more than once (skips rows that already exist).
+ *   npm run db:migrate && npm run db:seed
  *
  * Everything marked [Sample] is placeholder content, not a real GATE question.
  */
-import "dotenv/config";
 import bcrypt from "bcryptjs";
 import type { z } from "zod";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../generated/prisma/client";
+import type { RowDataPacket } from "mysql2/promise";
 import { lessonBlocks, practiceMcqInput, questionInput } from "../lib/validation/content";
+import { connect, newId } from "./script-db";
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+const pool = connect();
 
 // All 30 GATE papers. Order follows the Home screen design, then the rest alphabetically.
 const BRANCHES: [code: string, name: string][] = [
@@ -215,36 +214,39 @@ const SAMPLE_PAPER_QUESTIONS: Q[] = [
   },
 ];
 
-async function findOrCreate<T>(find: () => Promise<T | null>, create: () => Promise<T>) {
-  return (await find()) ?? (await create());
+type Row = RowDataPacket & { id: string };
+
+/** Returns the id of the row matching `where`, inserting `values` first if there is none. */
+async function idOf(table: string, where: Record<string, unknown>, values: Record<string, unknown> = {}) {
+  const keys = Object.keys(where);
+  const [rows] = await pool.query<Row[]>(
+    `SELECT id FROM ${table} WHERE ${keys.map((k) => `\`${k}\` = ?`).join(" AND ")} LIMIT 1`,
+    keys.map((k) => where[k]),
+  );
+  if (rows[0]) return rows[0].id;
+  const id = newId();
+  await pool.query(`INSERT INTO ${table} SET ?`, [{ id, ...where, ...values }]);
+  return id;
 }
 
 async function main() {
-  // Branches
+  // Branches (name and order kept in sync with the list above)
   for (const [i, [code, name]] of BRANCHES.entries()) {
-    await db.branch.upsert({ where: { code }, create: { code, name, order: i + 1 }, update: { name, order: i + 1 } });
+    await pool.query(
+      "INSERT INTO branches (id, code, name, `order`) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE name = VALUES(name), `order` = VALUES(`order`)",
+      [newId(), code, name, i + 1],
+    );
   }
-  const me = await db.branch.findUniqueOrThrow({ where: { code: "ME" } });
+  const meId = await idOf("branches", { code: "ME" });
   console.log(`✓ ${BRANCHES.length} branches`);
 
   // ME 2027 course → sections → subjects
-  const course = await db.course.upsert({
-    where: { branchId_examYear: { branchId: me.id, examYear: 2027 } },
-    create: { branchId: me.id, examYear: 2027, title: "GATE 2027 Mechanical", isPublished: true },
-    update: {},
-  });
+  const courseId = await idOf("courses", { branchId: meId, examYear: 2027 }, { title: "GATE 2027 Mechanical", isPublished: true });
   const subjectIds = new Map<string, string>();
   for (const [si, s] of ME_SECTIONS.entries()) {
-    const section = await findOrCreate(
-      () => db.courseSection.findFirst({ where: { courseId: course.id, name: s.name } }),
-      () => db.courseSection.create({ data: { courseId: course.id, name: s.name, order: si + 1 } }),
-    );
+    const sectionId = await idOf("course_sections", { courseId, name: s.name }, { order: si + 1 });
     for (const [ji, name] of s.subjects.entries()) {
-      const subject = await findOrCreate(
-        () => db.subject.findFirst({ where: { sectionId: section.id, name } }),
-        () => db.subject.create({ data: { sectionId: section.id, name, order: ji + 1 } }),
-      );
-      subjectIds.set(name, subject.id);
+      subjectIds.set(name, await idOf("subjects", { sectionId, name }, { order: ji + 1 }));
     }
   }
   console.log(`✓ ME 2027 course: ${ME_SECTIONS.length} sections, ${subjectIds.size} subjects`);
@@ -256,49 +258,47 @@ async function main() {
   for (const g of GA_TOPICS) {
     for (const name of g.topics) {
       order += 1;
-      const topic = await findOrCreate(
-        () => db.topic.findFirst({ where: { subjectId: gaId, name } }),
-        () => db.topic.create({ data: { subjectId: gaId, name, group: g.group, order, isPublished: true } }),
-      );
-      topicIds.set(name, topic.id);
+      topicIds.set(name, await idOf("topics", { subjectId: gaId, name }, { group: g.group, order, isPublished: true }));
     }
   }
   console.log(`✓ ${topicIds.size} General Aptitude topics`);
 
   // Ratios & percentages: lesson + practice MCQs
   const ratioId = topicIds.get("Ratios & percentages")!;
-  await db.lesson.upsert({
-    where: { topicId: ratioId },
-    create: { topicId: ratioId, blocks: RATIO_LESSON },
-    update: {},
-  });
-  if ((await db.practiceMcq.count({ where: { topicId: ratioId } })) === 0) {
-    await db.practiceMcq.createMany({
-      data: RATIO_MCQS.map(([difficulty, text, options, correctOption, explanation, tag], i) => ({
-        topicId: ratioId,
-        ...practiceMcqInput.parse({
-          difficulty, order: i + 1, text: S + text, options: [...options], correctOption, explanation, tag,
-        }),
-      })),
-    });
+  await pool.query("INSERT IGNORE INTO lessons (id, topicId, blocks) VALUES (?, ?, ?)", [
+    newId(),
+    ratioId,
+    JSON.stringify(RATIO_LESSON),
+  ]);
+  const [[{ n }]] = await pool.query<(RowDataPacket & { n: number })[]>(
+    "SELECT COUNT(*) AS n FROM practice_mcqs WHERE topicId = ?",
+    [ratioId],
+  );
+  if (n === 0) {
+    for (const [i, [difficulty, text, options, correctOption, explanation, tag]] of RATIO_MCQS.entries()) {
+      const m = practiceMcqInput.parse({ difficulty, order: i + 1, text: S + text, options: [...options], correctOption, explanation, tag });
+      await pool.query("INSERT INTO practice_mcqs SET ?", [
+        { id: newId(), topicId: ratioId, ...m, options: JSON.stringify(m.options) },
+      ]);
+    }
   }
   console.log(`✓ Lesson + ${RATIO_MCQS.length} practice MCQs for "Ratios & percentages"`);
 
   // ME papers 2017–2026 with a few sample questions each
   for (let year = 2017; year <= 2026; year++) {
-    const paper = await db.paper.upsert({
-      where: { branchId_year_session: { branchId: me.id, year, session: 1 } },
-      create: { branchId: me.id, year, isPublished: true },
-      update: {},
-    });
+    const paperId = await idOf("papers", { branchId: meId, year, session: 1 }, { isPublished: true });
     for (const { topic, ...raw } of SAMPLE_PAPER_QUESTIONS) {
       const q = questionInput.parse(raw);
-      const data = { ...q, topicId: topic ? (topicIds.get(topic) ?? null) : null };
-      await db.question.upsert({
-        where: { paperId_number: { paperId: paper.id, number: q.number } },
-        create: { paperId: paper.id, ...data },
-        update: {},
-      });
+      await pool.query("INSERT IGNORE INTO questions SET ?", [
+        {
+          id: newId(),
+          paperId,
+          ...q,
+          options: JSON.stringify(q.options),
+          correctOptions: JSON.stringify(q.correctOptions),
+          topicId: topic ? (topicIds.get(topic) ?? null) : null,
+        },
+      ]);
     }
   }
   console.log(`✓ ME papers 2017–2026 with ${SAMPLE_PAPER_QUESTIONS.length} sample questions each`);
@@ -307,11 +307,12 @@ async function main() {
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
   if (email && password) {
-    await db.adminUser.upsert({
-      where: { email },
-      create: { email, name: "Admin", passwordHash: await bcrypt.hash(password, 12) },
-      update: {},
-    });
+    await pool.query("INSERT IGNORE INTO admin_users (id, email, name, passwordHash) VALUES (?, ?, ?, ?)", [
+      newId(),
+      email,
+      "Admin",
+      await bcrypt.hash(password, 12),
+    ]);
     console.log(`✓ Admin ${email}`);
   } else {
     console.log("· Skipped admin (set ADMIN_EMAIL and ADMIN_PASSWORD, or run npm run admin:create)");
@@ -321,6 +322,6 @@ async function main() {
 main()
   .catch((e) => {
     console.error(e);
-    process.exit(1);
+    process.exitCode = 1;
   })
-  .finally(() => db.$disconnect());
+  .finally(() => pool.end());

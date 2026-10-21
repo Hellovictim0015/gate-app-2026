@@ -4,7 +4,8 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/admin";
-import { db } from "@/lib/db";
+import { db, newId } from "@/lib/db";
+import type { Paper } from "@/lib/db-types";
 import { ActionError, type ActionState, bool, num, runAction, str } from "@/lib/admin/action-state";
 
 // ───────────── Branches ─────────────
@@ -30,8 +31,8 @@ export async function saveBranch(_: ActionState, fd: FormData): Promise<ActionSt
       isActive: bool(fd, "isActive"),
     });
     const id = str(fd, "id");
-    if (id) await db.branch.update({ where: { id }, data });
-    else await db.branch.create({ data });
+    if (id) await db.exec("UPDATE branches SET ? WHERE id = ?", [data, id]);
+    else await db.exec("INSERT INTO branches SET ?", [{ id: newId(), ...data }]);
     refresh();
     return id ? "Branch saved" : `Branch ${data.code} added`;
   });
@@ -40,21 +41,20 @@ export async function saveBranch(_: ActionState, fd: FormData): Promise<ActionSt
 export async function toggleBranch(fd: FormData) {
   await requireAdmin();
   const id = String(fd.get("id"));
-  const b = await db.branch.findUniqueOrThrow({ where: { id } });
-  await db.branch.update({ where: { id }, data: { isActive: !b.isActive } });
+  await db.exec("UPDATE branches SET isActive = NOT isActive WHERE id = ?", [id]);
   refresh();
 }
 
 export async function deleteBranch(fd: FormData) {
   await requireAdmin();
   const id = String(fd.get("id"));
-  const used = await db.branch.findUniqueOrThrow({
-    where: { id },
-    include: { _count: { select: { papers: true, courses: true } } },
-  });
+  const used = await db.one<{ n: number }>(
+    "SELECT (SELECT COUNT(*) FROM papers WHERE branchId = ?) + (SELECT COUNT(*) FROM courses WHERE branchId = ?) AS n",
+    [id, id],
+  );
   // Deleting would cascade to papers and courses; make the admin remove those first.
-  if (used._count.papers || used._count.courses) return;
-  await db.branch.delete({ where: { id } });
+  if (used && used.n > 0) return;
+  await db.exec("DELETE FROM branches WHERE id = ?", [id]);
   refresh();
 }
 
@@ -84,11 +84,14 @@ export async function createPaper(_: ActionState, fd: FormData): Promise<ActionS
   const result = await runAction(async () => {
     await requireAdmin();
     const data = readPaper(fd);
-    const exists = await db.paper.findUnique({
-      where: { branchId_year_session: { branchId: data.branchId, year: data.year, session: data.session } },
-    });
+    const exists = await db.one<Paper>("SELECT id FROM papers WHERE branchId = ? AND year = ? AND session = ?", [
+      data.branchId,
+      data.year,
+      data.session,
+    ]);
     if (exists) throw new ActionError("That paper already exists");
-    id = (await db.paper.create({ data })).id;
+    id = newId();
+    await db.exec("INSERT INTO papers SET ?", [{ id, ...data }]);
   });
   if (result?.ok) redirect(`/admin/papers/${id}`);
   return result;
@@ -98,7 +101,7 @@ export async function updatePaper(_: ActionState, fd: FormData): Promise<ActionS
   return runAction(async () => {
     await requireAdmin();
     const id = z.string().min(1).parse(fd.get("id"));
-    await db.paper.update({ where: { id }, data: readPaper(fd) });
+    await db.exec("UPDATE papers SET ? WHERE id = ?", [readPaper(fd), id]);
     refresh();
     return "Paper saved";
   });
@@ -107,13 +110,12 @@ export async function updatePaper(_: ActionState, fd: FormData): Promise<ActionS
 export async function togglePaperPublish(fd: FormData) {
   await requireAdmin();
   const id = String(fd.get("id"));
-  const p = await db.paper.findUniqueOrThrow({ where: { id } });
-  await db.paper.update({ where: { id }, data: { isPublished: !p.isPublished } });
+  await db.exec("UPDATE papers SET isPublished = NOT isPublished WHERE id = ?", [id]);
   refresh();
 }
 
 export async function deletePaper(fd: FormData) {
   await requireAdmin();
-  await db.paper.delete({ where: { id: String(fd.get("id")) } });
+  await db.exec("DELETE FROM papers WHERE id = ?", [String(fd.get("id"))]);
   redirect("/admin/papers");
 }

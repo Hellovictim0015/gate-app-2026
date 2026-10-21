@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash, randomInt, timingSafeEqual } from "node:crypto";
-import { db } from "@/lib/db";
+import { db, newId, transaction } from "@/lib/db";
+import type { OtpRequest } from "@/lib/db-types";
 import { env, isProduction } from "@/lib/env";
 import { ApiError } from "@/lib/api/http";
 import { getSmsSender } from "./sms";
@@ -18,7 +19,9 @@ function sameHash(a: string, b: string) {
 }
 
 export async function sendOtp(phone: string) {
-  const latest = await db.otpRequest.findFirst({ where: { phone }, orderBy: { createdAt: "desc" } });
+  const latest = await db.one<OtpRequest>("SELECT * FROM otp_requests WHERE phone = ? ORDER BY createdAt DESC LIMIT 1", [
+    phone,
+  ]);
   const now = Date.now();
   if (latest) {
     const waitSec = Math.ceil((latest.createdAt.getTime() + OTP_RESEND_AFTER_SEC * 1000 - now) / 1000);
@@ -30,13 +33,16 @@ export async function sendOtp(phone: string) {
   }
 
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
-  await db.$transaction([
+  await transaction(async (tx) => {
     // Only the newest code is valid.
-    db.otpRequest.updateMany({ where: { phone, consumedAt: null }, data: { consumedAt: new Date(now) } }),
-    db.otpRequest.create({
-      data: { phone, codeHash: hashCode(code), expiresAt: new Date(now + OTP_TTL_SEC * 1000) },
-    }),
-  ]);
+    await tx.exec("UPDATE otp_requests SET consumedAt = ? WHERE phone = ? AND consumedAt IS NULL", [new Date(now), phone]);
+    await tx.exec("INSERT INTO otp_requests (id, phone, codeHash, expiresAt) VALUES (?, ?, ?, ?)", [
+      newId(),
+      phone,
+      hashCode(code),
+      new Date(now + OTP_TTL_SEC * 1000),
+    ]);
+  });
   await getSmsSender().sendOtp(phone, code);
 
   return { expiresInSec: OTP_TTL_SEC, resendAfterSec: OTP_RESEND_AFTER_SEC };
@@ -44,10 +50,10 @@ export async function sendOtp(phone: string) {
 
 /** Throws ApiError on any failure; returns normally when the code is accepted. */
 export async function verifyOtp(phone: string, code: string) {
-  const req = await db.otpRequest.findFirst({
-    where: { phone, consumedAt: null },
-    orderBy: { createdAt: "desc" },
-  });
+  const req = await db.one<OtpRequest>(
+    "SELECT * FROM otp_requests WHERE phone = ? AND consumedAt IS NULL ORDER BY createdAt DESC LIMIT 1",
+    [phone],
+  );
   if (!req) throw new ApiError(400, "OTP_NOT_REQUESTED", "Request a code first");
   if (req.expiresAt.getTime() < Date.now()) throw new ApiError(400, "OTP_EXPIRED", "Code expired, request a new one");
   if (req.attempts >= OTP_MAX_ATTEMPTS) {
@@ -58,15 +64,15 @@ export async function verifyOtp(phone: string, code: string) {
   const ok = sameHash(hashCode(code), req.codeHash) || (!isProduction() && !!devCode && code === devCode);
 
   if (!ok) {
-    const updated = await db.otpRequest.update({ where: { id: req.id }, data: { attempts: { increment: 1 } } });
-    const attemptsLeft = Math.max(0, OTP_MAX_ATTEMPTS - updated.attempts);
+    await db.exec("UPDATE otp_requests SET attempts = attempts + 1 WHERE id = ?", [req.id]);
+    const attemptsLeft = Math.max(0, OTP_MAX_ATTEMPTS - (req.attempts + 1));
     throw new ApiError(400, "OTP_INVALID", "Incorrect code", { attemptsLeft });
   }
 
   // Conditional update so two concurrent verifies can't both succeed.
-  const consumed = await db.otpRequest.updateMany({
-    where: { id: req.id, consumedAt: null },
-    data: { consumedAt: new Date() },
-  });
-  if (consumed.count === 0) throw new ApiError(400, "OTP_NOT_REQUESTED", "Request a code first");
+  const consumed = await db.exec("UPDATE otp_requests SET consumedAt = ? WHERE id = ? AND consumedAt IS NULL", [
+    new Date(),
+    req.id,
+  ]);
+  if (consumed.affectedRows === 0) throw new ApiError(400, "OTP_NOT_REQUESTED", "Request a code first");
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import type { Branch, Course as CourseRow, CourseSection, Subject, Topic } from "@/lib/db-types";
 import { deleteCourse, deleteSection, deleteSubject, toggleCoursePublish, toggleTopicPublish } from "@/lib/admin/actions/courses";
 import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
@@ -25,28 +26,37 @@ export default function CoursePage({ params }: PageProps<"/admin/courses/[id]">)
 async function Course({ params }: { params: PageProps<"/admin/courses/[id]">["params"] }) {
   await requireAdmin();
   const { id } = await params;
-  const course = await db.course.findUnique({
-    where: { id },
-    include: {
-      branch: true,
-      sections: {
-        orderBy: { order: "asc" },
-        include: {
-          subjects: {
-            orderBy: { order: "asc" },
-            include: {
-              topics: {
-                orderBy: { order: "asc" },
-                include: { lesson: { select: { id: true } }, _count: { select: { practiceMcqs: true, questions: true } } },
-              },
-            },
-          },
-        },
-      },
-    },
-  });
-  if (!course) notFound();
-  const branches = await db.branch.findMany({ orderBy: [{ order: "asc" }, { code: "asc" }] });
+  const row = await db.one<CourseRow & { branchName: string }>(
+    "SELECT c.*, b.name AS branchName FROM courses c JOIN branches b ON b.id = c.branchId WHERE c.id = ?",
+    [id],
+  );
+  if (!row) notFound();
+  const [sections, subjects, topics, branches] = await Promise.all([
+    db.query<CourseSection>("SELECT * FROM course_sections WHERE courseId = ? ORDER BY `order`", [id]),
+    db.query<Subject>(
+      "SELECT su.* FROM subjects su JOIN course_sections s ON s.id = su.sectionId WHERE s.courseId = ? ORDER BY su.`order`",
+      [id],
+    ),
+    db.query<Topic & { hasLesson: number; mcqCount: number; pyqCount: number }>(
+      `SELECT t.*,
+              EXISTS (SELECT 1 FROM lessons l WHERE l.topicId = t.id) AS hasLesson,
+              (SELECT COUNT(*) FROM practice_mcqs m WHERE m.topicId = t.id) AS mcqCount,
+              (SELECT COUNT(*) FROM questions q WHERE q.topicId = t.id) AS pyqCount
+         FROM topics t JOIN subjects su ON su.id = t.subjectId JOIN course_sections s ON s.id = su.sectionId
+        WHERE s.courseId = ? ORDER BY t.\`order\``,
+      [id],
+    ),
+    db.query<Branch>("SELECT * FROM branches ORDER BY `order`, code"),
+  ]);
+  const course = {
+    ...row,
+    sections: sections.map((s) => ({
+      ...s,
+      subjects: subjects
+        .filter((su) => su.sectionId === s.id)
+        .map((su) => ({ ...su, topics: topics.filter((t) => t.subjectId === su.id) })),
+    })),
+  };
 
   const groups = [...new Set(course.sections.flatMap((s) => s.subjects.flatMap((sub) => sub.topics.map((t) => t.group))).filter(Boolean))];
   // Subjects are numbered 01, 02… across the whole course, as in the app.
@@ -56,7 +66,7 @@ async function Course({ params }: { params: PageProps<"/admin/courses/[id]">["pa
     <>
       <PageHeader
         back={{ href: "/admin/courses", label: "Courses" }}
-        eyebrow={`${course.branch.name} · GATE ${course.examYear}`}
+        eyebrow={`${course.branchName} · GATE ${course.examYear}`}
         title={course.title}
         actions={
           <>
@@ -131,11 +141,11 @@ async function Course({ params }: { params: PageProps<"/admin/courses/[id]">["pa
                                 {t.group && <span className="ml-2 text-xs font-normal text-muted">{t.group}</span>}
                               </Link>
                               <div className="flex flex-wrap items-center gap-1.5">
-                                {t.lesson ? <Badge tone="ok">Lesson</Badge> : <Badge tone="warn">No lesson</Badge>}
-                                <Badge tone={t._count.practiceMcqs >= PRACTICE_TARGET ? "ok" : "neutral"} mono>
-                                  {t._count.practiceMcqs}/{PRACTICE_TARGET} MCQs
+                                {t.hasLesson === 1 ? <Badge tone="ok">Lesson</Badge> : <Badge tone="warn">No lesson</Badge>}
+                                <Badge tone={t.mcqCount >= PRACTICE_TARGET ? "ok" : "neutral"} mono>
+                                  {t.mcqCount}/{PRACTICE_TARGET} MCQs
                                 </Badge>
-                                <Badge mono>{t._count.questions} PYQs</Badge>
+                                <Badge mono>{t.pyqCount} PYQs</Badge>
                                 <PublishedBadge published={t.isPublished} />
                               </div>
                               <ActionButton action={toggleTopicPublish} fields={{ id: t.id }} variant={t.isPublished ? "secondary" : "soft"}>

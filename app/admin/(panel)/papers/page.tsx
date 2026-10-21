@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import type { Branch, Paper } from "@/lib/db-types";
 import { togglePaperPublish } from "@/lib/admin/actions/catalog";
 import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
@@ -25,14 +26,18 @@ async function Papers({ searchParams }: { searchParams: PageProps<"/admin/papers
   const sp = await searchParams;
   const code = typeof sp.branch === "string" ? sp.branch.toUpperCase() : undefined;
 
-  const branches = await db.branch.findMany({ orderBy: [{ order: "asc" }, { code: "asc" }] });
+  const branches = await db.query<Branch>("SELECT * FROM branches ORDER BY `order`, code");
   const current = branches.find((b) => b.code === code);
-  const papers = await db.paper.findMany({
-    where: current ? { branchId: current.id } : {},
-    include: { branch: true, _count: { select: { questions: true, attempts: true } } },
-    orderBy: [{ year: "desc" }, { branch: { order: "asc" } }, { session: "asc" }],
-    take: 300,
-  });
+  const papers = await db.query<Paper & { branchCode: string; branchName: string; questionCount: number; attemptCount: number }>(
+    `SELECT p.*, b.code AS branchCode, b.name AS branchName,
+            (SELECT COUNT(*) FROM questions q WHERE q.paperId = p.id) AS questionCount,
+            (SELECT COUNT(*) FROM attempts a WHERE a.paperId = p.id) AS attemptCount
+       FROM papers p JOIN branches b ON b.id = p.branchId
+      ${current ? "WHERE p.branchId = ?" : ""}
+      ORDER BY p.year DESC, b.\`order\`, p.session
+      LIMIT 300`,
+    current ? [current.id] : [],
+  );
   const latestYear = papers[0]?.year ?? thisYear();
 
   return (
@@ -77,16 +82,16 @@ async function Papers({ searchParams }: { searchParams: PageProps<"/admin/papers
           </thead>
           <tbody>
             {papers.map((p) => {
-              const pct = Math.min(100, Math.round((p._count.questions / p.totalQuestions) * 100));
+              const pct = Math.min(100, Math.round((p.questionCount / p.totalQuestions) * 100));
               return (
                 <tr key={p.id}>
                   <td>
                     <Link href={`/admin/papers/${p.id}`} className="flex items-center gap-2 hover:text-accent-ink">
                       <span className="font-mono text-base font-bold">
-                        {p.branch.code} {p.year}
+                        {p.branchCode} {p.year}
                       </span>
                       {p.session > 1 && <Badge mono>Set {p.session}</Badge>}
-                      <span className="hidden text-xs text-muted sm:inline">{p.branch.name}</span>
+                      <span className="hidden text-xs text-muted sm:inline">{p.branchName}</span>
                     </Link>
                   </td>
                   <td>
@@ -98,11 +103,11 @@ async function Papers({ searchParams }: { searchParams: PageProps<"/admin/papers
                         <div className={cx("h-full rounded-full", pct === 100 ? "bg-ok" : "bg-accent")} style={{ width: `${pct}%` }} />
                       </div>
                       <span className="font-mono text-xs text-muted">
-                        {p._count.questions}/{p.totalQuestions}
+                        {p.questionCount}/{p.totalQuestions}
                       </span>
                     </div>
                   </td>
-                  <td className="text-right font-mono">{p._count.attempts}</td>
+                  <td className="text-right font-mono">{p.attemptCount}</td>
                   <td>
                     <div className="flex justify-end gap-2">
                       <LinkButton href={`/admin/papers/${p.id}`} className="h-8 px-3 text-xs">

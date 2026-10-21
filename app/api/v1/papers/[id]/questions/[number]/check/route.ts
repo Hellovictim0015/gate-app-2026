@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth/app-auth";
 import { db } from "@/lib/db";
+import type { Question } from "@/lib/db-types";
 import { handle, notFound, readJson } from "@/lib/api/http";
 import { getPublishedPaper } from "@/lib/api/published";
 import { scoreQuestion } from "@/lib/scoring";
@@ -13,7 +14,7 @@ export const POST = handle(async (req, ctx: RouteContext<"/api/v1/papers/[id]/qu
   const n = Number(number);
   if (!Number.isInteger(n)) throw notFound("Question");
 
-  const q = await db.question.findUnique({ where: { paperId_number: { paperId: paper.id, number: n } } });
+  const q = await db.one<Question>("SELECT * FROM questions WHERE paperId = ? AND number = ?", [paper.id, n]);
   if (!q) throw notFound("Question");
 
   const body = await readJson(req, checkAnswerBody);

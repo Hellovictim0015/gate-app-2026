@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import type { AdminUser } from "@/lib/db-types";
 import { endAdminSession, startAdminSession } from "@/lib/auth/admin";
 import type { ActionState } from "@/lib/admin/action-state";
 
@@ -25,7 +26,7 @@ export async function login(_: ActionState, fd: FormData): Promise<ActionState> 
   });
   if (!parsed.success) return { ok: false, message: "Enter your email and password", at: Date.now() };
 
-  const admin = await db.adminUser.findUnique({ where: { email: parsed.data.email } });
+  const admin = await db.one<AdminUser>("SELECT * FROM admin_users WHERE email = ?", [parsed.data.email]);
   const valid = await bcrypt.compare(parsed.data.password, admin?.passwordHash ?? (await getDummyHash()));
   if (!admin || !valid) {
     return { ok: false, message: "Email or password is incorrect", values: { email: parsed.data.email }, at: Date.now() };

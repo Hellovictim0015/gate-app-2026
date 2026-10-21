@@ -2,7 +2,9 @@
 
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/admin";
-import { db } from "@/lib/db";
+import { db, newId, transaction } from "@/lib/db";
+import type { Paper } from "@/lib/db-types";
+import { mcqColumns, questionColumns } from "@/lib/admin/columns";
 import { MAX_ROWS, parseRows, validatePractice, validateQuestions, type RowError, type TopicLookup } from "@/lib/admin/import";
 
 const request = z.object({
@@ -30,10 +32,14 @@ export type ImportResult = {
 const fail = (message: string): ImportResult => ({ ok: false, message, total: 0, validCount: 0, errors: [], created: 0, updated: 0, committed: false });
 
 async function topicLookup(branchId: string): Promise<TopicLookup> {
-  const topics = await db.topic.findMany({
-    where: { subject: { section: { course: { branchId } } } },
-    select: { id: true, name: true },
-  });
+  const topics = await db.query<{ id: string; name: string }>(
+    `SELECT t.id, t.name FROM topics t
+       JOIN subjects s ON s.id = t.subjectId
+       JOIN course_sections cs ON cs.id = s.sectionId
+       JOIN courses c ON c.id = cs.courseId
+      WHERE c.branchId = ?`,
+    [branchId],
+  );
   const byName = new Map<string, string[]>();
   for (const t of topics) byName.set(t.name.toLowerCase(), [...(byName.get(t.name.toLowerCase()) ?? []), t.id]);
   return { byId: new Map(topics.map((t) => [t.id, t.name])), byName };
@@ -52,10 +58,11 @@ async function run(input: ImportRequest, commit: boolean): Promise<ImportResult>
   if (rows.length > MAX_ROWS) return fail(`Too many rows (${rows.length}). Split the file into parts of ${MAX_ROWS}.`);
 
   if (kind === "questions") {
-    const paper = await db.paper.findUnique({ where: { id: targetId }, include: { questions: { select: { number: true } } } });
+    const paper = await db.one<Paper>("SELECT * FROM papers WHERE id = ?", [targetId]);
     if (!paper) return fail("Paper not found");
+    const numbers = await db.query<{ number: number }>("SELECT number FROM questions WHERE paperId = ?", [paper.id]);
     const { valid, errors } = validateQuestions(rows, paper.totalQuestions, await topicLookup(paper.branchId));
-    const existing = new Set(paper.questions.map((q) => q.number));
+    const existing = new Set(numbers.map((q) => q.number));
     const updated = valid.filter((v) => existing.has(v.data.number)).length;
     const result: ImportResult = {
       ok: errors.length === 0,
@@ -70,19 +77,17 @@ async function run(input: ImportRequest, commit: boolean): Promise<ImportResult>
     if (errors.length && !skipInvalid) return { ...result, message: "Fix the errors or choose to skip invalid rows" };
     if (valid.length === 0) return { ...result, ok: false, message: "No valid rows to import" };
 
-    await db.$transaction(
-      valid.map(({ data }) =>
-        db.question.upsert({
-          where: { paperId_number: { paperId: paper.id, number: data.number } },
-          create: { paperId: paper.id, ...data },
-          update: data,
-        }),
-      ),
-    );
+    // All rows or none.
+    await transaction(async (tx) => {
+      for (const { data } of valid) {
+        const cols = questionColumns(data);
+        await tx.exec("INSERT INTO questions SET ? ON DUPLICATE KEY UPDATE ?", [{ id: newId(), paperId: paper.id, ...cols }, cols]);
+      }
+    });
     return { ...result, ok: true, committed: true };
   }
 
-  const topic = await db.topic.findUnique({ where: { id: targetId } });
+  const topic = await db.one<{ id: string }>("SELECT id FROM topics WHERE id = ?", [targetId]);
   if (!topic) return fail("Topic not found");
   const { valid, errors } = validatePractice(rows);
   const result: ImportResult = {
@@ -99,9 +104,14 @@ async function run(input: ImportRequest, commit: boolean): Promise<ImportResult>
   if (valid.length === 0) return { ...result, ok: false, message: "No valid rows to import" };
 
   // Rows without an order go after the topic's current last MCQ, in file order.
-  let next = ((await db.practiceMcq.aggregate({ where: { topicId: topic.id }, _max: { order: true } }))._max.order ?? 0) + 1;
-  await db.practiceMcq.createMany({
-    data: valid.map(({ data }) => ({ ...data, topicId: topic.id, order: data.order || next++ })),
+  const last = await db.one<{ max: number | null }>("SELECT MAX(`order`) AS max FROM practice_mcqs WHERE topicId = ?", [topic.id]);
+  let next = (last?.max ?? 0) + 1;
+  await transaction(async (tx) => {
+    for (const { data } of valid) {
+      await tx.exec("INSERT INTO practice_mcqs SET ?", [
+        { id: newId(), topicId: topic.id, ...mcqColumns(data), order: data.order || next++ },
+      ]);
+    }
   });
   return { ...result, ok: true, committed: true };
 }

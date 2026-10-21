@@ -3,10 +3,8 @@
  *   npm run admin:create -- admin@example.com "a strong password" "Full Name"
  * Falls back to ADMIN_EMAIL / ADMIN_PASSWORD from .env.
  */
-import "dotenv/config";
 import bcrypt from "bcryptjs";
-import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../generated/prisma/client";
+import { connect, newId } from "./script-db";
 
 async function main() {
   const [emailArg, passwordArg, nameArg] = process.argv.slice(2);
@@ -18,14 +16,18 @@ async function main() {
     process.exit(1);
   }
 
-  const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+  const pool = connect();
   const passwordHash = await bcrypt.hash(password, 12);
-  await db.adminUser.upsert({ where: { email }, create: { email, name, passwordHash }, update: { passwordHash, name } });
-  await db.$disconnect();
+  await pool.query(
+    `INSERT INTO admin_users (id, email, name, passwordHash) VALUES (?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE name = VALUES(name), passwordHash = VALUES(passwordHash)`,
+    [newId(), email, name, passwordHash],
+  );
+  await pool.end();
   console.log(`✓ Admin ${email} ready`);
 }
 
 main().catch((e) => {
-  console.error(e);
+  console.error(e instanceof Error ? e.message : e);
   process.exit(1);
 });

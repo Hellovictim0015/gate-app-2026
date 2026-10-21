@@ -3,6 +3,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { unauthorized } from "@/lib/api/http";
+import type { UserWithBranch } from "@/lib/api/serializers";
 
 const ISSUER = "prashn-api";
 const AUDIENCE = "prashn-app";
@@ -39,7 +40,17 @@ export async function requireUser(req: Request) {
   }
   if (!userId) throw unauthorized("Token is invalid or expired");
 
-  const user = await db.user.findUnique({ where: { id: userId } });
+  const user = await findUser(userId);
   if (!user) throw unauthorized("Account no longer exists");
   return user;
+}
+
+/** User row plus its selected branch's code and name. */
+export function findUser(id: string) {
+  return db.one<UserWithBranch>(
+    `SELECT u.*, b.code AS branchCode, b.name AS branchName
+       FROM users u LEFT JOIN branches b ON b.id = u.selectedBranchId
+      WHERE u.id = ?`,
+    [id],
+  );
 }

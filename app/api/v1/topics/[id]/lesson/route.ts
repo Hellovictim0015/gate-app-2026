@@ -1,16 +1,17 @@
 import { requireUser } from "@/lib/auth/app-auth";
 import { db } from "@/lib/db";
+import type { Lesson } from "@/lib/db-types";
 import { handle, notFound } from "@/lib/api/http";
 import { getPublishedTopic } from "@/lib/api/published";
 
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/topics/[id]/lesson">) => {
   await requireUser(req);
   const topic = await getPublishedTopic((await ctx.params).id);
-  const lesson = await db.lesson.findUnique({ where: { topicId: topic.id } });
+  const lesson = await db.one<Lesson>("SELECT * FROM lessons WHERE topicId = ?", [topic.id]);
   if (!lesson) throw notFound("Lesson");
 
   return Response.json({
-    topic: { id: topic.id, name: topic.name, subject: { id: topic.subject.id, name: topic.subject.name } },
+    topic: { id: topic.id, name: topic.name, subject: { id: topic.subjectId, name: topic.subjectName } },
     lesson: { id: lesson.id, blocks: lesson.blocks, updatedAt: lesson.updatedAt },
   });
 });

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import type { Branch, Paper as PaperRow, Question } from "@/lib/db-types";
 import { deletePaper, togglePaperPublish } from "@/lib/admin/actions/catalog";
 import { deleteQuestion } from "@/lib/admin/actions/questions";
 import { PageShell } from "@/components/admin/page-shell";
@@ -23,30 +24,34 @@ export default function PaperPage({ params }: PageProps<"/admin/papers/[id]">) {
 async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["params"] }) {
   await requireAdmin();
   const { id } = await params;
-  const paper = await db.paper.findUnique({
-    where: { id },
-    include: {
-      branch: true,
-      questions: { orderBy: { number: "asc" }, include: { topic: { select: { name: true } } } },
-      _count: { select: { attempts: true } },
-    },
-  });
+  const paper = await db.one<PaperRow & { branchCode: string; branchName: string; attemptCount: number }>(
+    `SELECT p.*, b.code AS branchCode, b.name AS branchName,
+            (SELECT COUNT(*) FROM attempts a WHERE a.paperId = p.id) AS attemptCount
+       FROM papers p JOIN branches b ON b.id = p.branchId WHERE p.id = ?`,
+    [id],
+  );
   if (!paper) notFound();
-  const branches = await db.branch.findMany({ orderBy: [{ order: "asc" }, { code: "asc" }] });
+  const [questions, branches] = await Promise.all([
+    db.query<Question & { topicName: string | null }>(
+      "SELECT q.*, t.name AS topicName FROM questions q LEFT JOIN topics t ON t.id = q.topicId WHERE q.paperId = ? ORDER BY q.number",
+      [id],
+    ),
+    db.query<Branch>("SELECT * FROM branches ORDER BY `order`, code"),
+  ]);
 
-  const byNumber = new Map(paper.questions.map((q) => [q.number, q]));
-  const marks = paper.questions.reduce((s, q) => s + q.marks, 0);
-  const label = `${paper.branch.code} ${paper.year}${paper.session > 1 ? ` · Set ${paper.session}` : ""}`;
+  const byNumber = new Map(questions.map((q) => [q.number, q]));
+  const marks = questions.reduce((s, q) => s + q.marks, 0);
+  const label = `${paper.branchCode} ${paper.year}${paper.session > 1 ? ` · Set ${paper.session}` : ""}`;
 
   return (
     <>
       <PageHeader
-        back={{ href: `/admin/papers?branch=${paper.branch.code}`, label: `${paper.branch.code} papers` }}
-        eyebrow={paper.branch.name}
+        back={{ href: `/admin/papers?branch=${paper.branchCode}`, label: `${paper.branchCode} papers` }}
+        eyebrow={paper.branchName}
         title={<span className="font-mono">{label}</span>}
         description={
           <>
-            {paper.questions.length}/{paper.totalQuestions} questions · {marks}/{paper.totalMarks} marks · {paper._count.attempts} attempts
+            {questions.length}/{paper.totalQuestions} questions · {marks}/{paper.totalMarks} marks · {paper.attemptCount} attempts
           </>
         }
         actions={
@@ -88,7 +93,7 @@ async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["para
       </Card>
 
       <h2 className="mb-3 text-sm font-extrabold">Questions</h2>
-      {paper.questions.length === 0 ? (
+      {questions.length === 0 ? (
         <Empty>
           No questions yet. Click a number above, or{" "}
           <Link href={`/admin/import?paper=${paper.id}`} className="font-bold text-accent-ink underline">
@@ -109,7 +114,7 @@ async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["para
             </tr>
           </thead>
           <tbody>
-            {paper.questions.map((q) => (
+            {questions.map((q) => (
               <tr key={q.id} className="align-top">
                 <td className="font-mono font-bold">{q.number}</td>
                 <td className="max-w-md">
@@ -129,7 +134,7 @@ async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["para
                 <td className="whitespace-nowrap font-mono text-xs">
                   {q.type === "NAT" ? (q.natMin === q.natMax ? q.natMin : `${q.natMin} – ${q.natMax}`) : q.correctOptions.join(", ")}
                 </td>
-                <td className="text-xs text-muted">{q.topic?.name ?? "—"}</td>
+                <td className="text-xs text-muted">{q.topicName ?? "—"}</td>
                 <td>
                   <div className="flex justify-end gap-2">
                     <LinkButton href={`/admin/papers/${paper.id}/questions/${q.number}`} className="h-8 px-3 text-xs">
@@ -155,7 +160,7 @@ async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["para
             fields={{ id: paper.id }}
             variant="danger"
             small={false}
-            confirm={`Delete ${label} with ${paper.questions.length} questions and ${paper._count.attempts} attempts?`}
+            confirm={`Delete ${label} with ${questions.length} questions and ${paper.attemptCount} attempts?`}
           >
             Delete {label}
           </ActionButton>
