@@ -240,6 +240,22 @@ For a **practice** attempt (`kind: "PRACTICE"`, `topic` set) `sections` is absen
 
 ## Prep course
 
+### `GET /courses`
+
+Every published course on an active branch, newest exam year first. The app lists these behind "Start preparing".
+
+```json
+{ "courses": [
+    { "id": "cm…", "branch": { "code": "ME", "name": "Mechanical Engineering" }, "examYear": 2027,
+      "title": "GATE 2027 Mechanical", "sectionCount": 4, "subjectCount": 19, "topicCount": 17 } ] }
+```
+
+`topicCount` counts published topics only.
+
+### `GET /courses/:id`
+
+One published course, same body as `GET /branches/:code/course`. Draft or unknown: `404`.
+
 ### `GET /branches/:code/course?year=2027`
 
 Latest published course for the branch, or the one for `year`.
@@ -416,3 +432,4 @@ Exactly one parameter. **204** on success, `404` if there was no such bookmark.
 ## Changelog
 
 - **v1** (2026-10-21): first version.
+- 2026-10-21: papers have `shift` (`FULL` / `MORNING` / `AFTERNOON`) instead of `session`; added `GET /courses` and `GET /courses/:id`.
