@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
 import type { Difficulty, Lesson, PracticeMcq, Question, Topic as TopicRow } from "@/lib/db-types";
-import { deleteTopic, toggleTopicPublish } from "@/lib/admin/actions/courses";
+import { deleteLesson, deleteTopic, toggleTopicPublish } from "@/lib/admin/actions/courses";
 import { deletePracticeMcq } from "@/lib/admin/actions/questions";
 import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
@@ -102,7 +102,21 @@ async function Topic({ params, searchParams }: Pick<PageProps<"/admin/topics/[id
       )}
 
       <div className="mb-6 grid gap-6 lg:grid-cols-2">
-        <Card title="Lesson" actions={<LinkButton href={`/admin/topics/${id}/lesson`} variant="primary" className="h-8 px-3 text-xs">{lesson ? "Edit lesson" : "Write lesson"}</LinkButton>}>
+        <Card
+          title="Lesson"
+          actions={
+            <div className="flex gap-2">
+              {lesson && (
+                <ActionButton action={deleteLesson} fields={{ topicId: id }} variant="danger" confirm={`Delete the lesson for "${topic.name}"?`}>
+                  Delete
+                </ActionButton>
+              )}
+              <LinkButton href={`/admin/topics/${id}/lesson`} variant="primary" className="h-8 px-3 text-xs">
+                {lesson ? "Edit lesson" : "Write lesson"}
+              </LinkButton>
+            </div>
+          }
+        >
           {lesson ? (
             <p className="text-sm text-muted">
               <span className="font-mono font-bold text-ink">{blocks}</span> blocks · updated {fmtDate(lesson.updatedAt)}

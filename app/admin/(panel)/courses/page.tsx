@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
 import type { Branch, Course } from "@/lib/db-types";
-import { toggleCoursePublish } from "@/lib/admin/actions/courses";
+import { deleteCourse, toggleCoursePublish } from "@/lib/admin/actions/courses";
 import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
 import { Badge, Card, Empty, LinkButton, PageHeader, PublishedBadge, Table } from "@/components/admin/ui";
@@ -85,6 +85,14 @@ async function Courses() {
                       </LinkButton>
                       <ActionButton action={toggleCoursePublish} fields={{ id: c.id }} variant={c.isPublished ? "secondary" : "soft"}>
                         {c.isPublished ? "Unpublish" : "Publish"}
+                      </ActionButton>
+                      <ActionButton
+                        action={deleteCourse}
+                        fields={{ id: c.id }}
+                        variant="danger"
+                        confirm={`Delete ${c.branchCode} ${c.examYear} "${c.title}" with ${c.topicCount} topics, their lessons and MCQs? This cannot be undone.`}
+                      >
+                        Delete
                       </ActionButton>
                     </div>
                   </td>

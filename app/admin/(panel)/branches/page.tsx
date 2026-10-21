@@ -83,11 +83,18 @@ async function Branches() {
                   <ActionButton action={toggleBranch} fields={{ id: b.id }}>
                     {b.isActive ? "Hide" : "Activate"}
                   </ActionButton>
-                  {b.papers + b.courses === 0 && (
-                    <ActionButton action={deleteBranch} fields={{ id: b.id }} variant="danger" confirm={`Delete ${b.code}?`}>
-                      Delete
-                    </ActionButton>
-                  )}
+                  <ActionButton
+                    action={deleteBranch}
+                    fields={{ id: b.id }}
+                    variant="danger"
+                    confirm={
+                      b.papers + b.courses === 0
+                        ? `Delete ${b.code}?`
+                        : `Delete ${b.code} with its ${b.papers} papers and ${b.courses} courses (all questions, topics, lessons, MCQs and attempts)? This cannot be undone.`
+                    }
+                  >
+                    Delete
+                  </ActionButton>
                 </div>
               </td>
             </tr>

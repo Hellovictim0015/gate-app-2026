@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import { deleteUser } from "@/lib/admin/actions/users";
+import { ActionButton } from "@/components/admin/forms";
 import type { Attempt, User as UserRow } from "@/lib/db-types";
 import { PageShell } from "@/components/admin/page-shell";
 import { Badge, Card, Empty, PageHeader, Stat, Table, fmtDate, fmtDuration } from "@/components/admin/ui";
@@ -52,6 +54,17 @@ async function User({ params }: { params: PageProps<"/admin/users/[id]">["params
         eyebrow={user.branchName ?? "No branch chosen"}
         title={<span className="font-mono">{user.phone}</span>}
         description={`${user.name ?? "No name"} · joined ${fmtDate(user.createdAt)}`}
+        actions={
+          <ActionButton
+            action={deleteUser}
+            fields={{ id: user.id }}
+            variant="danger"
+            small={false}
+            confirm={`Delete ${user.phone} with their attempts and bookmarks? They can sign up again with OTP.`}
+          >
+            Delete user
+          </ActionButton>
+        }
       />
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

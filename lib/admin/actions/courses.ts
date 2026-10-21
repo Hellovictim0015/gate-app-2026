@@ -193,3 +193,11 @@ export async function saveLesson(topicId: string, blocks: unknown): Promise<Acti
     return "Lesson saved";
   });
 }
+
+/** Removes the topic's lesson; the app hides the Learn tab again. */
+export async function deleteLesson(fd: FormData) {
+  await requireAdmin();
+  const topicId = id.parse(fd.get("topicId"));
+  await db.exec("DELETE FROM lessons WHERE topicId = ?", [topicId]);
+  redirect(`/admin/topics/${topicId}`);
+}

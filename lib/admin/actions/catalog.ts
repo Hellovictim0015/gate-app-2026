@@ -49,12 +49,7 @@ export async function toggleBranch(fd: FormData) {
 export async function deleteBranch(fd: FormData) {
   await requireAdmin();
   const id = String(fd.get("id"));
-  const used = await db.one<{ n: number }>(
-    "SELECT (SELECT COUNT(*) FROM papers WHERE branchId = ?) + (SELECT COUNT(*) FROM courses WHERE branchId = ?) AS n",
-    [id, id],
-  );
-  // Deleting would cascade to papers and courses; make the admin remove those first.
-  if (used && used.n > 0) return;
+  // Cascades to the branch's papers and courses; the confirm dialog lists how many.
   await db.exec("DELETE FROM branches WHERE id = ?", [id]);
   refresh();
 }

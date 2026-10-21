@@ -3,8 +3,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
 import type { Branch, Paper } from "@/lib/db-types";
-import { SHIFT_NAMES } from "@/lib/shifts";
-import { togglePaperPublish } from "@/lib/admin/actions/catalog";
+import { paperLabel, SHIFT_NAMES } from "@/lib/shifts";
+import { deletePaper, togglePaperPublish } from "@/lib/admin/actions/catalog";
 import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
 import { Badge, Card, Empty, LinkButton, PageHeader, PublishedBadge, Table, cx } from "@/components/admin/ui";
@@ -116,6 +116,14 @@ async function Papers({ searchParams }: { searchParams: PageProps<"/admin/papers
                       </LinkButton>
                       <ActionButton action={togglePaperPublish} fields={{ id: p.id }} variant={p.isPublished ? "secondary" : "soft"}>
                         {p.isPublished ? "Unpublish" : "Publish"}
+                      </ActionButton>
+                      <ActionButton
+                        action={deletePaper}
+                        fields={{ id: p.id }}
+                        variant="danger"
+                        confirm={`Delete ${paperLabel(p.branchCode, p.year, p.shift)} with ${p.questionCount} questions and ${p.attemptCount} attempts? This cannot be undone.`}
+                      >
+                        Delete
                       </ActionButton>
                     </div>
                   </td>

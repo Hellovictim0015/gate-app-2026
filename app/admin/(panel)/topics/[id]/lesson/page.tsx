@@ -6,6 +6,8 @@ import type { Lesson as LessonRow, Topic } from "@/lib/db-types";
 import { lessonBlocks, type LessonBlock } from "@/lib/validation/content";
 import { PageShell } from "@/components/admin/page-shell";
 import { PageHeader } from "@/components/admin/ui";
+import { ActionButton } from "@/components/admin/forms";
+import { deleteLesson } from "@/lib/admin/actions/courses";
 import { LessonEditor } from "./lesson-editor";
 
 export const metadata: Metadata = { title: "Lesson" };
@@ -39,6 +41,13 @@ async function Lesson({ params }: { params: PageProps<"/admin/topics/[id]/lesson
         eyebrow={`${topic.subjectName} · Lesson`}
         title={topic.name}
         description="Blocks appear in the app top to bottom. Use text for concepts, callouts for traps, formula, example and table blocks for the rest."
+        actions={
+          lesson && (
+            <ActionButton action={deleteLesson} fields={{ topicId: id }} variant="danger" small={false} confirm={`Delete the lesson for "${topic.name}"?`}>
+              Delete lesson
+            </ActionButton>
+          )
+        }
       />
       {!parsed.success && (
         <p className="mb-4 rounded-xl bg-bad-bg px-3 py-2 text-sm font-semibold text-bad-ink">

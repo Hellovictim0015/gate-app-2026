@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import { deleteUser } from "@/lib/admin/actions/users";
+import { ActionButton } from "@/components/admin/forms";
 import type { User } from "@/lib/db-types";
 import { PageShell } from "@/components/admin/page-shell";
 import { Badge, Empty, PageHeader, Table, btn, cx, fmtDate, inputCls } from "@/components/admin/ui";
@@ -47,7 +49,7 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
 
   return (
     <>
-      <PageHeader eyebrow="Tools" title="App users" description={`${total.toLocaleString("en-IN")} users signed in with OTP. Read-only.`} />
+      <PageHeader eyebrow="Tools" title="App users" description={`${total.toLocaleString("en-IN")} users signed in with OTP.`} />
 
       <form className="mb-5 flex max-w-md gap-2" role="search">
         <input name="q" defaultValue={q} placeholder="Search phone or name" aria-label="Search users" className={inputCls} />
@@ -66,6 +68,7 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
               <th>Joined</th>
               <th className="text-right">Paper attempts</th>
               <th className="text-right">Saved</th>
+              <th className="text-right">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -81,6 +84,18 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
                 <td className="text-xs text-muted">{fmtDate(u.createdAt)}</td>
                 <td className="text-right font-mono">{u.paperAttempts}</td>
                 <td className="text-right font-mono">{u.bookmarkCount}</td>
+                <td>
+                  <div className="flex justify-end">
+                    <ActionButton
+                      action={deleteUser}
+                      fields={{ id: u.id }}
+                      variant="danger"
+                      confirm={`Delete ${u.phone} with their attempts and bookmarks? They can sign up again with OTP.`}
+                    >
+                      Delete
+                    </ActionButton>
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>

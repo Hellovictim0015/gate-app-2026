@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
 import type { Branch, Course as CourseRow, CourseSection, Subject, Topic } from "@/lib/db-types";
-import { deleteCourse, deleteSection, deleteSubject, toggleCoursePublish, toggleTopicPublish } from "@/lib/admin/actions/courses";
+import { deleteCourse, deleteSection, deleteSubject, deleteTopic, toggleCoursePublish, toggleTopicPublish } from "@/lib/admin/actions/courses";
 import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
 import { Badge, Card, Empty, PageHeader, PublishedBadge } from "@/components/admin/ui";
@@ -99,11 +99,18 @@ async function Course({ params }: { params: PageProps<"/admin/courses/[id]">["pa
               </span>
             }
             actions={
-              section.subjects.length === 0 && (
-                <ActionButton action={deleteSection} fields={{ id: section.id }} variant="danger" confirm={`Delete section "${section.name}"?`}>
-                  Delete
-                </ActionButton>
-              )
+              <ActionButton
+                action={deleteSection}
+                fields={{ id: section.id }}
+                variant="danger"
+                confirm={
+                  section.subjects.length === 0
+                    ? `Delete section "${section.name}"?`
+                    : `Delete section "${section.name}" with ${section.subjects.length} subjects and ${section.subjects.reduce((n, s) => n + s.topics.length, 0)} topics (lessons and MCQs too)? This cannot be undone.`
+                }
+              >
+                Delete
+              </ActionButton>
             }
           >
             <details className="mb-4">
@@ -150,6 +157,14 @@ async function Course({ params }: { params: PageProps<"/admin/courses/[id]">["pa
                               </div>
                               <ActionButton action={toggleTopicPublish} fields={{ id: t.id }} variant={t.isPublished ? "secondary" : "soft"}>
                                 {t.isPublished ? "Unpublish" : "Publish"}
+                              </ActionButton>
+                              <ActionButton
+                                action={deleteTopic}
+                                fields={{ id: t.id }}
+                                variant="danger"
+                                confirm={`Delete "${t.name}" with its lesson and ${t.mcqCount} MCQs? Linked PYQs are kept but unlinked.`}
+                              >
+                                Delete
                               </ActionButton>
                             </li>
                           ))}
