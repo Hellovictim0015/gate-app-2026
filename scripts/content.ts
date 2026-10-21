@@ -11,8 +11,10 @@ import { GA_QUANT } from "./content/ga-quant";
 import { GA_REASONING } from "./content/ga-reasoning";
 import { GA_VERBAL } from "./content/ga-verbal";
 import { ME_DESIGN } from "./content/me-design";
+import { ME_FLUIDS } from "./content/me-fluids";
 import { ME_MATH } from "./content/me-math";
 import { ME_MECHANICS } from "./content/me-mechanics";
+import { ME_THERMAL } from "./content/me-thermal";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -26,7 +28,7 @@ interface ContentSet {
 
 const CONTENT: ContentSet[] = [
   { branches: "ALL", subject: "General Aptitude", topics: { ...GA_VERBAL, ...GA_QUANT, ...GA_REASONING } },
-  ...Object.entries({ ...ME_MATH, ...ME_MECHANICS, ...ME_DESIGN }).map(
+  ...Object.entries({ ...ME_MATH, ...ME_MECHANICS, ...ME_DESIGN, ...ME_FLUIDS, ...ME_THERMAL }).map(
     ([subject, topics]): ContentSet => ({ branches: ["ME"], subject, topics }),
   ),
 ];
