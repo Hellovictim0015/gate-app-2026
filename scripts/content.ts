@@ -9,6 +9,7 @@
 import { lessonBlocks, practiceMcqInput } from "../lib/validation/content";
 import { CS_HARDWARE } from "./content/cs-hardware";
 import { CS_MATH } from "./content/cs-math";
+import { CS_PROGRAMMING } from "./content/cs-programming";
 import { GA_QUANT } from "./content/ga-quant";
 import { GA_REASONING } from "./content/ga-reasoning";
 import { GA_VERBAL } from "./content/ga-verbal";
@@ -43,7 +44,7 @@ const CONTENT: ContentSet[] = [
     }).map(
     ([subject, topics]): ContentSet => ({ branches: ["ME"], subject, topics }),
   ),
-  ...Object.entries({ ...CS_MATH, ...CS_HARDWARE }).map(
+  ...Object.entries({ ...CS_MATH, ...CS_HARDWARE, ...CS_PROGRAMMING }).map(
     ([subject, topics]): ContentSet => ({ branches: ["CS"], subject, topics }),
   ),
 ];
