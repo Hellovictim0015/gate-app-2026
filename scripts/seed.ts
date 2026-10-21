@@ -9,42 +9,10 @@ import type { z } from "zod";
 import type { RowDataPacket } from "mysql2/promise";
 import { lessonBlocks, practiceMcqInput, questionInput } from "../lib/validation/content";
 import { connect, newId } from "./script-db";
+import { BRANCHES, upsertBranches } from "./branch-list";
 
 const pool = connect();
 
-// All 30 GATE papers. Order follows the Home screen design, then the rest alphabetically.
-const BRANCHES: [code: string, name: string][] = [
-  ["ME", "Mechanical Engineering"],
-  ["CE", "Civil Engineering"],
-  ["CS", "Computer Science & Information Technology"],
-  ["EE", "Electrical Engineering"],
-  ["EC", "Electronics & Communication Engineering"],
-  ["CH", "Chemical Engineering"],
-  ["IN", "Instrumentation Engineering"],
-  ["PI", "Production & Industrial Engineering"],
-  ["DA", "Data Science & Artificial Intelligence"],
-  ["AE", "Aerospace Engineering"],
-  ["BT", "Biotechnology"],
-  ["MT", "Metallurgical Engineering"],
-  ["XE", "Engineering Sciences"],
-  ["PE", "Petroleum Engineering"],
-  ["AG", "Agricultural Engineering"],
-  ["AR", "Architecture & Planning"],
-  ["BM", "Biomedical Engineering"],
-  ["CY", "Chemistry"],
-  ["ES", "Environmental Science & Engineering"],
-  ["EY", "Ecology & Evolution"],
-  ["GE", "Geomatics Engineering"],
-  ["GG", "Geology & Geophysics"],
-  ["MA", "Mathematics"],
-  ["MN", "Mining Engineering"],
-  ["NM", "Naval Architecture & Marine Engineering"],
-  ["PH", "Physics"],
-  ["ST", "Statistics"],
-  ["TF", "Textile Engineering & Fibre Science"],
-  ["XH", "Humanities & Social Sciences"],
-  ["XL", "Life Sciences"],
-];
 
 // ME GATE 2027 course (screens/06_prep_course.html).
 const ME_SECTIONS: { name: string; subjects: string[] }[] = [
@@ -230,13 +198,7 @@ async function idOf(table: string, where: Record<string, unknown>, values: Recor
 }
 
 async function main() {
-  // Branches (name and order kept in sync with the list above)
-  for (const [i, [code, name]] of BRANCHES.entries()) {
-    await pool.query(
-      "INSERT INTO branches (id, code, name, `order`) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE name = VALUES(name), `order` = VALUES(`order`)",
-      [newId(), code, name, i + 1],
-    );
-  }
+  await upsertBranches(pool);
   const meId = await idOf("branches", { code: "ME" });
   console.log(`✓ ${BRANCHES.length} branches`);
 
