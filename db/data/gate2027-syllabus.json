@@ -3456,85 +3456,74 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Matrix Algebra, Systems of linear equations, Eigen values, Eigen vectors"
+       "Matrix algebra",
+       "Systems of linear equations",
+       "Eigenvalues and eigenvectors"
       ]
      },
      {
       "name": "Calculus",
       "topics": [
-       "Mean value theorems",
-       "Theorems of integral calculus",
-       "Evaluation of definite and improper integrals",
-       "Partial Derivatives",
+       "Mean value theorems and indeterminate forms",
+       "Definite and improper integrals",
+       "Partial and total derivatives",
        "Maxima and minima",
-       "Multiple integrals",
+       "Double and triple integrals",
        "Fourier series",
-       "Vector identities",
+       "Gradient, divergence and curl; vector identities",
        "Directional derivatives",
-       "Line integral",
-       "Surface integral",
-       "Volume integral",
-       "Stokes’s theorem",
-       "Gauss’s theorem",
-       "Divergence theorem",
-       "Green’s theorem"
+       "Line, surface and volume integrals",
+       "Gauss, Stokes and Green's theorems"
       ]
      },
      {
       "name": "Differential Equations",
       "topics": [
        "First order equations (linear and nonlinear)",
-       "Higher order linear differential equations with constant coefficients",
+       "Higher order linear equations with constant coefficients",
        "Method of variation of parameters",
-       "Cauchy’s equation",
-       "Euler’s equation",
+       "Euler–Cauchy equation",
        "Initial and boundary value problems",
-       "Partial Differential Equations",
-       "Method of separation of variables"
+       "Heat, wave and Laplace's equations"
       ]
      },
      {
       "name": "Complex Variables",
       "topics": [
-       "Analytic functions, Cauchy’s integral theorem, Cauchy’s integral formula, Taylor series, Laurent series, Residue theorem, Solution integrals"
+       "Analytic functions",
+       "Cauchy–Riemann equations",
+       "Cauchy's integral theorem and integral formula",
+       "Taylor and Laurent series",
+       "Residue theorem"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Sampling theorems",
-       "Conditional probability",
-       "Mean",
-       "Median",
-       "Mode",
-       "Standard Deviation",
+       "Probability, sampling theorems and conditional probability",
+       "Mean, median, mode and standard deviation",
        "Random variables",
-       "Discrete and Continuous distributions",
-       "Poisson distribution",
-       "Normal distribution",
-       "Binomial distribution",
-       "Correlation analysis",
-       "Regression analysis"
+       "Binomial, Poisson and normal distributions",
+       "Correlation and regression"
       ]
      }
     ]
    },
    {
-    "name": "Electric circuits",
+    "name": "Electric Circuits",
     "subjects": [
      {
-      "name": "Network Elements",
+      "name": "Electric Circuits",
       "topics": [
-       "Ideal voltage and current sources, dependent sources, R, L, C, M elements",
-       "Network solution methods: KCL, KVL, Node and Mesh analysis",
-       "Network Theorems: Thevenin’s, Norton’s, Superposition and Maximum Power Transfer theorem",
+       "Network elements and sources",
+       "Nodal and mesh analysis",
+       "Network theorems",
        "Transient response of DC and AC networks",
        "Sinusoidal steady-state analysis",
        "Resonance",
-       "Two port networks",
-       "Balanced three phase circuits",
-       "Star-delta transformation",
-       "Complex power and power factor in AC circuits"
+       "Two-port networks",
+       "Three-phase circuits and star–delta transformation",
+       "Complex power and power factor"
       ]
      }
     ]
@@ -3545,26 +3534,14 @@
      {
       "name": "Electromagnetic Fields",
       "topics": [
-       "Coulomb's Law",
-       "Electric Field Intensity",
-       "Electric Flux Density",
-       "Gauss's Law",
-       "Divergence",
-       "Electric field and potential due to point",
-       "Line",
-       "Plane and spherical charge distributions",
-       "Effect of dielectric medium",
-       "Capacitance of simple configurations",
-       "Biot‐Savart’s law",
-       "Ampere’s law",
-       "Curl",
-       "Faraday’s law",
-       "Lorentz force",
-       "Inductance",
-       "Magnetomotive force",
-       "Reluctance",
-       "Magnetic circuits",
-       "Self and Mutual inductance of simple configurations"
+       "Coulomb's law, field intensity and flux density",
+       "Gauss's law and divergence",
+       "Fields and potentials of charge distributions",
+       "Dielectrics and capacitance",
+       "Biot–Savart's law, Ampere's law and curl",
+       "Faraday's law and Lorentz force",
+       "Self and mutual inductance",
+       "Magnetic circuits: MMF and reluctance"
       ]
      }
     ]
@@ -3575,14 +3552,14 @@
      {
       "name": "Signals and Systems",
       "topics": [
-       "Representation of continuous and discrete time signals",
-       "Shifting and scaling properties",
-       "Linear time invariant and causal systems",
-       "Fourier series representation of continuous and discrete time periodic signals",
+       "Continuous and discrete time signals",
+       "LTI and causal systems",
+       "Fourier series of periodic signals",
+       "Fourier transform",
        "Sampling theorem",
-       "Applications of Fourier Transform for continuous and discrete time signals",
-       "Laplace Transform and Z transform",
-       "R.M.S. value, average value calculation for any general periodic waveform"
+       "Laplace transform",
+       "Z-transform",
+       "RMS and average values of periodic waveforms"
       ]
      }
     ]
@@ -3591,25 +3568,44 @@
     "name": "Electrical Machines",
     "subjects": [
      {
-      "name": "Single phase transformer",
+      "name": "Transformers",
       "topics": [
-       "Equivalent circuit, phasor diagram, open circuit and short circuit tests, regulation and efficiency",
+       "Equivalent circuit and phasor diagram",
+       "Open-circuit and short-circuit tests",
+       "Regulation and efficiency",
        "Three-phase transformers: connections, vector groups, parallel operation",
-       "Auto-transformer, Electromechanical energy conversion principles",
-       "DC machines: separately excited, series and shunt, motoring and generating mode of operation and their characteristics, speed control of dc motors",
-       "Three-phase induction machines: principle of operation",
-       "Types",
-       "Performance",
-       "Torque-speed characteristics",
+       "Auto-transformers"
+      ]
+     },
+     {
+      "name": "DC Machines",
+      "topics": [
+       "Electromechanical energy conversion",
+       "DC generators: types and characteristics",
+       "DC motors: characteristics",
+       "Speed control of DC motors",
+       "Losses and efficiency of electric machines"
+      ]
+     },
+     {
+      "name": "Induction Machines",
+      "topics": [
+       "Principle of operation and types",
+       "Equivalent circuit and performance",
+       "Torque–speed characteristics",
        "No-load and blocked-rotor tests",
-       "Equivalent circuit",
        "Starting and speed control",
-       "Operating principle of single-phase induction motors",
-       "Synchronous machines: cylindrical and salient pole machines",
+       "Single-phase induction motors"
+      ]
+     },
+     {
+      "name": "Synchronous Machines",
+      "topics": [
+       "Cylindrical and salient pole machines",
        "Performance and characteristics",
-       "Regulation and parallel operation of generators",
-       "Starting of synchronous motors",
-       "Types of losses and efficiency calculations of electric machines"
+       "Voltage regulation",
+       "Parallel operation of generators",
+       "Starting of synchronous motors"
       ]
      }
     ]
@@ -3618,26 +3614,38 @@
     "name": "Power Systems",
     "subjects": [
      {
-      "name": "Power Systems",
+      "name": "Generation, Transmission and Distribution",
       "topics": [
-       "Basic concepts of electrical power generation",
-       "AC and DC transmission concepts",
-       "Models and performance of transmission lines and cables",
-       "Economic Load Dispatch (with and without considering transmission losses)",
+       "Basic concepts of power generation",
+       "AC and DC transmission",
+       "Transmission line models and performance",
+       "Cables",
        "Series and shunt compensation",
-       "Electric field distribution and insulators",
-       "Distribution systems",
-       "Per‐unit quantities",
+       "Insulators and electric field distribution",
+       "Distribution systems"
+      ]
+     },
+     {
+      "name": "Power System Analysis",
+      "topics": [
+       "Per-unit quantities",
        "Bus admittance matrix",
-       "Gauss- Seidel and Newton-Raphson load flow methods",
-       "Voltage and Frequency control",
+       "Gauss–Seidel and Newton–Raphson load flow",
+       "Economic load dispatch",
+       "Voltage and frequency control",
        "Power factor correction",
        "Symmetrical components",
-       "Symmetrical and unsymmetrical fault analysis",
-       "Principles of over‐ current",
-       "Differential",
+       "Symmetrical and unsymmetrical faults"
+      ]
+     },
+     {
+      "name": "Protection and Stability",
+      "topics": [
+       "Overcurrent protection",
+       "Differential protection",
        "Directional and distance protection",
-       "Circuit breakers, System stability concepts, Equal area criterion"
+       "Circuit breakers",
+       "Stability and the equal area criterion"
       ]
      }
     ]
@@ -3648,18 +3656,18 @@
      {
       "name": "Control Systems",
       "topics": [
-       "Mathematical modelling and representation of systems",
-       "Feedback principle",
-       "Transfer function",
-       "Block diagrams and Signal flow graphs",
-       "Transient and Steady‐state analysis of linear time invariant systems",
-       "Stability analysis using Routh-Hurwitz and Nyquist criteria",
+       "Mathematical modelling of systems",
+       "Feedback and transfer functions",
+       "Block diagrams and signal flow graphs",
+       "Transient response",
+       "Steady-state errors",
+       "Routh–Hurwitz criterion",
+       "Nyquist criterion",
        "Bode plots",
-       "Root loci",
-       "Lag",
-       "Lead and Lead‐Lag compensators",
+       "Root locus",
+       "Lag, lead and lead–lag compensators",
        "P, PI and PID controllers",
-       "State space model, Solution of state equations of LTI systems"
+       "State-space models"
       ]
      }
     ]
@@ -3670,9 +3678,14 @@
      {
       "name": "Electrical and Electronic Measurements",
       "topics": [
-       "Bridges and Potentiometers, Measurement of voltage, current, power, energy and power factor",
-       "Instrument transformers, Digital voltmeters and multi-meters, Phase, Time and Frequency measurement",
-       "Oscilloscopes, Error analysis"
+       "Bridges",
+       "Potentiometers",
+       "Measurement of voltage, current, power, energy and power factor",
+       "Instrument transformers",
+       "Digital voltmeters and multimeters",
+       "Phase, time and frequency measurement",
+       "Oscilloscopes",
+       "Error analysis"
       ]
      }
     ]
@@ -3681,21 +3694,24 @@
     "name": "Analog and Digital Electronics",
     "subjects": [
      {
-      "name": "Simple diode circuits",
+      "name": "Analog Electronics",
       "topics": [
-       "Clipping, clamping, rectifiers",
-       "Amplifiers: biasing, equivalent circuit and frequency response",
-       "Oscillators and feedback amplifiers",
-       "Operational amplifiers: characteristics and applications",
-       "Single stage active filters",
-       "Active Filters: Sallen Key",
-       "Butterworth",
+       "Diode circuits: clipping, clamping, rectifiers",
+       "Amplifiers: biasing, equivalent circuits, frequency response",
+       "Feedback amplifiers and oscillators",
+       "Operational amplifiers",
+       "Active filters: Sallen–Key and Butterworth",
        "VCOs and timers",
-       "Combinatorial and sequential logic circuits",
-       "Multiplexers",
-       "Demultiplexers",
        "Schmitt triggers",
-       "Sample and hold circuits",
+       "Sample and hold circuits"
+      ]
+     },
+     {
+      "name": "Digital Electronics",
+      "topics": [
+       "Combinational logic circuits",
+       "Multiplexers and demultiplexers",
+       "Sequential logic circuits",
        "A/D and D/A converters"
       ]
      }
@@ -3707,14 +3723,14 @@
      {
       "name": "Power Electronics",
       "topics": [
-       "Static V-I characteristics and firing/gating circuits for Thyristor, MOSFET, IGBT",
-       "DC to DC conversion: Buck, Boost and Buck-Boost Converters",
-       "Single and three-phase configuration of uncontrolled rectifiers",
-       "Voltage and Current commutated Thyristor based converters",
-       "Bidirectional ac to dc voltage source converters",
-       "Magnitude and Phase of line current harmonics for uncontrolled and thyristor based converters",
-       "Power factor and Distortion Factor of AC to DC converters",
-       "Single-phase and three-phase voltage and current source inverters, sinusoidal pulse width modulation"
+       "Power devices: thyristor, MOSFET, IGBT",
+       "DC–DC converters: buck, boost, buck–boost",
+       "Uncontrolled rectifiers",
+       "Thyristor-controlled converters",
+       "Bidirectional AC–DC voltage source converters",
+       "Line-current harmonics",
+       "Power factor and distortion factor of rectifiers",
+       "Inverters and sinusoidal PWM"
       ]
      }
     ]
