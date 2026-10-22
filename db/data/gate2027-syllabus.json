@@ -4994,59 +4994,60 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Matrix algebra, systems of linear equations, consistency and rank, eigenvalues and eigenvectors, tensors"
+       "Matrix algebra",
+       "Systems of linear equations",
+       "Eigenvalues and eigenvectors"
       ]
      },
      {
       "name": "Calculus",
       "topics": [
-       "Functions, limits, continuity",
-       "Differentiation",
-       "Differentiability",
-       "Partial derivatives",
+       "Limits, continuity and differentiability",
+       "Partial and total derivatives",
        "Maxima and minima",
-       "Integration",
-       "Multiple integrals",
-       "Vector algebra",
-       "Line",
-       "Surface and volume integrals",
-       "Stokes",
-       "Gauss and Green’s theorems"
+       "Definite and improper integrals",
+       "Double and triple integrals",
+       "Gradient, divergence and curl; vector identities",
+       "Line, surface and volume integrals",
+       "Gauss, Stokes and Green's theorems"
       ]
      },
      {
       "name": "Differential Equations",
       "topics": [
-       "Ordinary differential equations",
-       "First order linear differential equations",
-       "Second order linear differential equations with constant coefficients",
+       "First order equations (linear and nonlinear)",
+       "Higher order linear equations with constant coefficients",
        "Method of variation of parameters",
-       "Cauchy’s and Euler’s equations",
+       "Euler–Cauchy equation",
        "Initial and boundary value problems",
-       "Solution of partial differential equations: variable separable method"
+       "Heat, wave and Laplace's equations"
       ]
      },
      {
-      "name": "Analysis of Complex Variables",
+      "name": "Complex Variables",
       "topics": [
-       "Analytic functions, Cauchy’s integral theorem and integral formula, Taylor’s and Laurent’s series, residue theorem, solution of integrals"
+       "Analytic functions",
+       "Cauchy's integral theorem and integral formula",
+       "Taylor and Laurent series",
+       "Residue theorem"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Random variables, discrete and continuous distributions: normal, Poisson and Binomial distributions",
-       "Sampling from distributions, conditional probability and Bayes' theorem, mean, median, mode, standard deviation and variance"
+       "Probability, sampling theorems and conditional probability",
+       "Mean, median, mode and standard deviation",
+       "Random variables",
+       "Binomial, Poisson and normal distributions",
+       "Correlation and regression"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Solution of matrix equations",
-       "Solutions of non-linear algebraic equations",
-       "Iterative methods for solving differential equations",
-       "Numerical integration",
-       "Regression and correlation analysis",
+       "Solving linear and non-linear algebraic equations",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs",
        "Backpropagation for neural networks"
       ]
      }
@@ -5056,33 +5057,23 @@
     "name": "Electricity and Magnetism",
     "subjects": [
      {
-      "name": "Electricity and Magnetism",
+      "name": "Electromagnetic Fields",
       "topics": [
-       "Coulomb's law",
-       "Electric field intensity",
-       "Electric flux density",
-       "Gauss' law",
-       "Electric field and potential due to point",
-       "Line",
-       "Plane and spherical charge distributions",
-       "Effect of dielectric medium",
-       "Permittivity",
-       "Capacitance",
-       "Magnetic field intensity",
-       "Magnetic flux density",
-       "Biot‐Savart’s law",
-       "Ampere’s law",
-       "Faraday’s law",
-       "Lorentz force",
-       "Permeability",
+       "Coulomb's law, field intensity and flux density",
+       "Gauss's law and divergence",
+       "Fields and potentials of charge distributions",
+       "Dielectrics and capacitance",
+       "Biot–Savart's law, Ampere's law and curl",
+       "Faraday's law and Lorentz force",
        "Self and mutual inductance",
-       "Electrical and magnetic dipoles",
-       "Electromagnetic induction",
-       "Magnetomotive force",
-       "Reluctance",
-       "Magnetic circuits",
-       "B-H curve",
-       "Maxwell's equations: vector",
+       "Magnetic circuits: MMF and reluctance",
+       "Electric and magnetic dipoles",
+       "B–H curve and magnetic materials"
+      ]
+     },
+     {
+      "name": "Maxwell's Equations",
+      "topics": [
        "Differential and integral forms"
       ]
      }
@@ -5092,36 +5083,44 @@
     "name": "Electrical Circuits and Machines",
     "subjects": [
      {
-      "name": "Electrical Circuits",
+      "name": "Electric Circuits",
       "topics": [
-       "Independent, dependent, ideal and practical sources",
-       "V-I characteristics of practical current and voltage sources, battery, solar cell, resistor, inductor, coupled inductor, capacitor",
-       "Transient analysis of RC, RL, LC, RLC circuits",
-       "Power and energy consumption, power rating of components, efficiency and losses",
-       "Kirchhoff’s laws",
-       "Mesh and nodal analysis",
-       "Star-delta transformation",
-       "Superposition",
-       "Thevenin’s",
-       "Norton’s",
-       "Miller’s",
-       "Maximum power transfer and reciprocity theorems",
-       "Peak, average and rms values of AC quantities",
-       "Apparent, active and reactive powers, power factor",
-       "Phasor analysis, impedance and admittance",
-       "Series and parallel resonance, locus diagrams, realization of basic filters with R, L, and C elements",
-       "Transient analysis of RLC circuits with AC excitation",
-       "Analysis of one-port and two-port networks with controlled voltage and current sources",
-       "Driving point impedance and admittance",
-       "Open and short circuit parameters"
+       "Network elements and sources",
+       "Nodal and mesh analysis",
+       "Network theorems",
+       "Star–delta transformation and reciprocity",
+       "Circuit analysis using Laplace transform",
+       "Miller's theorem",
+       "Transient response of DC and AC networks",
+       "Sinusoidal steady-state analysis",
+       "Complex power and power factor",
+       "Resonance",
+       "Passive filters and locus diagrams",
+       "Two-port networks"
       ]
      },
      {
-      "name": "Electrical Machines",
+      "name": "Transformers",
       "topics": [
-       "Single phase transformers, permanent magnet synchronous machines",
-       "Buck and boost converters, rectifiers, single phase inverters",
-       "Rotor position and speed sensing, current sensing, pulse width modulation (PWM) control"
+       "Equivalent circuit and phasor diagram",
+       "Open-circuit and short-circuit tests",
+       "Regulation and efficiency"
+      ]
+     },
+     {
+      "name": "Power Electronics",
+      "topics": [
+       "DC–DC converters: buck, boost, buck–boost",
+       "Uncontrolled rectifiers",
+       "Inverters and sinusoidal PWM"
+      ]
+     },
+     {
+      "name": "Machine Drives and Sensing",
+      "topics": [
+       "Permanent magnet synchronous machines",
+       "Rotor position, speed and current sensing",
+       "PWM control of drives"
       ]
      }
     ]
@@ -5132,12 +5131,18 @@
      {
       "name": "Signals and Systems",
       "topics": [
-       "Periodic, aperiodic and impulse signals",
-       "Sampling",
-       "Fourier series, Laplace, Fourier and z-transforms, DFT and FFT",
-       "Continuous-time and discrete-time systems, transfer function, linear time invariant systems, impulse response, frequency response, pulse transfer function",
-       "Convolution, correlation",
-       "Basics of IIR and FIR filters"
+       "Continuous and discrete time signals",
+       "LTI and causal systems",
+       "Fourier series of periodic signals",
+       "Fourier transform",
+       "Sampling theorem",
+       "Laplace transform",
+       "Z-transform",
+       "RMS and average values of periodic waveforms",
+       "Frequency response, group delay and phase delay",
+       "DTFT and DFT",
+       "FIR and IIR filter design",
+       "Correlation of signals"
       ]
      }
     ]
@@ -5148,26 +5153,29 @@
      {
       "name": "Control Systems",
       "topics": [
-       "Feedback principles",
-       "Role of sensing in feedback",
-       "Signal flow graphs",
+       "Mathematical modelling of systems",
+       "Feedback and transfer functions",
+       "Block diagrams and signal flow graphs",
        "Transient response",
-       "Steady state error",
-       "Bode plot",
-       "Phase and gain margins",
-       "Routh and Nyquist criteria",
-       "Root loci",
-       "State-space representation of systems",
-       "Time-delay systems"
+       "Steady-state errors",
+       "Routh–Hurwitz criterion",
+       "Nyquist criterion",
+       "Bode plots",
+       "Root locus",
+       "Lag, lead and lead–lag compensators",
+       "P, PI and PID controllers",
+       "State-space models",
+       "Time-delay systems and the role of sensing"
       ]
      },
      {
-      "name": "Actuators for control system",
+      "name": "Process Control and Actuators",
       "topics": [
-       "Control valves, servo valves, servo motors, stepper motors",
-       "On-off, P, PI, PID, cascade, feed forward, and ratio controllers, tuning of PID controllers",
-       "Design of lead, lag and lead-lag compensators",
-       "Basic concept of supervisory control, basics of distributed control system (DCS) and programmable logic controller (PLC)"
+       "Control valves",
+       "Servo motors and stepper motors",
+       "On-off control and PID tuning",
+       "Cascade, feedforward and ratio control",
+       "Supervisory control, DCS and PLC"
       ]
      }
     ]
@@ -5178,35 +5186,23 @@
      {
       "name": "Analog Electronics",
       "topics": [
-       "Types of diode and their applications",
-       "BJT and MOSFET circuits",
-       "Biasing",
-       "Power dissipation",
-       "DC analysis",
-       "Small signal analysis",
-       "Frequency response of transistor circuits",
-       "Feedback",
-       "Amplifier design",
-       "Characteristics of ideal and practical operational amplifiers",
-       "Applications of opamps: adder",
-       "Subtractor",
-       "Integrator",
-       "Differentiator",
-       "Difference amplifier",
+       "Diode circuits: clipping, clamping, rectifiers",
+       "Amplifiers: biasing, equivalent circuits, frequency response",
+       "Current mirrors",
+       "Differential amplifiers",
+       "Feedback amplifiers and oscillators",
+       "Operational amplifiers",
        "Instrumentation amplifier",
-       "Precision rectifier",
-       "Active filters",
-       "Comparators",
-       "Schmitt trigger",
-       "Multivibrators",
-       "Oscillators",
-       "Signal generators",
-       "Voltage-controlled oscillators and phase-locked loop",
-       "Sources and effects of noise and interference in electronic circuits",
-       "Conductively, capacitively, inductively coupled interference",
-       "Noise generated by electronic components, thermal noise, shot noise, flicker noise",
-       "Shielding and grounding",
-       "Basic principles of component selection based on specifications, circuit board realization and testing"
+       "Precision rectifiers",
+       "Active filters: Sallen–Key and Butterworth",
+       "Comparators and multivibrators",
+       "Schmitt triggers",
+       "VCOs and timers",
+       "Sample and hold circuits",
+       "Phase-locked loops",
+       "Dominant-pole compensation and phase margin",
+       "Noise in electronic circuits",
+       "Interference, shielding and grounding"
       ]
      }
     ]
@@ -5215,23 +5211,33 @@
     "name": "Digital Electronics",
     "subjects": [
      {
-      "name": "Digital Electronics",
+      "name": "Digital Logic",
       "topics": [
-       "Basics of number systems",
-       "Combinational logic circuits, multiplexer and demultiplexer, truth table, minimization of Boolean functions",
-       "IC families: ECL, TTL and CMOS, CMOS implementation of logic gates",
-       "Arithmetic circuits, sequential circuits, finite state machines, flipflops, shift registers, timers and counters"
+       "Number representation",
+       "Boolean algebra",
+       "Minimization: K-maps and the tabular method",
+       "Combinational circuits",
+       "Sequential circuits"
       ]
      },
      {
-      "name": "Analog front end",
+      "name": "Digital Electronics",
       "topics": [
-       "Analog multiplexer, programmable gain amplifier, sample-and-hold circuit",
-       "Analog-to-digital converters (ADC) (successive approximation, integrating, flash and sigma-delta) and digital-to-analog converters (DAC) (weighted R, R-2R ",
-       "Characteristics and specifications of ADC and DAC (dynamic range, resolution, quantization, significant bits, conversion/settling time, INL, DNL, ENOB)",
-       "Embedded systems: common microprocessors and microcontrollers, memory and input-output interfacing, embedded systems programming",
-       "Basics of data acquisition systems, virtual instrumentation, IoT",
-       "Basic AI applications in instrumentation (sensor linearization, system calibration and tuning, signal classification)"
+       "Logic families: TTL, ECL and CMOS",
+       "Static CMOS logic gates",
+       "Multiplexers and demultiplexers",
+       "Finite state machines and timing",
+       "A/D and D/A converters"
+      ]
+     },
+     {
+      "name": "Data Acquisition and Embedded Systems",
+      "topics": [
+       "Analog multiplexers and programmable gain amplifiers",
+       "ADC and DAC specifications",
+       "Microprocessors, microcontrollers and interfacing",
+       "Data acquisition, virtual instrumentation and IoT",
+       "AI in instrumentation"
       ]
      }
     ]
@@ -5240,37 +5246,22 @@
     "name": "Measurements",
     "subjects": [
      {
-      "name": "Measurements",
+      "name": "Electrical and Electronic Measurements",
       "topics": [
-       "SI units",
-       "Standards of basic electrical quantities (R, L, C, voltage, current and frequency)",
-       "Systematic and random errors in measurement",
-       "Expression of uncertainty",
-       "Accuracy and precision",
-       "Propagation of errors",
-       "Linear and weighted regression",
-       "Bridges: Wheatstone",
-       "Kelvin",
-       "Maxwell",
-       "Anderson",
-       "Schering and Wien bridges for measurement of R",
-       "C and frequency",
-       "Typical applications of bridges",
-       "Q-meter",
-       "Megohm measurement",
-       "Measurement of voltage, current and power in DC, single and three phase AC circuits",
-       "Contact and noncontact type AC and DC current and voltage probes",
-       "True rms meters",
-       "Voltage and current scaling",
+       "SI units and standards",
+       "Error analysis",
+       "Uncertainty and weighted regression",
+       "Bridges",
+       "Potentiometers",
+       "Q-meter and megohm measurement",
+       "Measurement of voltage, current, power, energy and power factor",
        "Instrument transformers",
-       "Timer/counter",
-       "Time",
-       "Phase and frequency measurements",
-       "Digital voltmeter",
-       "Digital multimeter",
-       "Digital energy meter",
-       "Digital storage oscilloscope",
-       "Spectrum analyzer"
+       "Current probes and true RMS meters",
+       "Digital voltmeters and multimeters",
+       "Phase, time and frequency measurement",
+       "Digital energy meters",
+       "Oscilloscopes",
+       "Spectrum analyzers"
       ]
      }
     ]
@@ -5279,20 +5270,22 @@
     "name": "Sensors and Industrial Instrumentation",
     "subjects": [
      {
-      "name": "Sensors and Industrial Instrumentation",
+      "name": "Sensors and Signal Conditioning",
       "topics": [
-       "Resistive, capacitive, inductive, piezoelectric, electromagnetic and Hall effect sensors and associated signal conditioning circuits",
-       "Transducers for industrial instrumentation: displacement",
-       "Velocity",
-       "Acceleration (linear and angular)",
-       "Force",
-       "Torque",
-       "Vibration",
-       "Shock",
-       "Pressure (including low and high pressure)",
-       "Flow (variable head, variable area, electromagnetic, ultrasonic, turbine flowmeters)",
-       "Temperature (thermocouple, bolometer, 2, 3, 4 wire RTD, thermistor, pyrometer and semiconductor sensor)",
-       "Liquid level",
+       "Resistive sensors",
+       "Capacitive and inductive sensors",
+       "Piezoelectric, electromagnetic and Hall-effect sensors"
+      ]
+     },
+     {
+      "name": "Industrial Instrumentation",
+      "topics": [
+       "Displacement, velocity and acceleration",
+       "Force, torque, vibration and shock",
+       "Pressure measurement",
+       "Flow measurement",
+       "Temperature measurement",
+       "Liquid level measurement",
        "Conductivity and viscosity measurement"
       ]
      }
@@ -5302,16 +5295,29 @@
     "name": "Communication and Optical Instrumentation",
     "subjects": [
      {
-      "name": "Communication and Optical Instrumentation",
+      "name": "Analog Communication",
       "topics": [
-       "Amplitude and frequency modulation and demodulation, pulse code modulation, frequency and time division multiplexing",
-       "Amplitude, phase, frequency, quadrature amplitude, pulse shift keying for digital modulation and demodulation",
-       "Functional architectures of transmitters and receivers",
-       "Instrument and sensor networks, 4–20 mA two-wire transmitter",
-       "Optical sources and detectors: LED, laser, photo-diode, light dependent resistor, square law detectors and their characteristics",
-       "Interferometer: applications in metrology",
-       "Basics of fiber optic sensing",
-       "Near-infrared (NIR) sensing, Ultraviolet-Visible (UV-VIS) spectrophotometers, mass spectrometer"
+       "Amplitude modulation and demodulation",
+       "Angle modulation and demodulation",
+       "Superheterodyne receivers"
+      ]
+     },
+     {
+      "name": "Digital Communication",
+      "topics": [
+       "PCM and DPCM",
+       "Digital modulation: ASK, PSK, FSK, QAM"
+      ]
+     },
+     {
+      "name": "Instrument Networks and Optical Instrumentation",
+      "topics": [
+       "Multiplexing: FDM and TDM",
+       "4–20 mA transmitters and sensor networks",
+       "Optical sources and detectors",
+       "Interferometry in metrology",
+       "Fibre-optic sensing",
+       "Spectrophotometry and mass spectrometry"
       ]
      }
     ]

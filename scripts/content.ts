@@ -23,6 +23,7 @@ import { EE_POWER } from "./content/ee-power";
 import { GA_QUANT } from "./content/ga-quant";
 import { GA_REASONING } from "./content/ga-reasoning";
 import { GA_VERBAL } from "./content/ga-verbal";
+import { IN_CORE } from "./content/in-core";
 import { ME_DESIGN } from "./content/me-design";
 import { ME_FLUIDS } from "./content/me-fluids";
 import { ME_INDUSTRIAL } from "./content/me-industrial";
@@ -57,16 +58,17 @@ const CONTENT: ContentSet[] = [
   ...Object.entries({ ...CS_MATH, ...CS_HARDWARE, ...CS_PROGRAMMING, ...CS_SYSTEMS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["CS"], subject, topics }),
   ),
-  // EE, EC and CE share the ME Engineering Mathematics topics; EC shares EE's circuits, signals, control and
-  // electronics topics and CS's digital logic and computer organisation; CE shares ME's mechanics and fluid
-  // mechanics topics and EE's correlation and regression. Only matching topic names are filled. Topics of their
-  // own are in ee-*, ec-* and ce-*. Sets stay separate because the files reuse subject names.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE"], subject, topics })),
+  // EE, EC, CE and IN share the ME Engineering Mathematics topics; EC and IN share EE's circuits, signals, control,
+  // measurement and electronics topics and CS's digital logic; IN also shares EC's topics; CE shares ME's mechanics
+  // and fluid mechanics topics and EE's correlation and regression. Only matching topic names are filled. Topics of
+  // their own are in ee-*, ec-*, ce-* and in-*. Sets stay separate because the files reuse subject names.
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN"], subject, topics }),
   ),
-  ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC"], subject, topics })),
-  ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC"], subject, topics })),
+  ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN"], subject, topics })),
+  ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN"], subject, topics })),
+  ...Object.entries(IN_CORE).map(([subject, topics]): ContentSet => ({ branches: ["IN"], subject, topics })),
   ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE"], subject, topics })),
   ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE"], subject, topics })),
 ];
