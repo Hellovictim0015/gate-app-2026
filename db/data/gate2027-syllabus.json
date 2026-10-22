@@ -7474,45 +7474,44 @@
      {
       "name": "Calculus",
       "topics": [
-       "Functions of single variable",
-       "Limit, continuity and differentiability",
-       "Mean value theorems, Evaluation of definite integrals",
-       "Partial derivative",
-       "Total derivative",
+       "Limits, continuity and differentiability",
+       "Mean value theorems and indeterminate forms",
+       "Definite and improper integrals",
+       "Partial and total derivatives",
        "Maxima and minima",
-       "Gradient, divergence and curl",
-       "Vector identities",
+       "Gradient, divergence and curl; vector identities",
        "Directional derivatives",
-       "Line, Surface and Volume integrals",
-       "Stokes, Gauss and Green’s theorems",
-       "Taylor series"
+       "Line, surface and volume integrals",
+       "Gauss, Stokes and Green's theorems",
+       "Taylor series (one and two variables)"
       ]
      },
      {
       "name": "Differential Equations",
       "topics": [
-       "First order equations: linear and nonlinear",
-       "Higher order linear differential equations with constant coefficients",
-       "Cauchy’s and Euler’s equations",
+       "First order equations (linear and nonlinear)",
+       "Higher order linear equations with constant coefficients",
+       "Euler–Cauchy equation",
        "Initial and boundary value problems",
-       "Laplace transform"
+       "Laplace transforms"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Definitions of probability and sampling theorems",
-       "Conditional probability",
+       "Probability, sampling theorems and conditional probability",
        "Mean, median, mode and standard deviation",
-       "Linear regression, Random variables, Poisson, normal, binomial and exponential distributions"
+       "Random variables",
+       "Binomial, Poisson and normal distributions",
+       "Correlation and regression"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Numerical solutions of linear and nonlinear algebraic equations",
-       "Integration by trapezoidal and Simpson’s rules",
-       "Single and multi-step methods for differential equations"
+       "Solving linear and non-linear algebraic equations",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs"
       ]
      }
     ]
@@ -7523,53 +7522,83 @@
      {
       "name": "Engineering Materials",
       "topics": [
-       "Structure",
-       "Physical and mechanical properties",
-       "And applications of common engineering materials (metals and alloys, semiconductors, ceramics, polymers, and composites – metal, polymer and ceramic based)",
-       "Iron-carbon equilibrium phase diagram",
-       "Heat treatment of metals and alloys and its influence on mechanical properties",
-       "Stress-strain behavior of metals and alloys"
+       "Crystal structure of common metals, phase diagrams, heat treatment",
+       "Properties and applications of engineering materials - metals and alloys, polymers, composites and ceramics",
+       "Engineering and true stress-strain diagrams"
       ]
      },
      {
-      "name": "Applied Mechanics",
+      "name": "Engineering Mechanics",
       "topics": [
-       "Engineering mechanics – equivalent force systems, free body concepts, equations of equilibrium",
-       "Strength of materials – stress, strain and their relationship",
+       "Free-body diagrams and equilibrium"
+      ]
+     },
+     {
+      "name": "Mechanics of Materials",
+      "topics": [
+       "Stress and strain, elastic constants and their relationships",
+       "Mohr’s circle for plane stress and plane strain",
+       "Bending and shear stresses",
+       "Deflection of beams",
+       "Torsion of circular shafts",
+       "Thin-walled pressure vessels",
+       "Thick cylinders"
+      ]
+     },
+     {
+      "name": "Theory of Machines",
+      "topics": [
+       "Displacement, velocity and acceleration analysis of plane mechanisms",
+       "Cams",
+       "Flywheels and governors"
+      ]
+     },
+     {
+      "name": "Machine Design",
+      "topics": [
        "Failure theories",
-       "Mohr’s circle (stress)",
-       "Deflection of beams, bending and shear stresses",
-       "Thick and thin cylinders",
-       "Torsion"
+       "Bolted, riveted and welded joints",
+       "Shafts",
+       "Gears and belt drives",
+       "Brakes, clutches and springs",
+       "Interference fits",
+       "Friction and lubrication"
       ]
      },
      {
-      "name": "Theory of Machines and Design",
+      "name": "Fluid Mechanics",
       "topics": [
-       "Analysis of planar mechanisms, cams and followers",
-       "Governors and fly wheels",
-       "Design of bolted, riveted and welded joints",
-       "Interference/shrink fit joints",
-       "Friction and lubrication",
-       "Design of shafts, keys, couplings, spur gears, belt drives, brakes and clutches"
-      ]
-     },
-     {
-      "name": "Thermal and Fluids Engineering",
-      "topics": [
-       "Fluid mechanics – fluid statics",
-       "Bernoulli’s equation",
-       "Flow through pipes",
-       "Laminar and turbulent flows",
-       "Equations of continuity and momentum",
-       "Capillary action",
+       "Fluid statics, forces on submerged bodies, stability of floating bodies",
+       "Bernoulli's equation",
+       "Differential equations of continuity and momentum",
+       "Viscous flow of incompressible fluids",
+       "Elementary turbulent flow",
+       "Flow through pipes and head losses in pipes, bends and fittings",
        "Dimensional analysis",
-       "Thermodynamics – zeroth",
-       "First and second laws of thermodynamics",
+       "Surface tension and capillarity"
+      ]
+     },
+     {
+      "name": "Thermodynamics",
+      "topics": [
        "Thermodynamic systems and processes",
-       "Calculation of work and heat for systems and control volumes",
-       "Air standard cycles",
-       "Heat transfer – basic applications of conduction, convection and radiation"
+       "Zeroth and first laws",
+       "Second law and entropy",
+       "Analysis of closed and open systems"
+      ]
+     },
+     {
+      "name": "I.C. Engines",
+      "topics": [
+       "Air-standard Otto, Diesel and dual cycles"
+      ]
+     },
+     {
+      "name": "Heat Transfer",
+      "topics": [
+       "Modes of heat transfer",
+       "One-dimensional conduction and the electrical analogy",
+       "Radiation: Stefan–Boltzmann and Wien's laws, black and grey surfaces"
       ]
      }
     ]
@@ -7578,50 +7607,32 @@
     "name": "Manufacturing Processes I",
     "subjects": [
      {
-      "name": "Casting",
+      "name": "Casting, Forming and Joining Processes",
       "topics": [
-       "Types of casting processes and applications",
-       "Sand casting: patterns – types, materials and allowances",
-       "Molds and cores–materials, making, and testing",
-       "Design of gating system and riser",
-       "Analysis of solidification and microstructure development",
-       "Other casting techniques: Pressure die casting, centrifugal casting, investment casting, casting defects and their inspection by non-destructive testing"
+       "Different types of casting processes",
+       "Patterns, moulds and core",
+       "Solidification and cooling, riser and gating design, casting defects",
+       "Plastic deformation and yield criteria",
+       "Hot working and cold working",
+       "Principles of bulk forming and sheet forming processes and estimation of load in these processes",
+       "Fundamentals of powder metallurgy and its applications",
+       "Principles of welding, brazing, soldering",
+       "Solid-state welding processes, adhesive bonding",
+       "Non-destructive testing methods"
       ]
      },
      {
-      "name": "Metal Forming",
+      "name": "Forming and Welding Analysis",
       "topics": [
-       "Stress-strain relations in elastic and plastic deformation",
-       "Von Mises and Tresca yield criteria, concept of flow stress",
-       "Hot, warm and cold working",
-       "Bulk forming processes – forging, rolling, extrusion and wire drawing",
-       "Sheet metal working processes – blanking, punching, bending and deep drawing",
-       "Ideal work and slab analysis",
-       "Defects in metal working and their causes"
-      ]
-     },
-     {
-      "name": "Joining of Materials",
-      "topics": [
-       "Classification of joining processes",
-       "Principles of fusion welding processes using different heat sources (flame, arc, resistance, laser, and electron beam), heat transfer and associated losses",
-       "Arc welding processes - SMAW, GMAW, GTAW, plasma arc, submerged arc welding processes",
-       "Principles of solid state welding processes - friction welding, friction stir welding, ultrasonic welding",
-       "Welding defects - causes and inspection",
-       "Principles of adhesive joining, brazing and soldering processes"
-      ]
-     },
-     {
-      "name": "Powder Processing",
-      "topics": [
-       "Production of metal/ceramic powders, compaction and sintering of metals and ceramic powders"
+       "Slab analysis and ideal work",
+       "Heat flow in fusion welding"
       ]
      },
      {
       "name": "Polymers and Composites",
       "topics": [
-       "Polymer processing – injection, compression and blow molding, extrusion, calendaring and thermoforming",
-       "Molding of composites"
+       "Polymer processing",
+       "Moulding of composites"
       ]
      }
     ]
@@ -7630,50 +7641,35 @@
     "name": "Manufacturing Processes II",
     "subjects": [
      {
-      "name": "Machining",
+      "name": "Machining and Machine Tool Operations",
       "topics": [
-       "Orthogonal and oblique machining",
-       "Single point cutting tool and tool signature",
-       "Chip formation",
-       "Cutting forces",
-       "Merchant’s analysis",
-       "Specific cutting energy and power",
-       "Machining parameters and material removal rate",
-       "Tool materials, tool wear and tool life",
-       "Thermal aspects of machining, cutting fluids, machinability",
+       "Basic machining operations and machine tools",
+       "Single-point and multipoint cutting tools",
+       "Geometry of single-point turning tools - ASA and ORS systems",
+       "Mechanics of machining",
+       "Cutting tool materials, tool life and tool wear",
        "Economics of machining",
-       "Machining processes - turning, taper turning, thread cutting, drilling, boring, milling, gear cutting, thread production",
-       "Finishing processes – grinding, honing, lapping and super-finishing"
+       "Abrasive machining processes",
+       "Principles and applications of non-traditional machining processes",
+       "Principles of work holding, jigs and fixtures"
       ]
      },
      {
-      "name": "Machine Tools",
+      "name": "Additive Manufacturing",
       "topics": [
-       "Lathe, milling, drilling and shaping machines – construction and kinematics",
-       "Jigs and fixtures – principles, applications, and design"
+       "Principles of different types of additive manufacturing processes for engineering materials",
+       "Additively manufactured products – advantages, limitations, and applications"
       ]
      },
      {
-      "name": "Advanced Manufacturing",
+      "name": "Computer Aided Manufacturing and Automation",
       "topics": [
-       "Principles and applications of USM, AJM, WJM, AWJM, EDM, LBM, EBM, PAM, CHM, ECM",
-       "Effect of process parameters on material removal rate, surface roughness and power consumption"
-      ]
-     },
-     {
-      "name": "Additive manufacturing techniques",
-      "topics": [
-       "Fundamentals, stereolithography, fused filament fabrication, selective laser sintering, selective laser melting, directed energy deposition"
-      ]
-     },
-     {
-      "name": "Computer Integrated Manufacturing",
-      "topics": [
-       "Basic concepts of CAD and CAM, CNC",
-       "Automation in manufacturing",
-       "Industrial robots – configurations, drives and controls",
-       "Cellular manufacturing and FMS - group technology",
-       "Introduction to Internet of Things and digital twins"
+       "Basic concepts of CAD/CAM and their integration tools",
+       "NC/CNC machines and CNC programming",
+       "Pneumatic, electro-pneumatic, and hydraulic actuators for automation",
+       "Industrial robots",
+       "Cellular manufacturing, FMS and group technology",
+       "IoT and digital twins in manufacturing"
       ]
      }
     ]
@@ -7684,34 +7680,35 @@
      {
       "name": "Metrology and Inspection",
       "topics": [
-       "Accuracy and precision",
-       "Types of errors",
        "Limits, fits and tolerances",
-       "Gauge design, Interchangeability, selective assembly",
-       "Linear, angular, and form measurements (straightness, flatness, roundness, runout and cylindricity) by mechanical and optical methods",
-       "Inspection of screw threads and gears",
-       "Surface roughness measurement by contact and non-contact methods"
+       "Linear and angular measurements",
+       "Comparators",
+       "Interferometry",
+       "Form and finish measurement",
+       "Tolerance analysis in manufacturing and assembly",
+       "Principle of coordinate- measuring machine (CMM)",
+       "Gauge design and selective assembly",
+       "Inspection of screw threads and gears"
       ]
      },
      {
       "name": "Quality Management",
       "topics": [
-       "Quality – concepts and cost",
-       "Statistical quality control – process capability analysis, control charts for variables and attributes and acceptance sampling",
-       "Six sigma",
-       "Total quality management, Just-in-Time inventory management",
-       "Quality assurance and certification - ISO 9001:2015, ISO 14001:2015",
-       "Integration of sustainable manufacturing with quality management"
+       "Quality concepts and cost of quality",
+       "Process capability",
+       "Control charts for variables",
+       "Control charts for attributes",
+       "Acceptance sampling",
+       "TQM, JIT and ISO standards"
       ]
      },
      {
       "name": "Reliability and Maintenance",
       "topics": [
        "Reliability, availability and maintainability",
-       "Distribution of failure and repair times",
-       "Determination of MTBF and MTTR, reliability models",
-       "Determination of system reliability",
-       "Preventive and predictive maintenance and replacement, total productive maintenance"
+       "Failure distributions, MTBF and MTTR",
+       "System reliability",
+       "Maintenance and replacement"
       ]
      }
     ]
@@ -7722,22 +7719,18 @@
      {
       "name": "Product Design and Development",
       "topics": [
-       "Principles of product design, tolerance design",
-       "Quality and cost considerations",
-       "Product life cycle",
-       "Standardization, simplification, diversification",
-       "Value engineering and analysis",
-       "Concurrent engineering",
-       "Design for “X”"
+       "Product design principles and tolerance design",
+       "Product life cycle and standardization",
+       "Value engineering",
+       "Concurrent engineering and design for X"
       ]
      },
      {
       "name": "Work System Design",
       "topics": [
-       "Taylor’s scientific management, Gilbreths’ contributions",
-       "Productivity – concepts and measurements",
-       "Method study, micro-motion study, principles of motion economy",
-       "Work measurement – time study, work sampling, standard data, PMTS",
+       "Scientific management",
+       "Method study and motion economy",
+       "Work measurement",
        "Ergonomics",
        "Job evaluation and merit rating"
       ]
@@ -7745,54 +7738,55 @@
      {
       "name": "Facility Design",
       "topics": [
-       "Facility location factors and evaluation of alternate locations",
-       "Types of plant layout and their evaluation",
+       "Facility location",
+       "Plant layout",
        "Assembly line balancing",
-       "Material handling systems"
+       "Material handling"
       ]
      }
     ]
    },
    {
-    "name": "Operations research and Operations management",
+    "name": "Operations Research and Operations Management",
     "subjects": [
      {
-      "name": "Operation Research",
+      "name": "Operations Research",
       "topics": [
-       "Linear programming – problem formulation, simplex method, duality and sensitivity analysis",
-       "Transportation and assignment models",
+       "Linear programming and the simplex method",
+       "Transportation and assignment problems",
+       "Simple queuing models",
+       "PERT and CPM",
+       "Duality and sensitivity analysis",
        "Integer programming",
-       "Markovian queuing models",
-       "Introduction to discrete event simulation"
+       "Discrete event simulation",
+       "Time–cost trade-off"
       ]
      },
      {
       "name": "Engineering Economy and Costing",
       "topics": [
-       "Elementary cost accounting and methods of depreciation",
+       "Cost accounting and depreciation",
        "Break-even analysis",
-       "Activity based costing"
+       "Activity-based costing"
       ]
      },
      {
-      "name": "Production Control",
+      "name": "Production Planning and Control",
       "topics": [
-       "Forecasting techniques – causal and time series models, moving average, exponential smoothing, trend and seasonality",
+       "Work study",
+       "Productivity",
+       "Forecasting models",
        "Aggregate production planning",
-       "Master production scheduling",
-       "MRP, MRP-II and ERP",
-       "Routing, scheduling and priority dispatching",
-       "Push and pull production systems, concepts of lean and agile manufacturing systems",
-       "Logistics, distribution, and supply chain management",
-       "Inventory – functions, costs, classifications, deterministic inventory models, quantity discount",
-       "Perpetual and periodic inventory control systems"
-      ]
-     },
-     {
-      "name": "Project Management",
-      "topics": [
-       "CPM, PERT and Gantt chart",
-       "Time-cost tradeoff"
+       "Scheduling",
+       "Materials requirement planning",
+       "Six sigma",
+       "Lean manufacturing",
+       "Inventory Control – deterministic models",
+       "Safety stock",
+       "Inventory control systems",
+       "Master production scheduling, MRP-II and ERP",
+       "Supply chain and logistics",
+       "Quantity discounts and ABC analysis"
       ]
      }
     ]
