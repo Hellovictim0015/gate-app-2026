@@ -3048,42 +3048,27 @@
     "name": "Probability and Statistics",
     "subjects": [
      {
+      "name": "Discrete Mathematics",
+      "topics": [
+       "Combinatorics: counting"
+      ]
+     },
+     {
       "name": "Probability and Statistics",
       "topics": [
-       "Counting (permutation and combinations)",
-       "Probability axioms",
-       "Sample space",
-       "Events",
-       "Independent events",
-       "Mutually exclusive events",
-       "Marginal",
-       "Conditional and joint probability",
-       "Bayes Theorem",
-       "Conditional expectation and variance",
-       "Mean",
-       "Median",
-       "Mode and standard deviation",
-       "Correlation",
-       "And covariance",
+       "Probability axioms and independence",
+       "Conditional probability and Bayes theorem",
        "Random variables",
-       "Discrete random variables and probability mass functions",
-       "Uniform",
-       "Bernoulli",
-       "Binomial distribution",
-       "Continuous random variables and probability distribution function",
-       "Exponential",
-       "Poisson",
-       "Normal",
-       "Standard normal",
-       "T-distribution",
-       "Chi-squared distributions",
-       "Cumulative distribution function",
-       "Conditional PDF",
+       "Cumulative distribution functions and conditional densities",
+       "Uniform, normal, exponential, Poisson and binomial distributions",
+       "Exponential distribution and joint probability",
+       "Standard normal, t and chi-squared distributions",
+       "Mean, median, mode and standard deviation",
+       "Conditional expectation and variance",
+       "Correlation and regression",
        "Central limit theorem",
-       "Confidence interval",
-       "Z-test",
-       "T-test",
-       "Chi-squared test"
+       "Confidence intervals",
+       "Hypothesis tests: z, t and chi-squared"
       ]
      }
     ]
@@ -3094,17 +3079,15 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Vector space",
-       "Subspaces",
-       "Linear dependence and independence of vectors",
-       "Matrices",
-       "Projection matrix",
-       "Orthogonal matrix",
-       "Idempotent matrix",
-       "Partition matrix and their properties",
+       "Vector spaces, basis and linear independence",
+       "Matrices and determinants",
+       "Systems of linear equations",
+       "Eigenvalues and eigenvectors",
+       "LU decomposition",
+       "Projection, orthogonal and idempotent matrices",
+       "Partitioned matrices",
        "Quadratic forms",
-       "Systems of linear equations and solutions",
-       "Gaussian elimination, eigenvalues and eigenvectors, determinant, rank, nullity, projections, LU decomposition, singular value decomposition"
+       "Singular value decomposition"
       ]
      }
     ]
@@ -3113,9 +3096,12 @@
     "name": "Calculus and Optimization",
     "subjects": [
      {
-      "name": "Calculus and Optimization",
+      "name": "Calculus",
       "topics": [
-       "Functions of a single variable, limit, continuity and differentiability, Taylor series, maxima and minima, optimization involving a single variable"
+       "Limits, continuity and differentiability",
+       "Maxima and minima",
+       "Taylor series (one and two variables)",
+       "Single-variable optimization"
       ]
      }
     ]
@@ -3124,13 +3110,24 @@
     "name": "Programming, Data Structures and Algorithms",
     "subjects": [
      {
-      "name": "Programming in Python, basic data structures",
+      "name": "Programming and Data Structures",
       "topics": [
-       "Stacks, queues, linked lists, trees, hash tables",
-       "Search algorithms: linear search and binary search, basic sorting algorithms: selection sort, bubble sort and insertion sort",
-       "Divide and conquer: mergesort, quicksort",
+       "Python programming basics",
+       "Stacks and queues",
+       "Linked lists",
+       "Trees and binary search trees"
+      ]
+     },
+     {
+      "name": "Algorithms",
+      "topics": [
+       "Searching",
+       "Sorting",
+       "Hashing",
+       "Divide and conquer",
        "Introduction to graph theory",
-       "Basic graph algorithms: traversals and shortest path"
+       "Graph traversals",
+       "Shortest paths"
       ]
      }
     ]
@@ -3139,21 +3136,23 @@
     "name": "Database Management and Warehousing",
     "subjects": [
      {
-      "name": "ER-model, relational model",
+      "name": "Databases",
       "topics": [
-       "Relational algebra",
-       "Tuple calculus",
+       "ER model",
+       "Relational algebra and tuple calculus",
        "SQL",
-       "Integrity constraints",
-       "Normal form",
-       "File organization",
-       "Indexing",
-       "Data types",
-       "Data transformation such as normalization",
-       "Discretization",
-       "Sampling",
-       "Compression",
-       "Data warehouse modelling: schema for multidimensional data models, concept hierarchies, measures: categorization and computations"
+       "Integrity constraints and normal forms",
+       "File organization and indexing (B and B+ trees)"
+      ]
+     },
+     {
+      "name": "Data Warehousing",
+      "topics": [
+       "Data and attribute types",
+       "Data preprocessing: normalization and discretization",
+       "Sampling and data compression",
+       "Multidimensional data models and schemas",
+       "OLAP, concept hierarchies and measures"
       ]
      }
     ]
@@ -3164,49 +3163,48 @@
      {
       "name": "Supervised Learning",
       "topics": [
-       "Regression and classification problems",
-       "Simple linear regression",
-       "Multiple linear regression",
+       "Linear regression",
        "Ridge regression",
        "Logistic regression",
-       "K-nearest neighbour",
+       "K-nearest neighbours",
        "Naive Bayes classifier",
        "Linear discriminant analysis",
-       "Support vector machine",
+       "Support vector machines",
        "Decision trees",
-       "Bias-variance trade-off",
-       "Cross-validation methods such as leave-one-out (LOO) cross-validation",
-       "K-folds cross-validation",
-       "Multi-layer perceptron",
-       "Feed-forward neural network"
+       "Bias–variance trade-off",
+       "Cross-validation",
+       "Multi-layer perceptrons"
       ]
      },
      {
       "name": "Unsupervised Learning",
       "topics": [
-       "Clustering algorithms",
-       "K-means/k-medoid",
+       "Clustering and distance measures",
+       "K-means and k-medoids",
        "Hierarchical clustering",
-       "Top-down",
-       "Bottom-up: single-linkage",
-       "Multiple-linkage",
-       "Dimensionality reduction",
        "Principal component analysis"
       ]
      }
     ]
    },
    {
-    "name": "AI",
+    "name": "Artificial Intelligence",
     "subjects": [
      {
       "name": "Search",
       "topics": [
-       "Informed, uninformed, adversarial",
-       "Logic, propositional, predicate",
-       "Reasoning under uncertainty topics — conditional independence representation",
-       "Exact inference through variable elimination",
-       "And approximate inference through sampling"
+       "Uninformed search",
+       "Informed search and A*",
+       "Adversarial search: minimax and alpha–beta"
+      ]
+     },
+     {
+      "name": "Logic and Reasoning",
+      "topics": [
+       "Propositional and predicate logic",
+       "Bayesian networks and conditional independence",
+       "Exact inference: variable elimination",
+       "Approximate inference by sampling"
       ]
      }
     ]
