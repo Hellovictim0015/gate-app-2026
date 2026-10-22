@@ -18,6 +18,7 @@ import { CS_MATH } from "./content/cs-math";
 import { CS_PROGRAMMING } from "./content/cs-programming";
 import { CS_SYSTEMS } from "./content/cs-systems";
 import { DA_BASICS } from "./content/da-basics";
+import { DA_ML } from "./content/da-ml";
 import { EC_BASICS } from "./content/ec-basics";
 import { EC_COMMS } from "./content/ec-comms";
 import { EE_BASICS } from "./content/ee-basics";
@@ -81,7 +82,7 @@ const CONTENT: ContentSet[] = [
   { branches: ["CH"], subject: "Fluid Mechanics", topics: CE_GEO_WATER["Fluid Mechanics"] },
   ...Object.entries(ME_THERMAL).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
   ...Object.entries({ ...CH_BASICS, ...CH_TRANSFER, ...CH_PLANT }).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
-  ...Object.entries(DA_BASICS).map(([subject, topics]): ContentSet => ({ branches: ["DA"], subject, topics })),
+  ...Object.entries({ ...DA_BASICS, ...DA_ML }).map(([subject, topics]): ContentSet => ({ branches: ["DA"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
