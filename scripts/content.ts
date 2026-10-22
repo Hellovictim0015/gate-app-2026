@@ -12,6 +12,8 @@ import { CS_MATH } from "./content/cs-math";
 import { CS_PROGRAMMING } from "./content/cs-programming";
 import { CS_SYSTEMS } from "./content/cs-systems";
 import { EE_BASICS } from "./content/ee-basics";
+import { EE_CONTROL } from "./content/ee-control";
+import { EE_ELECTRONICS } from "./content/ee-electronics";
 import { EE_POWER } from "./content/ee-power";
 import { GA_QUANT } from "./content/ga-quant";
 import { GA_REASONING } from "./content/ga-reasoning";
@@ -52,7 +54,7 @@ const CONTENT: ContentSet[] = [
   ),
   // EE shares the ME Engineering Mathematics topics; topics of its own are in ee-basics.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE"], subject, topics })),
-  ...Object.entries({ ...EE_BASICS, ...EE_POWER }).map(([subject, topics]): ContentSet => ({ branches: ["EE"], subject, topics })),
+  ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(([subject, topics]): ContentSet => ({ branches: ["EE"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
