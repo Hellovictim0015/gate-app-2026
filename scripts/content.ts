@@ -12,6 +12,7 @@ import { CS_MATH } from "./content/cs-math";
 import { CS_PROGRAMMING } from "./content/cs-programming";
 import { CS_SYSTEMS } from "./content/cs-systems";
 import { EC_BASICS } from "./content/ec-basics";
+import { EC_COMMS } from "./content/ec-comms";
 import { EE_BASICS } from "./content/ee-basics";
 import { EE_CONTROL } from "./content/ee-control";
 import { EE_ELECTRONICS } from "./content/ee-electronics";
@@ -61,7 +62,7 @@ const CONTENT: ContentSet[] = [
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC"], subject, topics }),
   ),
   ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC"], subject, topics })),
-  ...Object.entries(EC_BASICS).map(([subject, topics]): ContentSet => ({ branches: ["EC"], subject, topics })),
+  ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
