@@ -11,6 +11,7 @@ import { CS_HARDWARE } from "./content/cs-hardware";
 import { CS_MATH } from "./content/cs-math";
 import { CS_PROGRAMMING } from "./content/cs-programming";
 import { CS_SYSTEMS } from "./content/cs-systems";
+import { EC_BASICS } from "./content/ec-basics";
 import { EE_BASICS } from "./content/ee-basics";
 import { EE_CONTROL } from "./content/ee-control";
 import { EE_ELECTRONICS } from "./content/ee-electronics";
@@ -52,9 +53,15 @@ const CONTENT: ContentSet[] = [
   ...Object.entries({ ...CS_MATH, ...CS_HARDWARE, ...CS_PROGRAMMING, ...CS_SYSTEMS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["CS"], subject, topics }),
   ),
-  // EE shares the ME Engineering Mathematics topics; topics of its own are in ee-basics.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE"], subject, topics })),
-  ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(([subject, topics]): ContentSet => ({ branches: ["EE"], subject, topics })),
+  // EE and EC share the ME Engineering Mathematics topics, and EC shares EE's circuits, signals, control and
+  // electronics topics and CS's digital logic and computer organisation; only matching topic names are filled.
+  // Topics of their own are in ee-* and ec-*. Sets stay separate because the files reuse subject names.
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC"], subject, topics })),
+  ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC"], subject, topics }),
+  ),
+  ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC"], subject, topics })),
+  ...Object.entries(EC_BASICS).map(([subject, topics]): ContentSet => ({ branches: ["EC"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
