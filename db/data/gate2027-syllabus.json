@@ -1774,56 +1774,46 @@
      {
       "name": "Calculus",
       "topics": [
-       "Functions of single variable",
-       "Limit, continuity and differentiability",
-       "Mean value theorems, local maxima and minima",
-       "Taylor series",
-       "Evaluation of definite and indefinite integrals, application of definite integral to obtain area and volume",
-       "Partial derivatives",
-       "Total derivative",
-       "Gradient, Divergence and Curl, Vector identities",
+       "Limits, continuity and differentiability",
+       "Mean value theorems and indeterminate forms",
+       "Maxima and minima",
+       "Taylor series (one and two variables)",
+       "Definite and improper integrals",
+       "Partial and total derivatives",
+       "Gradient, divergence and curl; vector identities",
        "Directional derivatives",
-       "Line, Surface and Volume integrals"
+       "Line, surface and volume integrals",
+       "Fourier series"
       ]
      },
      {
-      "name": "Ordinary Differential Equation (ODE)",
+      "name": "Differential Equations",
       "topics": [
-       "First order (linear and non-linear) equations",
+       "First order equations (linear and nonlinear)",
        "Higher order linear equations with constant coefficients",
-       "Euler-Cauchy equations",
-       "Initial and boundary value problems"
-      ]
-     },
-     {
-      "name": "Partial Differential Equation (PDE)",
-      "topics": [
-       "Fourier series",
-       "Separation of variables",
-       "Solutions of one-dimensional diffusion equation",
-       "First and second order one-dimensional wave equation and two-dimensional Laplace equation"
+       "Euler–Cauchy equation",
+       "Initial and boundary value problems",
+       "Heat, wave and Laplace's equations"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Basic concepts of probability – axioms and theorems, statistical independence",
-       "Conditional probability",
-       "Descriptive statistics – Mean, median, mode and standard deviation",
-       "Random Variables – Probability mass function, probability density function, cumulative distribution function",
-       "Poisson and Normal Distribution",
-       "Linear regression"
+       "Probability, sampling theorems and conditional probability",
+       "Mean, median, mode and standard deviation",
+       "Random variables",
+       "Binomial, Poisson and normal distributions",
+       "Correlation and regression"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Error analysis",
-       "Numerical solutions of linear and nonlinear algebraic equations",
-       "Newton’s and Lagrange polynomials",
-       "Numerical differentiation",
-       "Integration by trapezoidal and Simpson’s rule",
-       "Single and multi-step methods for firstorder differential equations"
+       "Solving linear and non-linear algebraic equations",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs",
+       "Interpolation: Newton and Lagrange polynomials",
+       "Numerical differentiation and error analysis"
       ]
      }
     ]
@@ -1834,51 +1824,61 @@
      {
       "name": "Engineering Mechanics",
       "topics": [
-       "System of forces, free-body diagrams, equilibrium equations",
-       "Internal forces in structures",
-       "Frictions and its applications",
-       "Centre of mass"
+       "Free-body diagrams and equilibrium",
+       "Friction and its applications including rolling resistance, belt-pulley, brakes, clutches, screw jack, wedge, vehicles, etc",
+       "Plane trusses and frames",
+       "Centre of mass and moment of inertia"
       ]
      },
      {
-      "name": "Solid Mechanics",
+      "name": "Mechanics of Materials",
       "topics": [
-       "Bending moment and shear force in statically determinate beams",
-       "Transformation of stress (Mohr’s circle)",
-       "Simple stress and strain relationships",
-       "Simple bending theory, flexural and shear stresses, shear centre",
-       "Uniform torsion",
-       "Combined stresses",
-       "Column buckling"
+       "Stress and strain, elastic constants and their relationships",
+       "Stress and strain components transformations in 2D",
+       "Mohr’s circle for plane stress and plane strain",
+       "Shear force and bending moment diagrams",
+       "Bending and shear stresses",
+       "Concept of shear centre",
+       "Torsion of circular shafts",
+       "Deflection of beams",
+       "Euler’s theory of columns",
+       "Energy methods",
+       "Combined stresses"
       ]
      },
      {
       "name": "Structural Analysis",
       "topics": [
-       "Principle of superposition",
-       "Work and energy methods: Principle of virtual work, Castigliano's second theorem",
-       "Deflections of statically determinate beams, frames, and trusses",
-       "Analysis of statically indeterminate structures by force and displacement methods (method of consistent deformations, slope-deflection method, moment distr",
+       "Determinacy and superposition",
+       "Unit load method for deflections",
+       "Method of consistent deformations",
+       "Slope-deflection method",
+       "Moment distribution method",
        "Influence lines and moving loads",
        "Stiffness matrix method",
-       "Analysis of determinate arches and cables"
+       "Three-hinged arches and cables"
       ]
      },
      {
       "name": "Concrete Structures",
       "topics": [
-       "Working stress and limit state design concepts",
-       "Design and detailing of beams, slabs, columns, and isolated footings",
-       "Bond and development length"
+       "Working stress and limit state concepts",
+       "Limit state design of beams",
+       "Shear, bond and development length",
+       "Design of slabs",
+       "Design of columns",
+       "Design of isolated footings"
       ]
      },
      {
       "name": "Steel Structures",
       "topics": [
-       "Working stress and limit state design concepts",
-       "Design of tension and compression members, beams and beam-columns, column bases",
-       "Connections – simple and eccentric, beam-column connections",
-       "Concept of plastic analysis – beams and portal frames"
+       "Working stress and limit state design",
+       "Tension members",
+       "Compression members and column bases",
+       "Beams and beam-columns",
+       "Bolted and welded connections",
+       "Plastic analysis of beams and frames"
       ]
      }
     ]
@@ -1887,34 +1887,33 @@
     "name": "Geotechnical Engineering",
     "subjects": [
      {
-      "name": "Geotechnical Engineering",
+      "name": "Soil Mechanics",
       "topics": [
-       "Three-phase system and phase relationships, index properties",
-       "Unified and Indian standard soil classification system",
-       "Permeability – one dimensional flow, Seepage through soils – two-dimensional flow, flow nets, uplift pressure, piping, capillarity, seepage force",
-       "Principle of effective stress and quicksand condition",
-       "Compaction of soils",
-       "One-dimensional consolidation, time rate of consolidation",
-       "Shear Strength, Mohr’s circle, effective and total shear strength parameters",
-       "Stress-strain characteristics of clays and sand",
-       "Stress paths",
-       "Sub-surface investigations – Drilling bore holes, sampling, plate load test, standard penetration and cone penetration tests",
-       "Earth pressure theories – Rankine and Coulomb",
-       "Stability of slopes – Finite and infinite slopes, Bishop’s method",
-       "Sheet Piles",
-       "Stress distribution in soils – Boussinesq’s theory",
-       "Pressure bulbs",
-       "Shallow foundations – Terzaghi’s and Meyerhof’s bearing capacity theories, effect of water table",
-       "Combined footing and raft foundation",
-       "Contact pressure",
-       "Settlement analysis in sands and clays",
-       "Deep foundations – static formulae",
-       "Axial load capacity of piles in sands and clays",
-       "Pile load test",
-       "Pile under lateral loading",
-       "Pile group efficiency",
-       "Negative skin friction",
-       "Ground improvement techniques"
+       "Phase relationships and index properties",
+       "Soil classification",
+       "Permeability and seepage",
+       "Effective stress and quicksand",
+       "Compaction",
+       "Consolidation",
+       "Shear strength",
+       "Stress paths and stress–strain behaviour",
+       "Stress distribution: Boussinesq and pressure bulbs"
+      ]
+     },
+     {
+      "name": "Foundation Engineering",
+      "topics": [
+       "Sub-surface investigation",
+       "Earth pressure theories",
+       "Stability of slopes",
+       "Sheet piles",
+       "Bearing capacity of shallow foundations",
+       "Settlement and contact pressure",
+       "Combined footings and rafts",
+       "Pile capacity",
+       "Pile groups, load tests and negative skin friction",
+       "Laterally loaded piles",
+       "Ground improvement"
       ]
      }
     ]
@@ -1925,56 +1924,53 @@
      {
       "name": "Fluid Mechanics",
       "topics": [
-       "Properties of fluids, fluid statics",
-       "Continuity, momentum and energy equations and their applications",
-       "Potential flow, Laminar and turbulent flow",
-       "Flow in pipes, pipe networks",
-       "Concept of boundary layer and its growth",
-       "Concept of lift and drag"
+       "Fluid properties",
+       "Fluid statics, forces on submerged bodies, stability of floating bodies",
+       "Control-volume analysis of mass, momentum and energy",
+       "Bernoulli's equation",
+       "Velocity potential",
+       "Viscous flow of incompressible fluids",
+       "Elementary turbulent flow",
+       "Flow through pipes and head losses in pipes, bends and fittings",
+       "Boundary layer",
+       "Dimensional analysis",
+       "Pipe networks",
+       "Lift and drag on immersed bodies"
       ]
      },
      {
       "name": "Hydraulics",
       "topics": [
-       "Forces on immersed bodies",
-       "Flow measurement in channels and pipes",
-       "Dimensional analysis and hydraulic similitude",
-       "Channel Hydraulics – Energy-depth relationships",
-       "Specific energy",
-       "Critical flow",
-       "Hydraulic jump",
+       "Flow measurement in pipes and channels",
+       "Hydraulic similitude",
+       "Specific energy and critical flow",
        "Uniform flow",
-       "Gradually varied flow and water surface profiles",
-       "Prismatic and mobile channels, steady and unsteady flows, rapidly varied flow and hydraulic jump",
-       "Flow past sharp crested weirs"
+       "Hydraulic jump",
+       "Gradually varied flow",
+       "Flow over weirs"
       ]
      },
      {
       "name": "Hydrology",
       "topics": [
-       "Hydrologic cycle, precipitation, evaporation, evapo-transpiration, watershed, infiltration",
-       "Streamflow measurements",
-       "Unit hydrographs",
-       "Hydrograph analysis",
+       "Hydrologic cycle and precipitation",
+       "Evaporation and infiltration",
+       "Streamflow measurement",
+       "Unit hydrograph",
        "Reservoir capacity",
        "Flood estimation and routing",
-       "Surface runoff models",
-       "Ground water hydrology – steady state well hydraulics and aquifers",
-       "Application of Darcy’s Law"
+       "Well hydraulics and aquifers"
       ]
      },
      {
       "name": "Irrigation",
       "topics": [
-       "Types of irrigation systems and methods",
-       "Crop water requirements – Duty, delta, evapo-transpiration",
+       "Irrigation methods and crop water requirements",
+       "Canals: lined and unlined",
+       "Weirs on permeable foundations",
        "Gravity dams and spillways",
-       "Lined and unlined canals, Design of weirs on permeable foundation",
-       "Cross drainage structures",
-       "River training structures",
-       "Earthen dams",
-       "Seepage through dams",
-       "Well irrigation"
+       "Earthen dams and seepage",
+       "Cross drainage and river training works"
       ]
      }
     ]
@@ -1983,34 +1979,38 @@
     "name": "Environmental Engineering",
     "subjects": [
      {
-      "name": "Water and Waste Water Quality and Treatment",
+      "name": "Water Supply",
       "topics": [
-       "Basics of water quality standards – Physical, chemical and biological parameters",
-       "Water quality index",
-       "Unit processes and operations",
-       "Water requirement",
-       "Water distribution system",
-       "Drinking water treatment",
-       "Sewerage system design, quantity of domestic wastewater, primary, secondary and tertiary treatment",
-       "Effluent discharge standards",
-       "Sludge treatment and disposal",
-       "Reuse of treated sewage for different applications"
+       "Water quality and standards",
+       "Water demand",
+       "Sedimentation and coagulation",
+       "Filtration and disinfection",
+       "Distribution systems"
+      ]
+     },
+     {
+      "name": "Wastewater Engineering",
+      "topics": [
+       "Sewerage and wastewater quantity",
+       "BOD and wastewater characteristics",
+       "Primary and secondary treatment",
+       "Activated sludge process",
+       "Sludge treatment and effluent standards"
       ]
      },
      {
       "name": "Air Pollution",
       "topics": [
-       "Types of pollutants, their sources and impacts, air pollution control, air quality standards, Air quality index and limits"
+       "Air pollutants and their sources",
+       "Air pollution control and air quality index"
       ]
      },
      {
       "name": "Municipal Solid Wastes",
       "topics": [
-       "Characteristics",
-       "Generation",
-       "Collection and transportation of solid wastes",
-       "Engineered systems for solid waste management (reuse/recycle, energy recovery, treatment and disposal)",
-       "Basics of landfill design and operation"
+       "Solid waste characteristics and generation",
+       "Collection and transportation",
+       "Processing, recovery and landfills"
       ]
      }
     ]
@@ -2021,40 +2021,36 @@
      {
       "name": "Transportation Infrastructure",
       "topics": [
-       "Geometric design of roadways using IRC codes – crosssectional elements",
+       "Highway cross-section and classification",
        "Sight distances",
-       "Classifications of roadways",
-       "Design vehicle",
-       "Horizontal and vertical alignments",
-       "Geometric design of railway Track – Speed and cant",
-       "Concept of airport runway length, calculations and corrections",
-       "Taxiway and exit taxiway design"
+       "Horizontal alignment",
+       "Vertical alignment",
+       "Railway track geometry",
+       "Airport runways and taxiways"
       ]
      },
      {
       "name": "Highway Pavements",
       "topics": [
-       "Highway materials – desirable properties and tests",
-       "Desirable properties of bituminous paving mixes",
-       "Design factors for flexible and rigid pavements",
-       "Design of flexible and rigid pavement using IRC codes"
+       "Highway materials and tests",
+       "Bituminous mixes",
+       "Flexible pavement design",
+       "Rigid pavement design"
       ]
      },
      {
       "name": "Traffic Engineering",
       "topics": [
-       "Traffic studies on flow and speed, peak hour factor, accident study, statistical analysis of traffic data",
-       "Microscopic and macroscopic parameters of traffic flow, fundamental relationships",
-       "Traffic signs",
-       "Signal design by Webster’s method",
-       "Types of intersections and interchanges",
-       "Highway capacity and level of service"
+       "Traffic flow parameters and relationships",
+       "Traffic studies and peak hour factor",
+       "Signal design by Webster's method",
+       "Intersections, signs and capacity"
       ]
      },
      {
       "name": "Transportation Planning",
       "topics": [
-       "Four step travel demand modelling – trip generation, trip distribution, mode choice, traffic assignment and its applications"
+       "Four-step travel demand modelling"
       ]
      }
     ]
@@ -2063,18 +2059,14 @@
     "name": "Geomatics Engineering",
     "subjects": [
      {
-      "name": "Geomatics Engineering",
+      "name": "Surveying",
       "topics": [
-       "Principles of surveying",
-       "Plane and geodetic surveying, GNSS surveying, errors and their adjustment",
-       "Maps – Scale, coordinate system",
-       "Distance and angle measurement – Levelling and trigonometric levelling",
-       "Traversing and triangulation survey",
-       "Total station",
-       "Principles of topographic, cadastral, engineering",
-       "Introduction to cartography, map projections",
-       "Photogrammetry – Introduction to photogrammetry, digital photogrammetry, photographic scale, flying height",
-       "Space resection, parallax equations, elevations by parallax differences, camera calibration"
+       "Principles and errors of surveying",
+       "Levelling",
+       "Traversing and triangulation",
+       "Total station and GNSS",
+       "Maps, scale and projections",
+       "Photogrammetry"
       ]
      }
     ]
@@ -2085,20 +2077,18 @@
      {
       "name": "Construction Materials",
       "topics": [
-       "Steel – Composition, material properties and behaviour",
-       "Cement – composition, hydration and microstructure, chemical and mineral admixtures",
-       "Concrete – Constituents, mix design, short-term and long-term properties"
+       "Steel",
+       "Cement",
+       "Concrete and mix design"
       ]
      },
      {
       "name": "Construction Management",
       "topics": [
-       "Types of construction projects",
-       "Estimation and costing – Quantity estimation using long wall and short wall method, center line method, analysis of rates",
-       "Project planning and scheduling: AOA and AON network analysis – PERT and CPM",
-       "Project updating and monitoring",
-       "Construction equipment – Equipment for earthwork, concreting, hoisting and transportation of materials",
-       "Types of contracts"
+       "Estimation and costing",
+       "CPM and PERT",
+       "Project monitoring and contracts",
+       "Construction equipment"
       ]
      }
     ]
