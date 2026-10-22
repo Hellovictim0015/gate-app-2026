@@ -31,6 +31,7 @@ import { GA_VERBAL } from "./content/ga-verbal";
 import { IN_CORE } from "./content/in-core";
 import { IN_SENSORS } from "./content/in-sensors";
 import { PI_CORE } from "./content/pi-core";
+import { PI_OPS } from "./content/pi-ops";
 import { ME_DESIGN } from "./content/me-design";
 import { ME_FLUIDS } from "./content/me-fluids";
 import { ME_INDUSTRIAL } from "./content/me-industrial";
@@ -88,7 +89,7 @@ const CONTENT: ContentSet[] = [
     ([subject, topics]): ContentSet => ({ branches: ["PI"], subject, topics }),
   ),
   { branches: ["PI"], subject: "Fluid Mechanics", topics: CH_BASICS["Fluid Mechanics"] },
-  ...Object.entries(PI_CORE).map(([subject, topics]): ContentSet => ({ branches: ["PI"], subject, topics })),
+  ...Object.entries({ ...PI_CORE, ...PI_OPS }).map(([subject, topics]): ContentSet => ({ branches: ["PI"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
