@@ -10,6 +10,7 @@ import { lessonBlocks, practiceMcqInput } from "../lib/validation/content";
 import { CE_GEO_WATER } from "./content/ce-geo-water";
 import { CE_INFRA } from "./content/ce-infra";
 import { CE_STRUCTURES } from "./content/ce-structures";
+import { CH_BASICS } from "./content/ch-basics";
 import { CS_HARDWARE } from "./content/cs-hardware";
 import { CS_MATH } from "./content/cs-math";
 import { CS_PROGRAMMING } from "./content/cs-programming";
@@ -59,19 +60,23 @@ const CONTENT: ContentSet[] = [
   ...Object.entries({ ...CS_MATH, ...CS_HARDWARE, ...CS_PROGRAMMING, ...CS_SYSTEMS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["CS"], subject, topics }),
   ),
-  // EE, EC, CE and IN share the ME Engineering Mathematics topics; EC and IN share EE's circuits, signals, control,
-  // measurement and electronics topics and CS's digital logic; IN also shares EC's topics; CE shares ME's mechanics
-  // and fluid mechanics topics and EE's correlation and regression. Only matching topic names are filled. Topics of
-  // their own are in ee-*, ec-*, ce-* and in-*. Sets stay separate because the files reuse subject names.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN"], subject, topics })),
+  // EE, EC, CE, IN and CH share the ME Engineering Mathematics topics; EC and IN share EE's circuits, signals,
+  // control, measurement and electronics topics and CS's digital logic; IN also shares EC's topics; CE and CH share
+  // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
+  // control and instrumentation topics and CE's drag topic. Only matching topic names are filled. Topics of their
+  // own are in ee-*, ec-*, ce-*, in-* and ch-*. Sets stay separate because the files reuse subject names.
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH"], subject, topics }),
   ),
   ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN"], subject, topics })),
   ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN"], subject, topics })),
-  ...Object.entries({ ...IN_CORE, ...IN_SENSORS }).map(([subject, topics]): ContentSet => ({ branches: ["IN"], subject, topics })),
-  ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE"], subject, topics })),
+  ...Object.entries({ ...IN_CORE, ...IN_SENSORS }).map(([subject, topics]): ContentSet => ({ branches: ["IN", "CH"], subject, topics })),
+  ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "CH"], subject, topics })),
   ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE"], subject, topics })),
+  { branches: ["CH"], subject: "Fluid Mechanics", topics: CE_GEO_WATER["Fluid Mechanics"] },
+  ...Object.entries(ME_THERMAL).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
+  ...Object.entries(CH_BASICS).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
