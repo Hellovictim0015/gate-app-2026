@@ -7,6 +7,7 @@
  * that have none. Safe to run again.
  */
 import { lessonBlocks, practiceMcqInput } from "../lib/validation/content";
+import { AE_CORE } from "./content/ae-core";
 import { AE_FLIGHT } from "./content/ae-flight";
 import { CE_GEO_WATER } from "./content/ce-geo-water";
 import { CE_INFRA } from "./content/ce-infra";
@@ -112,7 +113,7 @@ const CONTENT: ContentSet[] = [
       ...pick(ME_THERMAL["I.C. Engines"], "Basics of combustion: air–fuel ratio and equivalence ratio"),
     },
   },
-  ...Object.entries(AE_FLIGHT).map(([subject, topics]): ContentSet => ({ branches: ["AE"], subject, topics })),
+  ...Object.entries({ ...AE_FLIGHT, ...AE_CORE }).map(([subject, topics]): ContentSet => ({ branches: ["AE"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
