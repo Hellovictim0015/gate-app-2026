@@ -8,118 +8,110 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Vector algebra, matrix algebra, systems of linear equations, rank of a matrix",
+       "Matrix algebra",
+       "Systems of linear equations",
        "Eigenvalues and eigenvectors"
       ]
      },
      {
       "name": "Calculus",
       "topics": [
-       "Functions of single variable, limits, continuity and differentiability, chain rule, maxima and minima, Integration",
-       "Functions of several variables, partial derivatives, gradient, divergence and curl, directional derivatives",
+       "Limits, continuity and differentiability",
+       "Maxima and minima",
+       "Definite and improper integrals",
+       "Partial and total derivatives",
+       "Fourier series",
+       "Gradient, divergence and curl; vector identities",
+       "Directional derivatives",
        "Line, surface and volume integrals",
-       "Theorems of Stokes, Gauss and Green"
+       "Gauss, Stokes and Green's theorems"
       ]
      },
      {
       "name": "Differential Equations",
       "topics": [
-       "First order linear ordinary differential equations",
-       "Higher order linear ODEs with constant coefficients",
+       "First order equations (linear and nonlinear)",
+       "Higher order linear equations with constant coefficients",
        "Classification of partial differential equations",
-       "Solution to: wave equation, Laplace equation, heat equation using separation of variables methods"
+       "Heat, wave and Laplace's equations"
+      ]
+     },
+     {
+      "name": "Complex Variables",
+      "topics": [
+       "Complex numbers and polar form",
+       "Analytic functions",
+       "Cauchy–Riemann equations"
+      ]
+     },
+     {
+      "name": "Probability and Statistics",
+      "topics": [
+       "Conditional probability and Bayes theorem",
+       "Mean, median, mode and standard deviation",
+       "Binomial, Poisson and normal distributions",
+       "Correlation and regression"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Numerical solutions for linear and nonlinear algebraic equations by bisection, Newton-Raphson method",
-       "Basic numerical differentiation",
-       "Numerical integration by trapezoidal and Simpson’s rules",
-       "Linear regression and least squares method",
-       "Linear interpolation"
-      ]
-     },
-     {
-      "name": "Special Topics",
-      "topics": [
-       "Fourier series",
-       "Complex numbers, analytic functions and Cauchy-Riemann equations"
-      ]
-     },
-     {
-      "name": "Basics of probability and statistics",
-      "topics": [
-       "Bayes theorem, mean, median, & mode",
-       "Variance",
-       "Binomial, normal and Poisson distribution"
+       "Solving linear and non-linear algebraic equations",
+       "Numerical differentiation and error analysis",
+       "Trapezoidal and Simpson's rules",
+       "Interpolation: Newton and Lagrange polynomials"
       ]
      }
     ]
    },
    {
-    "name": "Flight Mechanics & Space Dynamics",
+    "name": "Flight Mechanics and Space Dynamics",
     "subjects": [
      {
-      "name": "Atmosphere",
+      "name": "Atmosphere and Aircraft Basics",
       "topics": [
-       "Properties of standard atmosphere",
-       "Classification of aircraft",
-       "Airplane (fixed wing aircraft) configuration and various parts",
-       "Pressure altitude",
-       "Equivalent, calibrated, indicated air speeds"
+       "Standard atmosphere and pressure altitude",
+       "Airspeeds: indicated, calibrated, equivalent and true",
+       "Aircraft configuration, controls and flight instruments",
+       "Aerodynamic forces and moments, angle of attack and sideslip",
+       "High-lift devices"
       ]
      },
      {
-      "name": "Primary flight instruments",
+      "name": "Airplane Performance",
       "topics": [
-       "Altimeter, air speed indicator, vertical speed indicator, turn-bank indicator",
-       "Aerodynamic forces and moments",
-       "Angle of attack",
-       "Sideslip",
-       "High-lift devices",
-       "Roll, pitch & yaw controls"
-      ]
-     },
-     {
-      "name": "Airplane performance",
-      "topics": [
-       "CL-alpha curve, drag polar",
+       "Drag polar and lift curve",
+       "Steady level flight and minimum drag",
+       "Climb, descent and ceilings",
+       "Range and endurance",
+       "Turning flight, load factor and the V–n diagram",
        "Take-off and landing",
-       "Steady climb and descent",
-       "Absolute and service ceiling",
-       "Range and endurance, load factor, turning flight, V-n diagram",
-       "Winds: head, tail and cross winds"
+       "Effect of head, tail and cross winds"
       ]
      },
      {
-      "name": "Static stability",
+      "name": "Static Stability",
       "topics": [
-       "Stability and control derivatives",
-       "Longitudinal stick fixed and free stability",
-       "Horizontal tail position and size",
-       "Directional stability, vertical tail position and size",
-       "Lateral stability",
-       "Wing dihedral, sweep & position",
-       "Hinge moments, stick forces",
-       "Linear momentum and angular momentum balance for rigid bodies"
+       "Longitudinal static stability and the neutral point",
+       "Stick-free stability, hinge moments and stick forces",
+       "Directional static stability",
+       "Lateral static stability: dihedral and sweep"
+      ]
+     },
+     {
+      "name": "Flight Dynamics",
+      "topics": [
+       "Rigid-body equations of motion and Euler angles",
+       "Longitudinal modes: short period and phugoid",
+       "Lateral-directional modes"
       ]
      },
      {
       "name": "Space Dynamics",
       "topics": [
-       "Central force motion, Keplerian orbits, Kepler’s laws",
-       "Escape velocity"
-      ]
-     },
-     {
-      "name": "Special Topics",
-      "topics": [
-       "Equations of motion",
-       "Euler angles",
-       "Decoupling of longitudinal and lateral-directional dynamics",
-       "Longitudinal modes",
-       "Lateral-directional modes, Hohmann orbital transfers"
+       "Central force motion and Kepler's laws",
+       "Orbital and escape velocity",
+       "Hohmann transfer"
       ]
      }
     ]
@@ -128,51 +120,47 @@
     "name": "Aerodynamics",
     "subjects": [
      {
-      "name": "Basic fluid mechanics",
+      "name": "Fluid Mechanics",
       "topics": [
-       "Fluid kinematics, streamline, streakline, pathline",
-       "Conservation laws: mass, linear momentum and energy (integral and differential form)",
-       "Dimensional analysis and dynamic similarity",
-       "Incompressibility conditions",
-       "Newtonian fluids"
+       "Fluid properties",
+       "Fluid acceleration",
+       "Streamlines, streaklines and pathlines",
+       "Control-volume analysis of mass, momentum and energy",
+       "Differential equations of continuity and momentum",
+       "Bernoulli's equation",
+       "Velocity potential",
+       "Dimensional analysis",
+       "Viscous flow of incompressible fluids",
+       "Boundary layer",
+       "Pressure measurement with manometers and Pitot probes"
       ]
      },
      {
-      "name": "Elementary ideas of viscous flows",
+      "name": "Potential Flow",
       "topics": [
-       "Hagen-Poiseulle flow, Couette flow, basic concepts in boundary layers, boundary layer thickness"
+       "Elementary flows: source, sink, doublet and vortex",
+       "Superposition and flow past a cylinder"
       ]
      },
      {
-      "name": "Two-dimensional potential flow theory",
+      "name": "Airfoils and Wings",
       "topics": [
-       "Sources, sinks, doublets, point vortex and their superposition, Bernoulli’s equation"
+       "Airfoil nomenclature and aerodynamic coefficients",
+       "Kutta–Joukowski theorem and the Kutta condition",
+       "Thin airfoil theory",
+       "Finite wings: lifting-line theory and induced drag",
+       "Critical and drag-divergence Mach numbers"
       ]
      },
      {
-      "name": "Airfoils and wings",
+      "name": "Compressible Flow",
       "topics": [
-       "Airfoil nomenclature",
-       "Aerodynamic coefficients: lift, drag and moment",
-       "Kutta-Joukoswki theorem",
-       "Thin airfoil theory, Kutta condition, starting vortex",
-       "Finite wing theory: induced drag, Prandtl lifting line theory",
-       "Critical and drag divergence Mach numbers"
-      ]
-     },
-     {
-      "name": "Compressible flows",
-      "topics": [
-       "Basic concepts of compressibility, one-dimensional compressible flows, isentropic flows, normal and oblique shocks, Prandtl-Meyer flow",
-       "Flow through nozzles and diffusers"
-      ]
-     },
-     {
-      "name": "Special Topics",
-      "topics": [
+       "One-dimensional compressible flow",
+       "Flow through converging and converging-diverging nozzles",
+       "Normal shocks",
+       "Oblique shocks and Prandtl–Meyer expansion",
        "Fanno flow",
-       "Rayleigh flow",
-       "Pressure measurements using U-tube manometers and Pitot probe"
+       "Rayleigh flow"
       ]
      }
     ]
@@ -181,37 +169,44 @@
     "name": "Structures",
     "subjects": [
      {
-      "name": "Strength of materials",
+      "name": "Engineering Mechanics",
       "topics": [
-       "Stress and strain, stress-strain curves of steel and Aluminium",
-       "Stresses and deflections in statically determinate and indeterminate linear elastic trusses, bars, beams, and shafts",
-       "Two-dimensional transformations of stresses and strains, Mohr’s circle, principal stresses and strains",
-       "Combined loading, failure criteria: maximum stress, Tresca, von Mises",
-       "Strain energy",
-       "Castigliano’s principles",
-       "Three-dimensional Hooke's law",
-       "Plane stress and strain",
-       "Euler buckling of columns"
+       "Free-body diagrams and equilibrium",
+       "Plane trusses and frames",
+       "Impulse and momentum (linear and angular) and energy formulations"
       ]
      },
      {
-      "name": "Flight vehicle structures",
+      "name": "Mechanics of Materials",
       "topics": [
-       "Torsion, bending and shear of open and closed thin-walled sections: symmetric and unsymmetric cross-sections",
-       "Loads on aircraft"
+       "Stress and strain, elastic constants and their relationships",
+       "Stress and strain components transformations in 2D",
+       "Mohr’s circle for plane stress and plane strain",
+       "Bending and shear stresses",
+       "Deflection of beams",
+       "Torsion of circular shafts",
+       "Euler’s theory of columns",
+       "Energy methods",
+       "Combined stresses",
+       "Three-dimensional Hooke's law, plane stress and plane strain",
+       "Two-dimensional elasticity: equilibrium and compatibility"
       ]
      },
      {
-      "name": "Structural Dynamics",
+      "name": "Flight Vehicle Structures",
       "topics": [
-       "Free and forced vibrations of undamped and damped SDOF systems",
-       "Free vibrations of undamped 2-DOF systems"
+       "Bending of unsymmetric sections",
+       "Shear flow in open thin-walled sections",
+       "Torsion and shear flow in closed sections",
+       "Loads on aircraft and the flight envelope"
       ]
      },
      {
-      "name": "Special Topics",
+      "name": "Vibrations",
       "topics": [
-       "Equilibrium and compatibility equations in two-dimensional elasticity"
+       "Free and forced vibration (single and two degrees of freedom)",
+       "Damping estimation and effects",
+       "Resonance"
       ]
      }
     ]
@@ -220,58 +215,45 @@
     "name": "Propulsion",
     "subjects": [
      {
-      "name": "Core Topics",
+      "name": "Thermodynamics",
       "topics": [
-       "Basics of thermodynamics"
+       "Thermodynamic systems and processes",
+       "Ideal and real gases",
+       "Zeroth and first laws",
+       "Second law and entropy",
+       "Analysis of closed and open systems"
       ]
      },
      {
-      "name": "Aerothermodynamics of aircraft engines",
+      "name": "Air-Breathing Engines",
       "topics": [
-       "Thrust, efficiency, range",
-       "Brayton cycle"
-      ]
-     },
-     {
-      "name": "Engine performance",
-      "topics": [
-       "Ramjet, turbojet, turbofan, turboprop and turboshaft engines",
-       "After-burners",
-       "Aerothermodynamics of non-rotating propulsion components such as intakes, nozzles"
-      ]
-     },
-     {
-      "name": "Gas turbine combustor",
-      "topics": [
-       "Types and configurations",
-       "Combustion, stoichiometric fuel-to-air ratio"
+       "Thrust, propulsive efficiency and specific fuel consumption",
+       "Gas power cycles",
+       "Turbojet engine and afterburner",
+       "Turbofan, turboprop and turboshaft engines",
+       "Ramjet",
+       "Intakes and exhaust nozzles",
+       "Basics of combustion: air–fuel ratio and equivalence ratio",
+       "Gas turbine combustors"
       ]
      },
      {
       "name": "Turbomachinery",
       "topics": [
-       "Axial compressors: angular momentum",
-       "Work and compression",
-       "Characteristic performance of a single axial compressor stage",
-       "Efficiency of the compressor and degree of reaction",
-       "Multi-staging",
-       "Centrifugal compressor: stage dynamics, inducer, impeller and diffuser",
-       "Axial turbines: stage performance"
+       "Axial compressor stage: velocity triangles and work",
+       "Degree of reaction and stage efficiency",
+       "Compressor characteristics, surge and multi-staging",
+       "Centrifugal compressors",
+       "Axial turbine stages",
+       "Turbine blade cooling and compressor–turbine matching"
       ]
      },
      {
       "name": "Rockets",
       "topics": [
-       "Thrust equation and specific impulse, rocket performance",
-       "Multi-staging",
-       "Chemical rockets",
-       "Performance of solid and liquid propellant rockets"
-      ]
-     },
-     {
-      "name": "Special Topics",
-      "topics": [
-       "Turbine blade cooling, compressor-turbine matching"
+       "Rocket thrust and specific impulse",
+       "Rocket equation and multi-staging",
+       "Solid and liquid propellant rockets"
       ]
      }
     ]
