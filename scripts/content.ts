@@ -33,6 +33,7 @@ import { GA_VERBAL } from "./content/ga-verbal";
 import { IN_CORE } from "./content/in-core";
 import { IN_SENSORS } from "./content/in-sensors";
 import { PE_DRILLING } from "./content/pe-drilling";
+import { PE_RESERVOIR } from "./content/pe-reservoir";
 import { PI_CORE } from "./content/pi-core";
 import { PI_OPS } from "./content/pi-ops";
 import { MT_MECHANICAL } from "./content/mt-mechanical";
@@ -157,7 +158,7 @@ const CONTENT: ContentSet[] = [
       ...pick(ME_THERMAL.Turbomachinery, "Pumps and pump characteristics", "Air and gas compressors"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["PE"], subject, topics })),
-  ...Object.entries(PE_DRILLING).map(([subject, topics]): ContentSet => ({ branches: ["PE"], subject, topics })),
+  ...Object.entries({ ...PE_DRILLING, ...PE_RESERVOIR }).map(([subject, topics]): ContentSet => ({ branches: ["PE"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
