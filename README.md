@@ -40,7 +40,7 @@ No SMS is sent while `SMS_PROVIDER="console"`: the code is printed in the server
 | `npm run db:papers` | Create draft paper slots for 2022–2026 for every branch (two-session years get morning + afternoon); skips existing |
 | `npm run db:courses` | Create a draft GATE 2027 course per paper from the official syllabus (`db/data/gate2027-syllabus.json`): General Aptitude, then sections → subjects → topics; skips branches that have one |
 | `npm run db:rebuild-course -- ME` | Replace a draft course's subject sections with the current syllabus file, keeping General Aptitude; refuses if any subject topic already has content. Run before `db:content` |
-| `npm run db:content` | Add the hand-written lessons and practice MCQs in `scripts/content/` (General Aptitude for all branches; the full ME, CS, EE, EC, CE, IN, CH, DA, PI, AE, MT and PE syllabi) to every course; topics that already have content are left alone. `-- --check` only validates |
+| `npm run db:content` | Add the hand-written lessons and practice MCQs in `scripts/content/` (General Aptitude for all branches; the full ME, CS, EE, EC, CE, IN, CH, DA, PI, AE, MT and PE syllabi; MN geology, development, surveying and geomechanics, plus topics shared with other branches) to every course; topics that already have content are left alone. `-- --check` only validates |
 | `npm run db:seed` | Seed sample data |
 | `npm run admin:create` | Create or reset an admin |
 

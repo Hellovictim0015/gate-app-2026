@@ -5962,60 +5962,52 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Matrices and Determinants",
-       "Inverse and Rank of matrix",
+       "Matrix algebra",
        "Systems of linear equations",
-       "Eigen values and Eigen vectors"
+       "Eigenvalues and eigenvectors"
       ]
      },
      {
       "name": "Calculus",
       "topics": [
-       "Limit, continuity and differentiability",
-       "Partial Derivatives",
-       "Mean value theorems",
-       "Indeterminate forms and L' Hospital's rule",
+       "Limits, continuity and differentiability",
+       "Mean value theorems and indeterminate forms",
+       "Partial and total derivatives",
        "Maxima and minima",
-       "Taylor's theorem",
-       "Sequences and series",
-       "Fourier series"
-      ]
-     },
-     {
-      "name": "Vector Calculus",
-      "topics": [
-       "Gradient",
-       "Divergence and Curl",
-       "Line",
-       "Surface and volume integrals",
-       "Stokes, Gauss and Green's theorems"
+       "Taylor series (one and two variables)",
+       "Sequences, series and convergence tests",
+       "Fourier series",
+       "Gradient, divergence and curl; vector identities",
+       "Line, surface and volume integrals",
+       "Gauss, Stokes and Green's theorems"
       ]
      },
      {
       "name": "Differential Equations",
       "topics": [
-       "Linear and non-linear first order ODEs",
-       "Higher order linear ODEs with constant coefficients",
-       "Cauchy's and Euler's equations"
+       "First order equations (linear and nonlinear)",
+       "Higher order linear equations with constant coefficients",
+       "Euler–Cauchy equation"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Probability: Joint, Conditional, Bayes' Theory",
-       "Descriptive Statistics",
-       "Sampling theory and hypothesis testing",
-       "Binomial, Poisson, exponential and normal distributions",
-       "Pearson Correlation and linear regression"
+       "Conditional probability and Bayes theorem",
+       "Mean, median, mode and standard deviation",
+       "Hypothesis tests: z, t and chi-squared",
+       "Binomial, Poisson and normal distributions",
+       "Exponential distribution and joint probability",
+       "Correlation and regression"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Solutions of linear algebraic equations",
-       "Interpolation",
-       "Integration of trapezoidal and Simpson's rule",
-       "Single and multi-step methods for differential equations"
+       "Solving linear and non-linear algebraic equations",
+       "Interpolation: Newton and Lagrange polynomials",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs"
       ]
      }
     ]
@@ -6026,30 +6018,35 @@
      {
       "name": "Mining Geology",
       "topics": [
-       "Minerals, Rocks and their Origin, Classification, Ore Genesis",
-       "Structural Geology"
+       "Minerals and their properties",
+       "Rocks and their classification",
+       "Ore genesis",
+       "Structural geology: folds, faults and joints"
       ]
      },
      {
       "name": "Mine Development",
       "topics": [
-       "Methods of access to deposits",
-       "Underground drivages",
+       "Access to deposits: shafts, inclines and adits",
+       "Underground drivages and shaft sinking",
        "Drilling methods and machines",
-       "Explosives and initiation system, blasting tools, blast design practices",
-       "Ground vibration"
+       "Explosives and initiation systems",
+       "Blast design",
+       "Ground vibration and fly rock"
       ]
      },
      {
       "name": "Mine Surveying",
       "topics": [
-       "Levels and levelling, tacheometry, triangulation",
-       "Errors and adjustments",
-       "Correlation",
-       "Underground surveying",
+       "Principles and errors of surveying",
+       "Levelling",
+       "Traversing and triangulation",
+       "Tacheometry",
+       "Correlation and underground surveying",
        "Curves and contouring",
+       "Total station and GNSS",
        "Photogrammetry",
-       "Theodolite, EDM, Total Station, GPS, Remote sensing and Astronomical survey"
+       "Remote sensing and astronomical surveying"
       ]
      }
     ]
@@ -6060,32 +6057,33 @@
      {
       "name": "Engineering Mechanics",
       "topics": [
-       "Equivalent force systems",
-       "Equations of equilibrium",
-       "Two dimensional frames and trusses",
-       "Friction forces",
-       "Particle kinematics and dynamics",
-       "Beam analysis"
+       "Free-body diagrams and equilibrium",
+       "Plane trusses and frames",
+       "Friction and its applications including rolling resistance, belt-pulley, brakes, clutches, screw jack, wedge, vehicles, etc",
+       "Kinematics and dynamics of rigid bodies in plane motion",
+       "Shear force and bending moment diagrams"
       ]
      },
      {
-      "name": "Geomechanics",
+      "name": "Rock Mechanics",
       "topics": [
-       "Geo-technical properties of rocks",
-       "Rock mass classification",
-       "Instrumentations and in-situ stress measurement techniques",
-       "Theories of rock failure",
-       "Stress distribution around mine openings",
+       "Geotechnical properties of rocks",
+       "Rock mass classification: RQD, RMR and Q",
+       "In-situ stress measurement and instrumentation",
+       "Rock failure criteria",
+       "Stresses around mine openings",
        "Subsidence",
-       "Slope and Dump stability"
+       "Stability of slopes",
+       "Open-pit slope and dump stability"
       ]
      },
      {
       "name": "Ground Control",
       "topics": [
-       "Design of pillars and supporting systems",
+       "Pillar design",
+       "Support systems: roof bolts, props and steel arches",
        "Mine filling",
-       "Strata Control"
+       "Strata control and powered supports"
       ]
      }
     ]
@@ -6094,25 +6092,41 @@
     "name": "Mining Methods and Machinery",
     "subjects": [
      {
-      "name": "Mining Methods",
+      "name": "Surface Mining",
       "topics": [
-       "Surface mining: layout and haul road development, loading, transportation and mechanization, continuous mining systems",
-       "Highwall mining",
-       "Underground coal mining:bord and pillar systems",
+       "Surface mine layout and haul roads",
+       "Loading and transport equipment",
+       "Continuous surface mining and highwall mining"
+      ]
+     },
+     {
+      "name": "Underground Coal Mining",
+      "topics": [
+       "Bord and pillar mining",
        "Longwall mining",
-       "Thick seam mining methods",
-       "Underground metal mining: open",
-       "Supported and caving stoping methods",
-       "Stope mechanization",
-       "Ore handling systems"
+       "Thick seam mining"
+      ]
+     },
+     {
+      "name": "Underground Metal Mining",
+      "topics": [
+       "Open stoping methods",
+       "Supported stoping methods",
+       "Caving methods",
+       "Stope mechanisation and ore handling"
       ]
      },
      {
       "name": "Mining Machinery",
       "topics": [
-       "Generation and transmission of mechanical, hydraulic and pneumatic power",
-       "Materials handling: wire ropes, haulages, conveyors, face and development machineries, hoisting systems, pumps",
-       "Comminution methods and machinery, Rock-tool interaction and mechanical cutting"
+       "Mechanical, hydraulic and pneumatic power",
+       "Wire ropes and haulages",
+       "Belt conveyors",
+       "Mine hoisting",
+       "Pumps and pump characteristics",
+       "Face and development machines",
+       "Size reduction",
+       "Rock–tool interaction and mechanical cutting"
       ]
      }
     ]
@@ -6123,35 +6137,38 @@
      {
       "name": "Surface Environment",
       "topics": [
-       "Air, water and soil pollution: Standards of quality, causes and dispersion of contamination and control",
+       "Air pollutants and their sources",
+       "Air pollution control and air quality index",
+       "Water quality and standards",
+       "Mine water and soil pollution control",
        "Noise pollution and control",
        "Land reclamation",
-       "EIA"
+       "Environmental impact assessment in mining"
       ]
      },
      {
       "name": "Mine Ventilation",
       "topics": [
-       "Underground atmosphere",
-       "Heat load sources and thermal environment, air cooling",
-       "Mechanics of airflow, distribution, natural and mechanical ventilation",
-       "Mine fans and usage",
+       "Mine atmosphere and air quality",
+       "Heat load and air cooling",
+       "Airflow mechanics: Atkinson's equation",
+       "Natural ventilation",
+       "Mine fans",
        "Auxiliary ventilation",
-       "Ventilation survey and planning",
-       "Ventilation networks"
+       "Ventilation surveys and networks"
       ]
      },
      {
       "name": "Underground Hazards",
       "topics": [
-       "Mine Gases, Methane drainage",
-       "Underground hazards from fires, explosions, dust and inundation",
+       "Mine gases and methane drainage",
+       "Mine fires and explosions",
+       "Mine dust",
+       "Inundation",
        "Rescue apparatus and practices",
-       "Safety management plan",
-       "Safety data analytics",
+       "Safety management and data analytics",
        "Mine illumination",
-       "Mine legislation",
-       "Occupational health and safety"
+       "Mine legislation and occupational health"
       ]
      }
     ]
@@ -6171,25 +6188,26 @@
      {
       "name": "Mine Planning",
       "topics": [
-       "Sampling methods, practices and interpretation",
-       "Reserve estimation techniques: Basics of geostatistics and quality control",
-       "Optimization of facility location",
-       "Mine planning and its components, Determination of mine size and mine life",
+       "Sampling methods",
+       "Reserve estimation and geostatistics",
+       "Facility location",
+       "Mine size and mine life",
        "Ultimate pit design",
-       "Grade-tonnage relationship, ore dilution, recovery and cut-off grade",
-       "Equipment Selection"
+       "Cut-off grade, dilution and recovery",
+       "Equipment selection"
       ]
      },
      {
       "name": "Systems Engineering",
       "topics": [
-       "Concepts of reliability",
-       "Reliability of simple systems",
-       "Maintainability and availability",
-       "Linear programming, transportation and assignment problems",
-       "Network analysis",
-       "Inventory models",
-       "Queuing theory"
+       "Reliability, availability and maintainability",
+       "Failure distributions, MTBF and MTTR",
+       "System reliability",
+       "Linear programming and the simplex method",
+       "Transportation and assignment problems",
+       "PERT and CPM",
+       "Simple queuing models",
+       "Inventory Control – deterministic models"
       ]
      }
     ]

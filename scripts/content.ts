@@ -38,6 +38,7 @@ import { PE_PRODUCTION } from "./content/pe-production";
 import { PE_RESERVOIR } from "./content/pe-reservoir";
 import { PI_CORE } from "./content/pi-core";
 import { PI_OPS } from "./content/pi-ops";
+import { MN_GEO } from "./content/mn-geo";
 import { MT_MECHANICAL } from "./content/mt-mechanical";
 import { MT_PHYSICAL } from "./content/mt-physical";
 import { MT_PROCESSING } from "./content/mt-processing";
@@ -87,22 +88,22 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-* and pe-*. Sets stay separate because the files reuse subject names.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE"], subject, topics })),
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-* and mn-*. Sets stay separate because the files reuse subject names.
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN"], subject, topics }),
   ),
   ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN"], subject, topics })),
   ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN", "DA"], subject, topics })),
   ...Object.entries({ ...IN_CORE, ...IN_SENSORS }).map(([subject, topics]): ContentSet => ({ branches: ["IN", "CH"], subject, topics })),
   ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "CH"], subject, topics })),
-  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT"], subject, topics })),
+  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT", "MN"], subject, topics })),
   { branches: ["CH"], subject: "Fluid Mechanics", topics: CE_GEO_WATER["Fluid Mechanics"] },
   ...Object.entries(ME_THERMAL).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
   ...Object.entries({ ...CH_BASICS, ...CH_TRANSFER, ...CH_PLANT }).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
   ...Object.entries({ ...DA_BASICS, ...DA_ML }).map(([subject, topics]): ContentSet => ({ branches: ["DA"], subject, topics })),
   ...Object.entries({ ...ME_MECHANICS, ...ME_DESIGN, ...ME_FLUIDS, ...ME_THERMAL, ...ME_MANUFACTURING, ...ME_INDUSTRIAL }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["PI", "AE", "MT"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["PI", "AE", "MT", "MN"], subject, topics }),
   ),
   { branches: ["PI"], subject: "Fluid Mechanics", topics: CH_BASICS["Fluid Mechanics"] },
   ...Object.entries({ ...PI_CORE, ...PI_OPS }).map(([subject, topics]): ContentSet => ({ branches: ["PI"], subject, topics })),
@@ -161,6 +162,50 @@ const CONTENT: ContentSet[] = [
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["PE"], subject, topics })),
   ...Object.entries({ ...PE_DRILLING, ...PE_RESERVOIR, ...PE_PRODUCTION, ...PE_EVALUATION }).map(([subject, topics]): ContentSet => ({ branches: ["PE"], subject, topics })),
+  // MN files shared topics under its own subject names.
+  ...Object.entries({
+    Calculus: pick(EC_BASICS["Complex Variables"], "Sequences, series and convergence tests"),
+    "Probability and Statistics": {
+      ...pick(CS_MATH["Probability and Statistics"], "Conditional probability and Bayes theorem"),
+      ...pick(DA_BASICS["Probability and Statistics"], "Hypothesis tests: z, t and chi-squared"),
+      ...pick(EC_BASICS["Probability and Statistics"], "Exponential distribution and joint probability"),
+    },
+    "Mine Surveying": pick(
+      CE_INFRA.Surveying,
+      "Principles and errors of surveying",
+      "Levelling",
+      "Traversing and triangulation",
+      "Total station and GNSS",
+      "Photogrammetry",
+    ),
+    "Engineering Mechanics": pick(ME_MECHANICS["Mechanics of Materials"], "Shear force and bending moment diagrams"),
+    "Rock Mechanics": pick(CE_GEO_WATER["Foundation Engineering"], "Stability of slopes"),
+    "Mining Machinery": {
+      ...pick(ME_THERMAL.Turbomachinery, "Pumps and pump characteristics"),
+      ...pick(CH_BASICS["Mechanical Operations"], "Size reduction"),
+    },
+    "Surface Environment": {
+      ...pick(CE_INFRA["Air Pollution"], "Air pollutants and their sources", "Air pollution control and air quality index"),
+      ...pick(CE_INFRA["Water Supply"], "Water quality and standards"),
+    },
+    "Systems Engineering": {
+      ...pick(
+        PI_CORE["Reliability and Maintenance"],
+        "Reliability, availability and maintainability",
+        "Failure distributions, MTBF and MTTR",
+        "System reliability",
+      ),
+      ...pick(
+        ME_INDUSTRIAL["Operations Research"],
+        "Linear programming and the simplex method",
+        "Transportation and assignment problems",
+        "PERT and CPM",
+        "Simple queuing models",
+      ),
+      ...pick(ME_INDUSTRIAL["Production Planning and Control"], "Inventory Control – deterministic models"),
+    },
+  }).map(([subject, topics]): ContentSet => ({ branches: ["MN"], subject, topics })),
+  ...Object.entries(MN_GEO).map(([subject, topics]): ContentSet => ({ branches: ["MN"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
