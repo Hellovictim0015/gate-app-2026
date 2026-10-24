@@ -28,6 +28,7 @@ import { EE_CONTROL } from "./content/ee-control";
 import { EE_ELECTRONICS } from "./content/ee-electronics";
 import { EE_POWER } from "./content/ee-power";
 import { GE_CORE } from "./content/ge-core";
+import { GE_IMAGE } from "./content/ge-image";
 import { GA_QUANT } from "./content/ga-quant";
 import { GA_REASONING } from "./content/ga-reasoning";
 import { GA_VERBAL } from "./content/ga-verbal";
@@ -226,7 +227,7 @@ const CONTENT: ContentSet[] = [
     },
     "Image Classification": pick(DA_ML["Unsupervised Learning"], "K-means and k-medoids"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["GE"], subject, topics })),
-  ...Object.entries(GE_CORE).map(([subject, topics]): ContentSet => ({ branches: ["GE"], subject, topics })),
+  ...Object.entries({ ...GE_CORE, ...GE_IMAGE }).map(([subject, topics]): ContentSet => ({ branches: ["GE"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
