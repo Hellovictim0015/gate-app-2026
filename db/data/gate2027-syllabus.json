@@ -6594,27 +6594,57 @@
     "name": "Engineering Mathematics",
     "subjects": [
      {
-      "name": "Engineering Mathematics",
+      "name": "Linear Algebra",
       "topics": [
-       "Determinants and matrices, Systems of linear equations, Eigen values and eigen vectors",
-       "Functions",
-       "Gradient",
-       "Divergence",
-       "Curl",
-       "Chain rules",
-       "Partial derivatives",
+       "Matrix algebra",
+       "Systems of linear equations",
+       "Eigenvalues and eigenvectors"
+      ]
+     },
+     {
+      "name": "Calculus",
+      "topics": [
+       "Partial and total derivatives",
+       "Definite and improper integrals",
+       "Gradient, divergence and curl; vector identities",
        "Directional derivatives",
-       "Definite and indefinite integrals",
-       "Line surface and volume integrals",
-       "Theorems of Stokes",
-       "Gauss and Green",
-       "Linear, non-linear, first and higher order ordinary and partial differential equations, separation of variables",
-       "Laplace transformation",
-       "Analytical functions of complex variables",
-       "Fourier series",
-       "Numerical methods for differentiation and integration",
-       "Complex analysis",
-       "Probability and statistics"
+       "Line, surface and volume integrals",
+       "Gauss, Stokes and Green's theorems",
+       "Fourier series"
+      ]
+     },
+     {
+      "name": "Differential Equations",
+      "topics": [
+       "First order equations (linear and nonlinear)",
+       "Higher order linear equations with constant coefficients",
+       "Laplace transforms",
+       "Heat, wave and Laplace's equations"
+      ]
+     },
+     {
+      "name": "Complex Variables",
+      "topics": [
+       "Analytic functions",
+       "Cauchy–Riemann equations",
+       "Cauchy's integral theorem and integral formula"
+      ]
+     },
+     {
+      "name": "Probability and Statistics",
+      "topics": [
+       "Probability, sampling theorems and conditional probability",
+       "Mean, median, mode and standard deviation",
+       "Random variables",
+       "Binomial, Poisson and normal distributions"
+      ]
+     },
+     {
+      "name": "Numerical Methods",
+      "topics": [
+       "Numerical differentiation and error analysis",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs"
       ]
      }
     ]
@@ -6626,37 +6656,40 @@
       "name": "Engineering Mechanics",
       "topics": [
        "Free-body diagrams and equilibrium",
-       "Trusses and frames",
+       "Plane trusses and frames",
        "Virtual work",
-       "Kinematics and dynamics of particles and rigid bodies in plane motion",
+       "Kinematics and dynamics of rigid bodies in plane motion",
        "Impulse and momentum (linear and angular) and energy formulations"
       ]
      },
      {
       "name": "Mechanics of Materials",
       "topics": [
-       "Stress and strain, elastic constants, Poisson’s ratio",
+       "Stress and strain, elastic constants and their relationships",
        "Mohr’s circle for plane stress and plane strain",
        "Shear force and bending moment diagrams",
        "Bending and shear stresses",
-       "Torsion",
+       "Torsion of circular shafts",
        "Euler’s theory of columns",
        "Energy methods",
-       "Theories and failure, material testing methods"
+       "Failure theories"
       ]
      },
      {
       "name": "Vibrations",
       "topics": [
-       "Free and forced vibration of damped and undamped systems, single and multi DOF systems"
+       "Free and forced vibration (single and two degrees of freedom)",
+       "Damping estimation and effects"
       ]
      },
      {
       "name": "Machine Design",
       "topics": [
        "Design for static and dynamic loading",
-       "Design of machine elements such as shafts, gears, rolling and sliding contact bearings",
-       "Joining techniques such as bolting, riveting and welding"
+       "Shafts",
+       "Gears and belt drives",
+       "Rolling and sliding contact bearings",
+       "Bolted, riveted and welded joints"
       ]
      }
     ]
@@ -6668,50 +6701,31 @@
       "name": "Fluid Mechanics",
       "topics": [
        "Fluid properties",
-       "Fluid statics, stability of floating bodies",
-       "Conservation laws: Mass, momentum and energy (Integral and differential form)",
-       "Dimensional analysis and dynamic similarity",
-       "Sources, sinks, doublets, line vortex and their superposition",
-       "Stoke’s integral theorem",
-       "Generalised Bernoulli’s equation",
-       "Sources",
-       "Sinks",
-       "Dipole",
-       "Flow with circulation",
-       "Potential flow with rotational symmetry",
-       "Hydrodynamical lift",
-       "Kutta-Joukowski theorem",
-       "Vortex motion- Fundamental concepts, vortex analogy to Biot-Savart’s law, straight parallel vortex filaments, vortex sheets",
-       "Viscous flow - Navier-Stokes equations, Couette flow, Plane poiseuille flow",
-       "Equation of continuity",
-       "Euler’s equation",
-       "Bernoulli’s equation",
+       "Fluid statics, forces on submerged bodies, stability of floating bodies",
+       "Control-volume analysis of mass, momentum and energy",
+       "Differential equations of continuity and momentum",
+       "Bernoulli's equation",
+       "Dimensional analysis",
        "Viscous flow of incompressible fluids",
        "Elementary turbulent flow",
        "Boundary layer",
-       "Flow through pipes",
-       "Boundary layer theory- Prandtl’s boundary layer equations",
-       "Criterion for separation",
-       "Blasius solution",
-       "Skin friction",
-       "Displacement thickness",
-       "Momentum thickness",
-       "Turbulent boundary layer",
-       "Boundary layer control",
-       "Airfoils- Lift, drag, circulation, pressure distribution-theory of thin aerofoils, wings of infinite and finite span, circulation distribution, Cavitation",
-       "Vorticity and Kelvin’s theorem",
-       "Potential flow theory",
-       "Sinks and Doublets",
-       "Hydrodynamic forces in potential flow",
-       "D’Alembert’s paradox",
-       "Added-mass",
-       "Slender-body theory",
-       "Hydrodynamic model testing",
-       "Scaling laws",
-       "Application of potential theory to surface waves",
-       "Energy transport",
-       "Wave/body forces",
-       "Linearised theory of lifting surfaces"
+       "Flow through pipes and head losses in pipes, bends and fittings"
+      ]
+     },
+     {
+      "name": "Marine Hydrodynamics",
+      "topics": [
+       "Vorticity, circulation and Kelvin's theorem",
+       "Elementary flows: source, sink, doublet and vortex",
+       "Superposition and flow past a cylinder",
+       "Added mass and hydrodynamic forces in potential flow",
+       "Boundary-layer thickness, skin friction and separation",
+       "Kutta–Joukowski theorem and the Kutta condition",
+       "Thin airfoil theory",
+       "Finite wings: lifting-line theory and induced drag",
+       "Cavitation",
+       "Model testing and scaling laws",
+       "Linear surface wave theory"
       ]
      }
     ]
@@ -6720,89 +6734,70 @@
     "name": "Naval Architecture and Ocean Engineering",
     "subjects": [
      {
-      "name": "Naval Architecture and Ocean Engineering",
+      "name": "Ship Geometry and Hydrostatics",
       "topics": [
-       "Ship geometry and physical fundamentals - Archimedes’ principle",
-       "Buoyancy and weight of ship",
-       "Laws of flotation",
-       "Heel and trim",
-       "Stable and unstable equilibrium of ships",
-       "Importance of streamlined hull shape",
-       "Ship main particulars",
-       "Hydrostatic calculations"
+       "Ship main particulars and form coefficients",
+       "Flotation, displacement and tonnes per centimetre",
+       "Hydrostatic calculations with Simpson's rules"
       ]
      },
      {
       "name": "Stability and Trim of Ships",
       "topics": [
-       "Statical stability at small angles of heel, Inclining experiment",
-       "Shift of centre of gravity due to addition or removal of mass",
-       "Transverse movement of mass and effect",
-       "Free surface effect",
-       "Effect of suspended mass",
-       "Stability at large angles of heel",
-       "Angle of loll",
-       "Curves of statical stability",
+       "Initial stability and metacentric height",
+       "Inclining experiment",
+       "Adding, removing and shifting weights",
+       "Free surface and suspended weights",
+       "Large-angle stability and GZ curves",
        "Dynamical stability",
-       "Probabilistic and deterministic Damage Stability Different Characteristic curves of dynamic stability",
-       "Floodable length calculations and curves",
-       "Loss of stability due to grounding, docking stability"
+       "Trim and longitudinal stability",
+       "Damage stability and floodable length",
+       "Grounding and docking stability"
       ]
      },
      {
       "name": "Resistance and Propulsion",
       "topics": [
        "Components of ship resistance",
-       "Form factor",
-       "Hull roughness",
-       "Model testing and ship resistance prediction methods",
-       "Tank wall effects",
-       "Determination of ship resistance different series test results",
-       "Resistance of advanced vehicles",
-       "Appendage and added resistance",
-       "Geometry of screw propeller, propeller theories, hull-propeller interactions, different propulsive efficiency definitions",
-       "Propeller cavitation and effects",
-       "Propeller design and series",
-       "Open water and self-propulsion model tests",
-       "Different types of propellers and their working principles",
-       "Propeller material, strength and manufacturing",
-       "Unconventional propellers"
+       "Frictional resistance, form factor and roughness",
+       "Froude's method and model testing",
+       "Propeller geometry and theories",
+       "Hull–propeller interaction and propulsive efficiency",
+       "Propeller cavitation",
+       "Propeller design, series and unconventional propellers"
       ]
      },
      {
       "name": "Ship Manoeuvring and Motions",
       "topics": [
-       "Ship path keeping and changing, equations of motion, linearised equations and control fixed stability indexes, model tests",
-       "Stability and control in the horizontal and vertical planes – definitive manoeuvres and sea trials",
-       "Rudder hydrodynamics, design and operation",
-       "Influence of propeller, hull, appendages etc. on rudder performance",
-       "Experimental methods for the determination of hydrodynamic derivatives",
-       "Ocean waves – regular, irregular, trochoidal",
-       "Wave spectrum, encounter frequency",
-       "Types of ship motions, coupled and non-coupled motions, equations of motion",
-       "Dynamic effects of ship motion in seaway",
-       "Different ship motion stabilisers – passive and active",
-       "Different numerical and experimental methods to determine ship motions – strip theory, BEM, FEM. Seakeeping features of high-performance marine vehicles"
+       "Manoeuvring equations and course stability",
+       "Definitive manoeuvres and sea trials",
+       "Rudder hydrodynamics and design",
+       "Wave spectra and encounter frequency",
+       "Ship motions in waves",
+       "Motion stabilisers",
+       "Seakeeping prediction methods"
       ]
      },
      {
       "name": "Ship Structures and Strength",
       "topics": [
-       "Shipbuilding materials, joining techniques, ship structural and framing systems – bottom, side, deck, bulkhead, end structures, and structural connections",
-       "Primary and secondary structural members, superstructure, hatch covers, machinery foundations, cargo handling systems and support structures",
-       "Loads acting on ships in seaway, longitudinal and transverse strength considerations and estimation methods",
-       "Strength of hull girder, stiffened plate analysis, torsion of hull girder, deformation and stresses, local strength analysis",
-       "Reliability analysis and ultimate strength of hull girder, structural vibrations, fatigue and fracture"
+       "Ship structural systems and materials",
+       "Loads on ships and longitudinal strength",
+       "Hull girder bending and section modulus",
+       "Stiffened plates and local strength",
+       "Ultimate strength, vibration and fatigue of hulls"
       ]
      },
      {
-      "name": "Physical Oceanography",
+      "name": "Oceanography, Offshore and Ports",
       "topics": [
-       "Physical properties of seawater, Different types of ocean waves - tides and wind waves, and their importance",
-       "Offshore Structures: Fixed offshore platforms - Jackets, Gravity platforms",
-       "Floating platforms - semi-submersibles, jack-ups, TLPs, FPSOs",
-       "Mooring, station keeping",
-       "Port and Harbour Engineering: Ports and Harbours, Port structures - Jetties, Dolphins, Liquid berths, Dredging, Navigation"
+       "Properties of seawater",
+       "Tides and wind waves",
+       "Ocean environment and offshore operations",
+       "Fixed platforms and mobile offshore units",
+       "Station keeping: mooring and dynamic positioning",
+       "Ports, harbours and dredging"
       ]
      }
     ]
@@ -6813,106 +6808,63 @@
      {
       "name": "Thermodynamics",
       "topics": [
-       "First law of thermodynamics - Closed system undergoing a cycle",
-       "Closed system undergoing a change of state",
-       "Internal energy of a system",
-       "Expansion work",
-       "Process using ideal gas - constant pressure, constant volume, isothermal",
-       "Adiabatic and polytropic process -work done and heat added in different process",
-       "First law applied to one - dimensional steady flow process, flow energy, steady flow energy equation (ID)",
-       "Second law of Thermodynamics - Different statements",
-       "Reversible and irreversible process",
-       "Corollaries of second law - Absolute temperature scale",
-       "Carnot cycle - Carnot engine, refrigerator and heat pump",
-       "Clausius inequality and definition of entropy, change of entropy of an ideal gas",
-       "Gas power cycles and I.C.Engines",
-       "Gas power cycles: Carnot cycle, Brayton cycle, Erricson cycle, Sterling cycle etc",
-       "Air standard cycles- Otto- Diesel, Dual and Joule cycle",
-       "Evaluation of thermal efficiency and mean effective pressure",
-       "Internal Combustion engine - Classification of I.C. engines -Principle of operation of spark Ignition and Compression Ignition engines both two stroke and ",
-       "Stages of combustion in S.I. and C.I. engines",
-       "Knocking and detonation- factors controlling knock and detonation, methods of preventing Knocking and detonation",
-       "Refrigeration - principle of operation of Simple vapour compression system, Comparison with vapour compression systems",
-       "Air conditioning principles - Sensible heating and cooling",
-       "Humidification and dehumidification",
-       "Cooling and humidification",
-       "Cooling and dehumidification-Heating and humidification",
-       "Heating and dehumidification",
-       "Adiabatic mixing of air streams –cooling and heating load calculation"
+       "Thermodynamic systems and processes",
+       "Ideal and real gases",
+       "Zeroth and first laws",
+       "Second law and entropy",
+       "Analysis of closed and open systems",
+       "Gas power cycles",
+       "Air-standard Otto, Diesel and dual cycles",
+       "Combustion and knock in SI and CI engines",
+       "Vapour and gas refrigeration and heat pump cycles",
+       "Properties of moist air",
+       "Psychrometric chart and basic psychrometric processes"
       ]
      },
      {
       "name": "Marine Diesel Engines",
       "topics": [
-       "General engine principles",
-       "Low speed and medium speed diesel engines",
-       "Two and Four stroke engines",
-       "Scavenging and turbo charging",
-       "Fuel oil system",
-       "Lubricating oil systems",
-       "Cooling systems",
-       "Torque and power measurement",
-       "Starting air systems and reversing systems",
-       "Controls and safety devices",
-       "Couplings and Gearboxes",
-       "Specific Fuel Consumption",
-       "Waste heat recovery system, MARPOL regulations and Energy Efficiency Design Index (EEDI), Ship Energy Efficiency Management Plan (SEEMP)"
+       "Two- and four-stroke marine diesel engines",
+       "Scavenging and turbocharging",
+       "Fuel, lubricating and cooling systems",
+       "Starting, reversing and engine controls",
+       "Engine power, torque and fuel consumption",
+       "Waste heat recovery, EEDI and SEEMP"
       ]
      },
      {
-      "name": "Marine Steam Turbines",
+      "name": "Marine Turbines and Other Propulsion",
       "topics": [
-       "Types of turbines, compounding, reheat, turbine construction, rotors, blades, casing, Gland sealing, diaphragms, nozzles, bearings etc",
-       "Lubrication systems, expansion arrangements, Gearings",
-       "Marine gas turbines – fundamentals of G.T, Structure of gas turbines, gearing, operational features, controls, combined cycles",
-       "Nuclear propulsion – physical principles of the operation of nuclear reactors – use of nuclear propulsion on seagoing vessels, Electrical Propulsion"
+       "Marine steam turbines",
+       "Marine gas turbines and combined cycles",
+       "Nuclear and electric propulsion"
       ]
      },
      {
       "name": "Marine Boilers",
       "topics": [
-       "Types - fire tube",
-       "Water tube boilers",
-       "Package boilers",
-       "Cochran Boilers",
-       "Composite boilers",
-       "Steam to steam generators",
-       "Double evaporation boilers",
-       "Exhaust gas heat exchangers",
-       "Auxiliary steam plant systems",
-       "Exhaust gas boilers",
-       "Boiler mounting, combustion, feed system, feed water treatment"
+       "Fire-tube and water-tube boilers",
+       "Boiler mountings, combustion and feed water treatment",
+       "Exhaust gas boilers and auxiliary steam plant"
       ]
      },
      {
       "name": "Engine Dynamics",
       "topics": [
-       "Torsional vibration of engine and shafting, axial shaft vibration, critical speeds, engine rating, rating corrections, trial tests etc",
-       "Relationship of engine to the propeller classification society rules on engine construction, Engine room arrangement",
-       "Automation of ship propulsion plants, Maintenance requirements and reliability of propulsion plants"
+       "Torsional and axial vibration of shafting",
+       "Engine rating and propeller matching",
+       "Propulsion plant automation, maintenance and reliability"
       ]
      },
      {
-      "name": "Marine Auxiliary Machinery & Systems",
+      "name": "Marine Auxiliary Machinery and Systems",
       "topics": [
-       "Different types of pumps and piping systems in ships - hot water",
-       "Drinking water",
-       "Cooling water and seawater",
-       "Fuel oil systems",
-       "Lubricating oil system filters",
-       "Coolers",
-       "Centrifuges",
-       "Purifiers and clarifiers",
-       "Bilge and ballast systems",
-       "Sewage disposal",
-       "Oily water separator",
-       "Air compressors",
-       "Boilers",
-       "Heat exchangers",
-       "Waste heat recovery systems",
-       "Heat, ventilation and air conditioning systems",
-       "Dech machinery and cargo handling systems",
-       "Propulsions and steering gear systems"
+       "Pumps and pump characteristics",
+       "Air and gas compressors",
+       "Shipboard piping, bilge and ballast systems",
+       "Fuel and lubricating oil purification",
+       "Oily water separators and sewage treatment",
+       "Steering gear and deck machinery"
       ]
      }
     ]
