@@ -10,6 +10,7 @@ import { lessonBlocks, practiceMcqInput } from "../lib/validation/content";
 import { AE_CORE } from "./content/ae-core";
 import { AE_FLIGHT } from "./content/ae-flight";
 import { AG_MACHINERY } from "./content/ag-machinery";
+import { AG_WATER } from "./content/ag-water";
 import { CE_GEO_WATER } from "./content/ce-geo-water";
 import { CE_INFRA } from "./content/ce-infra";
 import { CE_STRUCTURES } from "./content/ce-structures";
@@ -284,7 +285,7 @@ const CONTENT: ContentSet[] = [
     "Food Process Engineering": pick(CH_BASICS["Process Calculations"], "Material balances without reaction", "Energy balances"),
     "Food Preservation": pick(ME_THERMAL["Refrigeration and Air-conditioning"], "Vapour and gas refrigeration and heat pump cycles"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["AG"], subject, topics })),
-  ...Object.entries(AG_MACHINERY).map(([subject, topics]): ContentSet => ({ branches: ["AG"], subject, topics })),
+  ...Object.entries({ ...AG_MACHINERY, ...AG_WATER }).map(([subject, topics]): ContentSet => ({ branches: ["AG"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
