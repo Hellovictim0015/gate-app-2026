@@ -34,6 +34,7 @@ import { IN_CORE } from "./content/in-core";
 import { IN_SENSORS } from "./content/in-sensors";
 import { PI_CORE } from "./content/pi-core";
 import { PI_OPS } from "./content/pi-ops";
+import { MT_PROCESSING } from "./content/mt-processing";
 import { MT_THERMO } from "./content/mt-thermo";
 import { ME_DESIGN } from "./content/me-design";
 import { ME_FLUIDS } from "./content/me-fluids";
@@ -141,7 +142,7 @@ const CONTENT: ContentSet[] = [
     ),
     "Magnetic Properties": pick(IN_CORE["Electromagnetic Fields"], "B–H curve and magnetic materials"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["MT"], subject, topics })),
-  ...Object.entries(MT_THERMO).map(([subject, topics]): ContentSet => ({ branches: ["MT"], subject, topics })),
+  ...Object.entries({ ...MT_THERMO, ...MT_PROCESSING }).map(([subject, topics]): ContentSet => ({ branches: ["MT"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
