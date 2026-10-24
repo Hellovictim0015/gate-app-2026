@@ -9,6 +9,7 @@
 import { lessonBlocks, practiceMcqInput } from "../lib/validation/content";
 import { AE_CORE } from "./content/ae-core";
 import { AE_FLIGHT } from "./content/ae-flight";
+import { AG_MACHINERY } from "./content/ag-machinery";
 import { CE_GEO_WATER } from "./content/ce-geo-water";
 import { CE_INFRA } from "./content/ce-infra";
 import { CE_STRUCTURES } from "./content/ce-structures";
@@ -96,22 +97,22 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-* and nm-*. Sets stay separate because the files reuse subject names.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM"], subject, topics })),
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-* and ag-*. Sets stay separate because the files reuse subject names.
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG"], subject, topics }),
   ),
   ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN"], subject, topics })),
   ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN", "DA"], subject, topics })),
   ...Object.entries({ ...IN_CORE, ...IN_SENSORS }).map(([subject, topics]): ContentSet => ({ branches: ["IN", "CH"], subject, topics })),
   ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "CH"], subject, topics })),
-  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT", "MN", "NM"], subject, topics })),
+  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT", "MN", "NM", "AG"], subject, topics })),
   { branches: ["CH"], subject: "Fluid Mechanics", topics: CE_GEO_WATER["Fluid Mechanics"] },
   ...Object.entries(ME_THERMAL).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
-  ...Object.entries({ ...CH_BASICS, ...CH_TRANSFER, ...CH_PLANT }).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
+  ...Object.entries({ ...CH_BASICS, ...CH_TRANSFER, ...CH_PLANT }).map(([subject, topics]): ContentSet => ({ branches: ["CH", "AG"], subject, topics })),
   ...Object.entries({ ...DA_BASICS, ...DA_ML }).map(([subject, topics]): ContentSet => ({ branches: ["DA"], subject, topics })),
   ...Object.entries({ ...ME_MECHANICS, ...ME_DESIGN, ...ME_FLUIDS, ...ME_THERMAL, ...ME_MANUFACTURING, ...ME_INDUSTRIAL }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["PI", "AE", "MT", "MN", "NM"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["PI", "AE", "MT", "MN", "NM", "AG"], subject, topics }),
   ),
   { branches: ["PI"], subject: "Fluid Mechanics", topics: CH_BASICS["Fluid Mechanics"] },
   ...Object.entries({ ...PI_CORE, ...PI_OPS }).map(([subject, topics]): ContentSet => ({ branches: ["PI"], subject, topics })),
@@ -262,6 +263,28 @@ const CONTENT: ContentSet[] = [
     "Marine Auxiliary Machinery and Systems": pick(ME_THERMAL.Turbomachinery, "Pumps and pump characteristics", "Air and gas compressors"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["NM"], subject, topics })),
   ...Object.entries({ ...NM_HYDRO, ...NM_SHIP, ...NM_MARINE }).map(([subject, topics]): ContentSet => ({ branches: ["NM"], subject, topics })),
+  // AG files shared topics under its own subject names.
+  ...Object.entries({
+    Calculus: pick(EC_BASICS["Complex Variables"], "Sequences, series and convergence tests"),
+    "I.C. Engines": {
+      ...pick(NM_MARINE.Thermodynamics, "Combustion and knock in SI and CI engines"),
+      ...pick(NM_MARINE["Marine Diesel Engines"], "Engine power, torque and fuel consumption"),
+    },
+    Surveying: pick(MN_GEO["Mine Surveying"], "Curves and contouring"),
+    "Soil and Water Erosion": pick(CE_GEO_WATER.Irrigation, "Earthen dams and seepage"),
+    "Irrigation Methods": pick(CE_GEO_WATER.Irrigation, "Irrigation methods and crop water requirements", "Canals: lined and unlined"),
+    "Groundwater Hydrology": pick(CE_GEO_WATER.Hydrology, "Well hydraulics and aquifers"),
+    "Wells and Pumps": pick(ME_THERMAL.Turbomachinery, "Pumps and pump characteristics"),
+    "Evaporation and Drying": {
+      ...pick(CH_TRANSFER["Heat Transfer Equipment"], "Evaporators: single and multiple effect"),
+      ...pick(CH_TRANSFER["Mass Transfer Operations"], "Drying"),
+      ...pick(ME_THERMAL["Refrigeration and Air-conditioning"], "Properties of moist air", "Psychrometric chart and basic psychrometric processes"),
+    },
+    "Mechanical Operations": pick(CH_TRANSFER["Mass Transfer Operations"], "Membrane separations"),
+    "Food Process Engineering": pick(CH_BASICS["Process Calculations"], "Material balances without reaction", "Energy balances"),
+    "Food Preservation": pick(ME_THERMAL["Refrigeration and Air-conditioning"], "Vapour and gas refrigeration and heat pump cycles"),
+  }).map(([subject, topics]): ContentSet => ({ branches: ["AG"], subject, topics })),
+  ...Object.entries(AG_MACHINERY).map(([subject, topics]): ContentSet => ({ branches: ["AG"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
