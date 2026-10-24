@@ -34,6 +34,7 @@ import { IN_CORE } from "./content/in-core";
 import { IN_SENSORS } from "./content/in-sensors";
 import { PI_CORE } from "./content/pi-core";
 import { PI_OPS } from "./content/pi-ops";
+import { MT_THERMO } from "./content/mt-thermo";
 import { ME_DESIGN } from "./content/me-design";
 import { ME_FLUIDS } from "./content/me-fluids";
 import { ME_INDUSTRIAL } from "./content/me-industrial";
@@ -77,24 +78,24 @@ const CONTENT: ContentSet[] = [
   // algorithms and databases, and EC/EE probability and linear algebra); EC and IN share EE's circuits, signals,
   // control, measurement and electronics topics and CS's digital logic; IN also shares EC's topics; CE and CH share
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
-  // control and instrumentation topics and CE's drag topic; PI and AE share ME's core (AE also CE's numerical methods
-  // and combined stresses). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-* and ae-*. Sets stay separate because the files reuse subject names.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE"], subject, topics })),
+  // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
+  // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
+  // ch-*, da-*, pi-*, ae-* and mt-*. Sets stay separate because the files reuse subject names.
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT"], subject, topics }),
   ),
   ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN"], subject, topics })),
   ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN", "DA"], subject, topics })),
   ...Object.entries({ ...IN_CORE, ...IN_SENSORS }).map(([subject, topics]): ContentSet => ({ branches: ["IN", "CH"], subject, topics })),
   ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "CH"], subject, topics })),
-  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE"], subject, topics })),
+  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT"], subject, topics })),
   { branches: ["CH"], subject: "Fluid Mechanics", topics: CE_GEO_WATER["Fluid Mechanics"] },
   ...Object.entries(ME_THERMAL).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
   ...Object.entries({ ...CH_BASICS, ...CH_TRANSFER, ...CH_PLANT }).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
   ...Object.entries({ ...DA_BASICS, ...DA_ML }).map(([subject, topics]): ContentSet => ({ branches: ["DA"], subject, topics })),
   ...Object.entries({ ...ME_MECHANICS, ...ME_DESIGN, ...ME_FLUIDS, ...ME_THERMAL, ...ME_MANUFACTURING, ...ME_INDUSTRIAL }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["PI", "AE"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["PI", "AE", "MT"], subject, topics }),
   ),
   { branches: ["PI"], subject: "Fluid Mechanics", topics: CH_BASICS["Fluid Mechanics"] },
   ...Object.entries({ ...PI_CORE, ...PI_OPS }).map(([subject, topics]): ContentSet => ({ branches: ["PI"], subject, topics })),
@@ -114,6 +115,33 @@ const CONTENT: ContentSet[] = [
     },
   },
   ...Object.entries({ ...AE_FLIGHT, ...AE_CORE }).map(([subject, topics]): ContentSet => ({ branches: ["AE"], subject, topics })),
+  // MT files shared topics under its own subject names.
+  ...Object.entries({
+    Calculus: pick(EC_BASICS["Complex Variables"], "Sequences, series and convergence tests"),
+    "Solution Thermodynamics": {
+      ...pick(CH_BASICS["Chemical Engineering Thermodynamics"], "Partial molar properties and chemical potential"),
+      ...pick(CH_BASICS["Process Calculations"], "Gibbs phase rule and degrees of freedom"),
+    },
+    "Reaction Equilibria": pick(CH_BASICS["Chemical Engineering Thermodynamics"], "Chemical reaction equilibrium"),
+    "Mass Transfer Fundamentals": CH_TRANSFER["Mass Transfer Fundamentals"],
+    "Rate Processes": pick(CH_TRANSFER["Chemical Reaction Engineering"], "Theories of reaction rates", "Kinetics of homogeneous reactions"),
+    "Mineral Processing": pick(CH_BASICS["Mechanical Operations"], "Size reduction", "Screening and classification"),
+    "Crystal Structure and Defects": pick(ME_MANUFACTURING["Engineering Materials"], "Crystal structure of common metals, phase diagrams, heat treatment"),
+    "Mechanics of Materials": {
+      ...pick(AE_CORE["Mechanics of Materials"], "Three-dimensional Hooke's law, plane stress and plane strain"),
+      ...pick(ME_MANUFACTURING["Engineering Materials"], "Engineering and true stress-strain diagrams"),
+      ...pick(ME_DESIGN["Machine Design"], "Failure theories"),
+    },
+    Fatigue: pick(ME_DESIGN["Machine Design"], "Fatigue strength and the S-N diagram"),
+    "Electronic Properties": pick(
+      EC_BASICS["Semiconductor Physics"],
+      "Energy bands in solids",
+      "Intrinsic and extrinsic semiconductors",
+      "Drift, diffusion, mobility and resistivity",
+    ),
+    "Magnetic Properties": pick(IN_CORE["Electromagnetic Fields"], "B–H curve and magnetic materials"),
+  }).map(([subject, topics]): ContentSet => ({ branches: ["MT"], subject, topics })),
+  ...Object.entries(MT_THERMO).map(([subject, topics]): ContentSet => ({ branches: ["MT"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */

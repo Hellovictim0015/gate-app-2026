@@ -6202,7 +6202,7 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Matrices and determinants",
+       "Matrix algebra",
        "Systems of linear equations",
        "Eigenvalues and eigenvectors"
       ]
@@ -6210,48 +6210,41 @@
      {
       "name": "Calculus",
       "topics": [
-       "Limit, continuity and differentiability",
-       "Partial derivatives",
+       "Limits, continuity and differentiability",
+       "Partial and total derivatives",
        "Maxima and minima",
-       "Sequences and series",
-       "Test for convergence",
-       "Fourier series"
-      ]
-     },
-     {
-      "name": "Vector Calculus",
-      "topics": [
-       "Gradient, divergence and curl",
+       "Sequences, series and convergence tests",
+       "Fourier series",
+       "Gradient, divergence and curl; vector identities",
        "Line, surface and volume integrals",
-       "Gauss theorem"
+       "Gauss, Stokes and Green's theorems"
       ]
      },
      {
       "name": "Differential Equations",
       "topics": [
-       "Linear and non-linear first order ODEs",
-       "Higher order linear ODEs with constant coefficients",
-       "Cauchy’s and Euler’s equations",
-       "PDEs – one dimensional heat and wave equations"
+       "First order equations (linear and nonlinear)",
+       "Higher order linear equations with constant coefficients",
+       "Euler–Cauchy equation",
+       "Heat, wave and Laplace's equations"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Definitions of probability",
-       "Conditional probability",
+       "Probability, sampling theorems and conditional probability",
        "Mean, median, mode and standard deviation",
        "Random variables",
-       "Poisson, normal and binomial distributions",
-       "Analysis of experimental data",
-       "Linear least squares method"
+       "Binomial, Poisson and normal distributions",
+       "Correlation and regression"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Roots of linear and non-linear algebraic equations of single variable (bisection, secant, Newton- Raphson methods)",
-       "Numerical integration (trapezoidal rule) and differentiation (Taylor series expansion)"
+       "Solving linear and non-linear algebraic equations",
+       "Trapezoidal and Simpson's rules",
+       "Numerical differentiation and error analysis"
       ]
      }
     ]
@@ -6260,26 +6253,38 @@
     "name": "Metallurgical Thermodynamics",
     "subjects": [
      {
-      "name": "Laws of Thermodynamics",
+      "name": "Thermodynamics",
       "topics": [
-       "First law – energy conservation, Second law - entropy",
-       "Enthalpy, Gibbs and Helmholtz free energy",
-       "Maxwell’s relations",
-       "Chemical potential",
-       "Applications to metallurgical systems",
-       "Solutions, ideal and regular solutions",
-       "Gibbs phase rule, phase equilibria, binary phase diagram and lever rule",
-       "Free-energy vs. composition diagrams",
-       "Equilibrium constant, activity, Ellingham and phase stability diagrams"
+       "Zeroth and first laws",
+       "Second law and entropy",
+       "Free energy functions and criteria of equilibrium",
+       "Thermodynamic relations"
+      ]
+     },
+     {
+      "name": "Solution Thermodynamics",
+      "topics": [
+       "Partial molar properties and chemical potential",
+       "Ideal and regular solutions",
+       "Free energy–composition diagrams",
+       "Gibbs phase rule and degrees of freedom",
+       "Binary phase diagrams and the lever rule"
+      ]
+     },
+     {
+      "name": "Reaction Equilibria",
+      "topics": [
+       "Chemical reaction equilibrium",
+       "Ellingham diagrams",
+       "Predominance area (phase stability) diagrams"
       ]
      },
      {
       "name": "Electrochemistry",
       "topics": [
-       "Single electrode potential",
-       "Electrochemical cells",
+       "Electrode potentials and electrochemical cells",
        "Nernst equation",
-       "Potential-pH diagrams"
+       "Potential–pH (Pourbaix) diagrams"
       ]
      }
     ]
@@ -6288,52 +6293,44 @@
     "name": "Transport Phenomena and Rate Processes",
     "subjects": [
      {
-      "name": "Momentum Transfer",
+      "name": "Fluid Mechanics",
       "topics": [
-       "Concept of viscosity",
-       "Shell balances",
-       "Bernoulli’s equation",
-       "Mechanical energy balance equation",
-       "Flow past plane surfaces and through pipes"
+       "Fluid properties",
+       "Control-volume analysis of mass, momentum and energy",
+       "Bernoulli's equation",
+       "Viscous flow of incompressible fluids",
+       "Boundary layer",
+       "Flow through pipes and head losses in pipes, bends and fittings",
+       "Dimensional analysis"
       ]
      },
      {
-      "name": "Heat transfer",
+      "name": "Heat Transfer",
       "topics": [
-       "Conduction - Fourier’s Law, 1-D steady state conduction",
-       "Convection",
-       "Heat transfer coefficient and correlations",
-       "Radiation",
-       "Stefan-Boltzmann Law",
-       "Kirchhoff’s Law"
+       "Modes of heat transfer",
+       "One-dimensional conduction and the electrical analogy",
+       "Dimensionless numbers in free and forced convection",
+       "Correlations for flow over flat plates and through pipes",
+       "Radiation: Stefan–Boltzmann and Wien's laws, black and grey surfaces",
+       "View factors and radiation network analysis"
       ]
      },
      {
-      "name": "Mass Transfer",
+      "name": "Mass Transfer Fundamentals",
       "topics": [
-       "Diffusion and Fick’s laws, mass transfer coefficients and correlations"
+       "Fick's laws",
+       "Mass transfer coefficients",
+       "Momentum, heat and mass transfer analogies"
       ]
      },
      {
-      "name": "Dimensional Analysis",
+      "name": "Rate Processes",
       "topics": [
-       "Significance of dimensionless numbers and their applications"
-      ]
-     },
-     {
-      "name": "Basic Laws of Chemical Kinetics",
-      "topics": [
-       "First order reactions",
-       "Reaction rate constant",
-       "Arrhenius relation",
-       "Heterogeneous reactions",
-       "Oxidation kinetics"
-      ]
-     },
-     {
-      "name": "Electrochemical Kinetics",
-      "topics": [
-       "Polarization"
+       "Theories of reaction rates",
+       "Kinetics of homogeneous reactions",
+       "Heterogeneous reactions and the shrinking core model",
+       "Oxidation kinetics of metals",
+       "Electrode kinetics and polarization"
       ]
      }
     ]
@@ -6342,42 +6339,45 @@
     "name": "Mineral Processing and Extractive Metallurgy",
     "subjects": [
      {
-      "name": "Mineral Processing and Extractive Metallurgy",
+      "name": "Mineral Processing",
       "topics": [
-       "Comminution",
-       "Size classification",
-       "Flotation, Gravity, magnetic and electrostatic separation methods of mineral beneficiation",
-       "Principles of pyro, hydro and electro metallurgy",
-       "Unit processes for extraction of non-ferrous metals – aluminium, copper, titanium, zinc, and associated heat and material balance"
+       "Size reduction",
+       "Screening and classification",
+       "Froth flotation",
+       "Gravity, magnetic and electrostatic separation",
+       "Grade, recovery and metallurgical balance"
+      ]
+     },
+     {
+      "name": "Extractive Metallurgy",
+      "topics": [
+       "Pyrometallurgy: roasting, smelting and converting",
+       "Hydrometallurgy: leaching and metal recovery",
+       "Electrometallurgy: electrowinning and electrorefining",
+       "Extraction of aluminium",
+       "Extraction of copper",
+       "Extraction of zinc and titanium"
       ]
      },
      {
       "name": "Ironmaking",
       "topics": [
-       "Thermodynamics of blast furnace ironmaking",
-       "Heat and material balance in blast furnace",
-       "Production of sinter, pellets, metallurgical coke and testing, alternative routes of iron making (rotary kiln, MIDREX, COREX)"
+       "Blast furnace reactions and thermodynamics",
+       "Blast furnace heat and material balance",
+       "Sinter, pellets and metallurgical coke",
+       "Alternative ironmaking: DRI and smelting reduction"
       ]
      },
      {
-      "name": "Primary Steel Making",
+      "name": "Steelmaking",
       "topics": [
        "Structure and properties of slags",
-       "Thermodynamics and kinetics of steelmaking",
-       "Basic oxygen furnace and electric arc furnace steel making"
-      ]
-     },
-     {
-      "name": "Secondary Steel Making",
-      "topics": [
-       "Ladle process – deoxidation, degassing, argon stirring, desulphurization, inclusion shape control",
-       "Basics of stainless steel manufacturing"
-      ]
-     },
-     {
-      "name": "Continuous Casting",
-      "topics": [
-       "Basics of continuous casting, casting defects, thin slab casting"
+       "Thermodynamics and kinetics of refining",
+       "Basic oxygen and electric arc furnace steelmaking",
+       "Deoxidation, degassing and argon stirring",
+       "Desulphurisation and inclusion control",
+       "Stainless steelmaking",
+       "Continuous casting"
       ]
      }
     ]
@@ -6388,61 +6388,56 @@
      {
       "name": "Materials Characterisation",
       "topics": [
-       "X-ray Diffraction-Bragg’s law",
-       "Optical microscopy",
-       "Imaging and spectroscopy in SEM"
+       "X-ray diffraction and Bragg's law",
+       "Optical and electron microscopy"
       ]
      },
      {
-      "name": "Crystal Imperfections",
+      "name": "Crystal Structure and Defects",
       "topics": [
-       "Point, line and surface defects",
-       "Coherent, semi-coherent and incoherent interfaces"
+       "Crystal structure of common metals, phase diagrams, heat treatment",
+       "Point defects and their equilibrium concentration",
+       "Interfaces: coherent, semi-coherent and incoherent"
       ]
      },
      {
       "name": "Diffusion in Solids",
       "topics": [
-       "Atomic models for interstitial and substitutional diffusion",
-       "Volume, surface and grain boundary diffusion, Kirkendall effect",
-       "Uphill diffusion"
+       "Atomic mechanisms and temperature dependence of diffusion",
+       "Fick's second law and carburising",
+       "Kirkendall effect and uphill diffusion"
       ]
      },
      {
-      "name": "Phase Transformation",
+      "name": "Phase Transformations",
       "topics": [
-       "Driving force",
-       "Homogeneous and heterogeneous nucleation",
-       "Growth kinetics",
-       "Solidification in isomorphous, eutectic and peritectic systems",
-       "Cast structures and macrosegregation",
-       "Dendritic solidification and constitutional supercooling",
-       "Coring and microsegregation"
-      ]
-     },
-     {
-      "name": "Solid-state Transformations",
-      "topics": [
-       "Precipitation",
-       "Eutectoid transformation, diffusionless transformations",
-       "Precipitate coarsening, Gibbs-Thomson effect",
+       "Driving force and homogeneous nucleation",
+       "Heterogeneous nucleation",
+       "Growth kinetics and the Avrami equation",
+       "Alloy solidification and constitutional supercooling",
+       "Eutectic and peritectic solidification",
+       "Cast structures and segregation",
+       "Precipitation and coarsening",
+       "Eutectoid and martensitic transformations",
        "Glass transition in ceramics and polymers"
       ]
      },
      {
-      "name": "Principles of heat treatment",
+      "name": "Heat Treatment",
       "topics": [
-       "Heat treatment of steels",
-       "Time-temperature-transformation (TTT) and continuous cooling transformation (CCT) diagrams",
+       "TTT and CCT diagrams",
+       "Annealing, normalising, hardening and tempering",
+       "Hardenability",
        "Surface hardening",
-       "Recovery, recrystallization and grain growth",
+       "Recovery, recrystallisation and grain growth",
        "Heat treatment of cast irons and aluminium alloys"
       ]
      },
      {
       "name": "Corrosion",
       "topics": [
-       "Basic forms of corrosion and its prevention"
+       "Forms of corrosion",
+       "Corrosion prevention"
       ]
      }
     ]
@@ -6451,13 +6446,14 @@
     "name": "Mechanical Behaviour of Materials",
     "subjects": [
      {
-      "name": "Mechanical Behaviour of Materials",
+      "name": "Mechanics of Materials",
       "topics": [
-       "Elasticity",
-       "Strain tensor and stress tensor",
-       "Representation by Mohr’s circle",
-       "Uniaxial tensile testing and stress-strain curves for metals, ceramics, and polymers",
-       "Tresca and von Mises yield criteria",
+       "Stress and strain, elastic constants and their relationships",
+       "Stress and strain components transformations in 2D",
+       "Mohr’s circle for plane stress and plane strain",
+       "Three-dimensional Hooke's law, plane stress and plane strain",
+       "Engineering and true stress-strain diagrams",
+       "Failure theories",
        "Plastic deformation by slip and twinning"
       ]
      },
@@ -6465,41 +6461,42 @@
       "name": "Dislocation Theory",
       "topics": [
        "Edge, screw and mixed dislocations",
-       "Sources and multiplication of dislocations",
-       "Stress fields around dislocations",
-       "Partial dislocations",
-       "Dislocation interactions and reactions"
+       "Stress fields and energy of dislocations",
+       "Dislocation sources, multiplication and interactions",
+       "Partial dislocations and stacking faults"
       ]
      },
      {
       "name": "Strengthening Mechanisms",
       "topics": [
-       "Work/strain hardening, strengthening due to grain boundaries, solid solution, precipitation and dispersion"
+       "Work hardening",
+       "Grain-boundary strengthening: Hall–Petch",
+       "Solid-solution strengthening",
+       "Precipitation and dispersion strengthening"
       ]
      },
      {
-      "name": "Fracture behaviour",
+      "name": "Fracture",
       "topics": [
        "Griffith theory",
-       "Linear elastic fracture mechanics",
-       "Fracture toughness",
-       "Fractography",
-       "Ductile to brittle transition",
+       "Linear elastic fracture mechanics and fracture toughness",
+       "Ductile–brittle transition and fractography",
        "Toughening mechanisms in ceramics"
       ]
      },
      {
       "name": "Fatigue",
       "topics": [
-       "Low and high cycle fatigue",
-       "Crack growth"
+       "Fatigue strength and the S-N diagram",
+       "Low-cycle fatigue and the Coffin–Manson law",
+       "Fatigue crack growth: the Paris law"
       ]
      },
      {
-      "name": "High Temperature deformation",
+      "name": "High Temperature Deformation",
       "topics": [
-       "Mechanisms of high temperature deformation and failure",
-       "Creep and stress rupture, stress exponent and activation energy"
+       "Creep mechanisms and deformation maps",
+       "Creep rate, stress exponent and rupture life"
       ]
      }
     ]
@@ -6508,35 +6505,18 @@
     "name": "Manufacturing Processes",
     "subjects": [
      {
-      "name": "Metal Casting",
+      "name": "Casting, Forming and Joining Processes",
       "topics": [
-       "Mould design involving feeding, gating and risering, casting practices, casting defects"
-      ]
-     },
-     {
-      "name": "Hot, Warm and Cold Working of Metals",
-      "topics": [
-       "Metal forming – fundamentals of metal forming processes of rolling, forging, extrusion, wire drawing and sheet metal forming",
-       "Defects in forming"
-      ]
-     },
-     {
-      "name": "Metal Joining",
-      "topics": [
-       "Principles of soldering, brazing and welding",
-       "Welding metallurgy, defects in welded joints in steels and aluminium alloys"
-      ]
-     },
-     {
-      "name": "Powder Metallurgy",
-      "topics": [
-       "Production of powders, compaction and sintering"
-      ]
-     },
-     {
-      "name": "Non-destructive Testing (NDT)",
-      "topics": [
-       "Dye-penetrant, ultrasonic, radiography, eddy current, acoustic emission and magnetic particle inspection methods"
+       "Different types of casting processes",
+       "Patterns, moulds and core",
+       "Solidification and cooling, riser and gating design, casting defects",
+       "Hot working and cold working",
+       "Principles of bulk forming and sheet forming processes and estimation of load in these processes",
+       "Defects in metal forming",
+       "Principles of welding, brazing, soldering",
+       "Welding metallurgy and weld defects",
+       "Fundamentals of powder metallurgy and its applications",
+       "Non-destructive testing methods"
       ]
      }
     ]
@@ -6545,49 +6525,47 @@
     "name": "Materials Science and Non-Metallic Materials",
     "subjects": [
      {
-      "name": "Materials Science and Non-Metallic Materials",
+      "name": "Bonding and Structure",
       "topics": [
-       "Classification of engineering materials",
-       "Chemical bonding- ionic, covalent, metallic and secondary bonding in materials",
-       "Structure of metals and alloys, ionic and covalent bonded solids and polymers"
+       "Classification of materials and chemical bonding",
+       "Structures of metals, ionic and covalent solids"
       ]
      },
      {
       "name": "Polymers",
       "topics": [
-       "Molecular weight",
-       "Thermoplastics and thermosets",
-       "Copolymers",
+       "Molecular weight and degree of polymerisation",
+       "Thermoplastics, thermosets and copolymers",
        "Crystallinity of polymers"
       ]
      },
      {
       "name": "Ceramics",
       "topics": [
-       "Radius ratio and electroneutrality rules for determining crystal structure",
-       "Schottky and Frenkel defects, non-stoichiometric defects"
+       "Radius ratio and ceramic crystal structures",
+       "Defects in ceramics: Schottky, Frenkel and non-stoichiometry"
       ]
      },
      {
       "name": "Composites",
       "topics": [
-       "Types of reinforcements and matrices",
-       "Enhancement in modulus and strength",
-       "Isostrain and isostress loading conditions"
+       "Reinforcements and matrices",
+       "Isostrain and isostress loading"
       ]
      },
      {
       "name": "Electronic Properties",
       "topics": [
-       "Band gap",
-       "Fermi energy",
-       "Conductors, semiconductors and insulators"
+       "Energy bands in solids",
+       "Intrinsic and extrinsic semiconductors",
+       "Drift, diffusion, mobility and resistivity"
       ]
      },
      {
-      "name": "Magnetic properties",
+      "name": "Magnetic Properties",
       "topics": [
-       "Magnetization and B-H curves, principles of ferro-, ferri-, antiferro-, para- and dia-magnetism"
+       "Types of magnetism",
+       "B–H curve and magnetic materials"
       ]
      }
     ]
