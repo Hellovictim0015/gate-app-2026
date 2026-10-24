@@ -4397,46 +4397,46 @@
     "name": "Common Section",
     "subjects": [
      {
-      "name": "Engineering Mathematics",
+      "name": "Probability and Statistics",
       "topics": [
-       "Surveying measurements",
-       "Accuracy",
-       "Precision",
-       "Most probable value",
-       "Errors and their adjustments",
-       "Regression analysis",
-       "Correlation coefficient",
-       "Least squares adjustment",
-       "Statistical significant value",
-       "Chi-square test"
+       "Mean, median, mode and standard deviation",
+       "Correlation and regression",
+       "Hypothesis tests: z, t and chi-squared"
+      ]
+     },
+     {
+      "name": "Theory of Errors",
+      "topics": [
+       "Accuracy, precision and most probable value",
+       "Errors and their propagation",
+       "Least squares adjustment"
       ]
      },
      {
       "name": "Remote Sensing",
       "topics": [
-       "Basic concept, Physical Principles of Remote Sensing, Spectral signature, Resolutions: Spectral",
-       "Spatial, Temporal, Radiometric, Platforms and Sensors, Remote Sensing Data Products- PAN, Multispectral, Microwave, Thermal, Hyperspectral data",
-       "Visual and digital interpretation methods"
+       "Physical principles and spectral signatures",
+       "Resolutions, platforms and sensors",
+       "Remote sensing data products",
+       "Visual and digital image interpretation"
       ]
      },
      {
       "name": "GNSS",
       "topics": [
-       "Principle used, Components of GNSS, Data collection methods, DGPS, Errors in observations and corrections"
+       "GNSS principles and components",
+       "GNSS data collection and DGPS",
+       "GNSS errors and corrections"
       ]
      },
      {
       "name": "GIS",
       "topics": [
-       "Introduction",
-       "Data Sources",
-       "Data Models and Data Structures",
-       "DBMS",
-       "Creation of Databases (spatial and non-spatial)",
-       "Basic Spatial analysis: Interpolation",
-       "Buffer",
-       "Overlay",
-       "Terrain Modeling and Network analysis"
+       "GIS fundamentals and data sources",
+       "Spatial data models and structures",
+       "Spatial databases",
+       "Spatial interpolation, buffer and overlay",
+       "Terrain modelling and network analysis"
       ]
      }
     ]
@@ -4445,45 +4445,34 @@
     "name": "Surveying and Mapping",
     "subjects": [
      {
-      "name": "Maps",
+      "name": "Maps and Projections",
       "topics": [
-       "Importance of maps to engineering projects",
-       "Types of maps",
-       "Scales",
-       "And uses",
-       "Plotting accuracy",
-       "Map sheet numbering",
-       "Coordinate systems- Cartesian and geographical",
-       "Map projections",
-       "Map datum – MSL",
-       "Geoid",
-       "Spheroid",
-       "WGS-84"
+       "Maps, scale and projections",
+       "Map sheet numbering and plotting accuracy",
+       "Coordinate systems and datums: geoid, spheroid and WGS-84"
       ]
      },
      {
       "name": "Land Surveying",
       "topics": [
-       "Levelling instruments",
-       "Levelling methods",
-       "Compass",
-       "Theodolite",
-       "Total Station and COGO functions",
-       "Tachometer",
-       "Trigonometric levelling",
-       "Traversing",
-       "Triangulation and Trilateration"
+       "Principles and errors of surveying",
+       "Levelling",
+       "Compass surveying",
+       "Theodolite and trigonometric levelling",
+       "Tacheometry",
+       "Traversing and triangulation",
+       "Total station and GNSS",
+       "Trilateration and COGO"
       ]
      },
      {
       "name": "Aerial Photogrammetry",
       "topics": [
-       "Types of photographs",
-       "Flying height and scale",
-       "Relief (height) displacement",
-       "Stereoscopy",
-       "Height determination using Parallax Bar",
-       "Digital Elevation Model (DEM)"
+       "Photogrammetry",
+       "Photo scale and flying height",
+       "Relief displacement",
+       "Stereoscopy and parallax heights",
+       "Digital elevation models"
       ]
      }
     ]
@@ -4492,39 +4481,50 @@
     "name": "Image Processing and Analysis",
     "subjects": [
      {
-      "name": "Data Quantization and Processing",
+      "name": "Signals and Sampling",
       "topics": [
-       "Sampling and quantization theory Principle of Linear System, Convolution"
+       "Sampling theorem",
+       "LTI and causal systems",
+       "Quantization and convolution in images"
       ]
      },
      {
       "name": "Digital Image Processing",
       "topics": [
-       "Digital image characteristics: image histogram and scattergram and their significance, Variance-Covariance and Correlation matrix and their significance"
+       "Image histograms and scattergrams",
+       "Image statistics: variance–covariance and correlation"
       ]
      },
      {
-      "name": "Basic Radiometric and Geometric Corrections",
+      "name": "Image Corrections",
       "topics": [
-       "Registration and Resampling techniques"
+       "Radiometric corrections",
+       "Geometric correction, registration and resampling"
       ]
      },
      {
       "name": "Image Enhancement",
       "topics": [
-       "Spatial Enhancement: Noise and Spatial filters, Contrast Enhancement: Linear and Non-linear methods"
+       "Contrast enhancement",
+       "Spatial filtering and noise removal"
       ]
      },
      {
       "name": "Image Transformation",
       "topics": [
-       "Principal Component Analysis (PCA), Discriminant Analysis, Color transformations (RGB - IHS, CMYK), Indices (Ratios, NDVI, NDWI)"
+       "Principal component analysis",
+       "Linear discriminant analysis",
+       "Colour transformations: RGB, IHS and CMYK",
+       "Spectral indices: ratios, NDVI and NDWI"
       ]
      },
      {
-      "name": "Basic Image Classification and Segmentation",
+      "name": "Image Classification",
       "topics": [
-       "Supervised and unsupervised techniques, accuracy analysis"
+       "Supervised classification",
+       "K-means and k-medoids",
+       "Image segmentation",
+       "Classification accuracy assessment"
       ]
      }
     ]

@@ -27,6 +27,7 @@ import { EE_BASICS } from "./content/ee-basics";
 import { EE_CONTROL } from "./content/ee-control";
 import { EE_ELECTRONICS } from "./content/ee-electronics";
 import { EE_POWER } from "./content/ee-power";
+import { GE_CORE } from "./content/ge-core";
 import { GA_QUANT } from "./content/ga-quant";
 import { GA_REASONING } from "./content/ga-reasoning";
 import { GA_VERBAL } from "./content/ga-verbal";
@@ -91,10 +92,10 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-* and mn-*. Sets stay separate because the files reuse subject names.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN"], subject, topics })),
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-* and ge-*. Sets stay separate because the files reuse subject names.
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE"], subject, topics }),
   ),
   ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN"], subject, topics })),
   ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN", "DA"], subject, topics })),
@@ -209,6 +210,23 @@ const CONTENT: ContentSet[] = [
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["MN"], subject, topics })),
   ...Object.entries({ ...MN_GEO, ...MN_METHODS, ...MN_SAFETY, ...MN_PLANNING }).map(([subject, topics]): ContentSet => ({ branches: ["MN"], subject, topics })),
+  // GE files shared topics under its own subject names.
+  ...Object.entries({
+    "Probability and Statistics": pick(DA_BASICS["Probability and Statistics"], "Hypothesis tests: z, t and chi-squared"),
+    "Maps and Projections": pick(CE_INFRA.Surveying, "Maps, scale and projections"),
+    "Land Surveying": {
+      ...pick(CE_INFRA.Surveying, "Principles and errors of surveying", "Levelling", "Traversing and triangulation", "Total station and GNSS"),
+      ...pick(MN_GEO["Mine Surveying"], "Tacheometry"),
+    },
+    "Aerial Photogrammetry": pick(CE_INFRA.Surveying, "Photogrammetry"),
+    "Signals and Sampling": pick(EE_BASICS["Signals and Systems"], "Sampling theorem", "LTI and causal systems"),
+    "Image Transformation": {
+      ...pick(DA_ML["Unsupervised Learning"], "Principal component analysis"),
+      ...pick(DA_ML["Supervised Learning"], "Linear discriminant analysis"),
+    },
+    "Image Classification": pick(DA_ML["Unsupervised Learning"], "K-means and k-medoids"),
+  }).map(([subject, topics]): ContentSet => ({ branches: ["GE"], subject, topics })),
+  ...Object.entries(GE_CORE).map(([subject, topics]): ContentSet => ({ branches: ["GE"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
