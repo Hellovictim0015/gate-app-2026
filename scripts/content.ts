@@ -40,6 +40,7 @@ import { PI_CORE } from "./content/pi-core";
 import { PI_OPS } from "./content/pi-ops";
 import { MN_GEO } from "./content/mn-geo";
 import { MN_METHODS } from "./content/mn-methods";
+import { MN_PLANNING } from "./content/mn-planning";
 import { MN_SAFETY } from "./content/mn-safety";
 import { MT_MECHANICAL } from "./content/mt-mechanical";
 import { MT_PHYSICAL } from "./content/mt-physical";
@@ -207,7 +208,7 @@ const CONTENT: ContentSet[] = [
       ...pick(ME_INDUSTRIAL["Production Planning and Control"], "Inventory Control – deterministic models"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["MN"], subject, topics })),
-  ...Object.entries({ ...MN_GEO, ...MN_METHODS, ...MN_SAFETY }).map(([subject, topics]): ContentSet => ({ branches: ["MN"], subject, topics })),
+  ...Object.entries({ ...MN_GEO, ...MN_METHODS, ...MN_SAFETY, ...MN_PLANNING }).map(([subject, topics]): ContentSet => ({ branches: ["MN"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
