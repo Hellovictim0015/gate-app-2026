@@ -30,6 +30,7 @@ import { EE_BASICS } from "./content/ee-basics";
 import { EE_CONTROL } from "./content/ee-control";
 import { EE_ELECTRONICS } from "./content/ee-electronics";
 import { EE_POWER } from "./content/ee-power";
+import { ES_AIR } from "./content/es-air";
 import { ES_BIO } from "./content/es-bio";
 import { ES_WATER } from "./content/es-water";
 import { GE_CORE } from "./content/ge-core";
@@ -313,7 +314,7 @@ const CONTENT: ContentSet[] = [
     },
     "Noise Pollution": pick(MN_SAFETY["Surface Environment"], "Noise pollution and control"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["ES"], subject, topics })),
-  ...Object.entries({ ...ES_WATER, ...ES_BIO }).map(([subject, topics]): ContentSet => ({ branches: ["ES"], subject, topics })),
+  ...Object.entries({ ...ES_WATER, ...ES_BIO, ...ES_AIR }).map(([subject, topics]): ContentSet => ({ branches: ["ES"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
