@@ -12,6 +12,7 @@ import { AE_FLIGHT } from "./content/ae-flight";
 import { AG_MACHINERY } from "./content/ag-machinery";
 import { AG_PROCESS } from "./content/ag-process";
 import { AG_WATER } from "./content/ag-water";
+import { BM_BODY } from "./content/bm-body";
 import { BM_INSTRUMENTATION } from "./content/bm-instrumentation";
 import { CE_GEO_WATER } from "./content/ce-geo-water";
 import { CE_INFRA } from "./content/ce-infra";
@@ -342,7 +343,7 @@ const CONTENT: ContentSet[] = [
       ...pick(EY_BEHAVIOUR["Study Design and Statistical Methods"], "p-values, Type I and Type II errors and power"),
     },
   },
-  ...Object.entries({ ...BM_INSTRUMENTATION }).map(([subject, topics]): ContentSet => ({ branches: ["BM"], subject, topics })),
+  ...Object.entries({ ...BM_INSTRUMENTATION, ...BM_BODY }).map(([subject, topics]): ContentSet => ({ branches: ["BM"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
