@@ -109,15 +109,15 @@ const CONTENT: ContentSet[] = [
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
   // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-* and bm-*. Sets stay separate because the files reuse subject names.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM"], subject, topics })),
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT"], subject, topics }),
   ),
   ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN", "BM"], subject, topics })),
   ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN", "DA", "BM"], subject, topics })),
   ...Object.entries({ ...IN_CORE, ...IN_SENSORS }).map(([subject, topics]): ContentSet => ({ branches: ["IN", "CH", "BM"], subject, topics })),
   ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "CH", "ES"], subject, topics })),
-  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT", "MN", "NM", "AG", "ES", "BM"], subject, topics })),
+  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT", "MN", "NM", "AG", "ES", "BM", "BT"], subject, topics })),
   { branches: ["CH"], subject: "Fluid Mechanics", topics: CE_GEO_WATER["Fluid Mechanics"] },
   ...Object.entries(ME_THERMAL).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
   ...Object.entries({ ...CH_BASICS, ...CH_TRANSFER, ...CH_PLANT }).map(([subject, topics]): ContentSet => ({ branches: ["CH", "AG"], subject, topics })),
@@ -344,6 +344,40 @@ const CONTENT: ContentSet[] = [
     },
   },
   ...Object.entries({ ...BM_INSTRUMENTATION, ...BM_BODY }).map(([subject, topics]): ContentSet => ({ branches: ["BM"], subject, topics })),
+  // BT files shared topics under its own subject names.
+  ...Object.entries({
+    Calculus: pick(EC_BASICS["Complex Variables"], "Sequences, series and convergence tests"),
+    "Probability and Statistics": pick(CS_MATH["Probability and Statistics"], "Conditional probability and Bayes theorem"),
+    Biochemistry: {
+      ...pick(ES_BIO["Cell Chemistry and Cell Biology"], "Biomolecules: proteins, nucleic acids, lipids and polysaccharides"),
+      ...pick(ES_BIO["Microbial Metabolism"], "Glycolysis, TCA cycle and electron transport", "Enzymes and enzyme kinetics"),
+    },
+    Microbiology: {
+      ...pick(ES_BIO.Microorganisms, "Classification and diversity of microorganisms"),
+      ...pick(ES_BIO["Cell Chemistry and Cell Biology"], "Cell structure, membranes and cell walls", "Antimicrobial resistance and quorum sensing"),
+      ...pick(ES_BIO["Growth and Control of Microorganisms"], "Microbial growth and Monod kinetics"),
+    },
+    "Genetics and Evolutionary Biology": {
+      ...pick(EY_EVOLUTION["Population and Quantitative Genetics"], "Mendelian genetics", "Epistasis and epigenetic inheritance", "Hardy–Weinberg equilibrium", "Genetic drift and effective population size"),
+      ...pick(EY_EVOLUTION["Fundamentals of Evolution"], "Natural selection, fitness and adaptation"),
+      ...pick(EY_EVOLUTION["Molecular Evolution and Phylogenetics"], "Neutral theory"),
+      ...pick(EY_EVOLUTION.Macroevolution, "Species concepts", "Speciation and extinction"),
+    },
+    "Bioreaction Engineering": {
+      ...pick(CH_TRANSFER["Chemical Reaction Engineering"], "Kinetics of homogeneous reactions", "Ideal reactors: batch, CSTR and PFR", "Enzyme and microbial kinetics", "Diffusion effects in catalysis"),
+      ...pick(ES_BIO["Growth and Control of Microorganisms"], "Batch and continuous culture"),
+    },
+    "Upstream and Downstream Processing": {
+      ...pick(CH_BASICS["Mechanical Operations"], "Centrifuges and cyclones", "Filtration"),
+      ...pick(CH_TRANSFER["Mass Transfer Operations"], "Membrane separations", "Liquid–liquid extraction", "Adsorption", "Drying"),
+      ...pick(IN_SENSORS["Industrial Instrumentation"], "Pressure measurement", "Flow measurement", "Temperature measurement"),
+      ...pick(IN_CORE["Process Control and Actuators"], "Control valves", "On-off control and PID tuning", "Cascade, feedforward and ratio control"),
+      ...pick(CH_PLANT["Process Dynamics"], "First- and second-order process responses"),
+      ...pick(EE_CONTROL["Control Systems"], "Feedback and transfer functions"),
+    },
+    "Analytical Tools": pick(IN_SENSORS["Instrument Networks and Optical Instrumentation"], "Spectrophotometry and mass spectrometry"),
+    "Computational Tools": pick(EY_EVOLUTION["Molecular Evolution and Phylogenetics"], "Phylogenetic methods: parsimony, likelihood and Bayesian"),
+  }).map(([subject, topics]): ContentSet => ({ branches: ["BT"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
