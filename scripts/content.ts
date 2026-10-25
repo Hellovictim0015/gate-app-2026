@@ -14,6 +14,7 @@ import { AG_PROCESS } from "./content/ag-process";
 import { AG_WATER } from "./content/ag-water";
 import { BM_BODY } from "./content/bm-body";
 import { BM_INSTRUMENTATION } from "./content/bm-instrumentation";
+import { BT_BIOLOGY } from "./content/bt-biology";
 import { CE_GEO_WATER } from "./content/ce-geo-water";
 import { CE_INFRA } from "./content/ce-infra";
 import { CE_STRUCTURES } from "./content/ce-structures";
@@ -108,7 +109,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-* and bm-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-* and bt-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT"], subject, topics }),
@@ -378,6 +379,7 @@ const CONTENT: ContentSet[] = [
     "Analytical Tools": pick(IN_SENSORS["Instrument Networks and Optical Instrumentation"], "Spectrophotometry and mass spectrometry"),
     "Computational Tools": pick(EY_EVOLUTION["Molecular Evolution and Phylogenetics"], "Phylogenetic methods: parsimony, likelihood and Bayesian"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["BT"], subject, topics })),
+  ...Object.entries({ ...BT_BIOLOGY }).map(([subject, topics]): ContentSet => ({ branches: ["BT"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
