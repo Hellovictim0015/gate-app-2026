@@ -1216,61 +1216,62 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Matrix algebra, systems of linear equations, Eigenvalues and Eigenvectors"
+       "Matrix algebra",
+       "Systems of linear equations",
+       "Eigenvalues and eigenvectors"
       ]
      },
      {
       "name": "Calculus",
       "topics": [
-       "Mean value theorems",
-       "Theorems of integral calculus",
-       "Partial derivatives",
+       "Mean value theorems and indeterminate forms",
+       "Definite and improper integrals",
+       "Partial and total derivatives",
        "Maxima and minima",
-       "Multiple integrals",
+       "Double and triple integrals",
        "Fourier series",
-       "Vector identities",
-       "Line",
-       "Surface and volume integrals",
-       "Stokes",
-       "Gauss and Green's theorems"
+       "Gradient, divergence and curl; vector identities",
+       "Line, surface and volume integrals",
+       "Gauss, Stokes and Green's theorems"
       ]
      },
      {
-      "name": "Differential equations",
+      "name": "Differential Equations",
       "topics": [
-       "First order linear and nonlinear differential equations",
-       "Higher order linear differential equations with constant coefficients",
-       "Method of separation of variables",
-       "Cauchy's and Euler's equations",
+       "First order equations (linear and nonlinear)",
+       "Higher order linear equations with constant coefficients",
+       "Euler–Cauchy equation",
        "Initial and boundary value problems",
-       "And solution of partial differential equations"
+       "Heat, wave and Laplace's equations"
       ]
      },
      {
-      "name": "Analysis of complex variables",
+      "name": "Complex Variables",
       "topics": [
-       "Analytic functions, Cauchy's integral theorem and integral formula, Taylor's and Laurent's series, residue theorem"
+       "Analytic functions",
+       "Cauchy's integral theorem and integral formula",
+       "Taylor and Laurent series",
+       "Residue theorem"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Sampling theorems",
-       "Conditional probability",
-       "Mean",
-       "Median",
-       "Mode and standard deviation",
+       "Probability, sampling theorems and conditional probability",
+       "Mean, median, mode and standard deviation",
        "Random variables",
-       "Discrete and continuous distributions: normal",
-       "Poisson and binomial distributions",
-       "Tests of Significance, statistical power analysis, and sample size estimation",
-       "Linear Regression and correlation analysis"
+       "Binomial, Poisson and normal distributions",
+       "Correlation and regression",
+       "Hypothesis tests: z, t and chi-squared",
+       "p-values, Type I and Type II errors and power"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Matrix inversion, numerical solutions of nonlinear algebraic equations, iterative methods for solving differential equations, numerical integration"
+       "Solving linear and non-linear algebraic equations",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs"
       ]
      }
     ]
@@ -1279,16 +1280,16 @@
     "name": "Electrical Circuits",
     "subjects": [
      {
-      "name": "Electrical Circuits",
+      "name": "Electric Circuits",
       "topics": [
-       "Voltage and current sources - independent, dependent, ideal and practical",
-       "V-i relationships of resistor, inductor and capacitor",
-       "Transient analysis of RLC circuits with dc excitation",
-       "Kirchoff’s laws, superposition, Thevenin, Norton, maximum power transfer and reciprocity theorems",
-       "Peak, average and rms values of ac quantities",
-       "Apparent, active and reactive powers",
-       "Phasor analysis, impedance and admittance",
-       "Series and parallel resonance, realization of basic filters with R, L and C elements, Bode plot"
+       "Network elements and sources",
+       "Nodal and mesh analysis",
+       "Network theorems",
+       "Transient response of DC and AC networks",
+       "Sinusoidal steady-state analysis",
+       "Complex power and power factor",
+       "Resonance",
+       "Passive filters and locus diagrams"
       ]
      }
     ]
@@ -1299,13 +1300,17 @@
      {
       "name": "Signals and Systems",
       "topics": [
-       "Continuous and Discrete Signal and Systems - Periodic, a periodic and impulse signals",
+       "Continuous and discrete time signals",
+       "LTI and causal systems",
+       "RMS and average values of periodic waveforms",
        "Sampling theorem",
-       "Laplace and Fourier transforms",
-       "Impulse response of systems",
-       "Transfer function, frequency response of first and second order linear time invariant systems, convolution, correlation",
-       "Discrete time systems - impulse response, frequency response, DFT, Z - transform",
-       "Basics of IIR and FIR filter"
+       "Fourier transform",
+       "Laplace transform",
+       "Frequency response, group delay and phase delay",
+       "Correlation of signals",
+       "DTFT and DFT",
+       "Z-transform",
+       "FIR and IIR filter design"
       ]
      }
     ]
@@ -1314,21 +1319,46 @@
     "name": "Analog and Digital Electronics",
     "subjects": [
      {
-      "name": "Analog and Digital Electronics",
+      "name": "Semiconductor Devices",
       "topics": [
-       "Basic characteristics and applications of diode, BJT and MOSFET",
-       "Characteristics and applications of operational amplifiers - difference amplifier",
-       "Adder",
-       "Subtractor",
-       "Integrator",
-       "Differentiator",
+       "P-N junction",
+       "BJT",
+       "MOSFET and scaling"
+      ]
+     },
+     {
+      "name": "Analog Electronics",
+      "topics": [
+       "Diode circuits: clipping, clamping, rectifiers",
+       "Amplifiers: biasing, equivalent circuits, frequency response",
+       "Operational amplifiers",
        "Instrumentation amplifier",
-       "Buffer",
-       "Filters and waveform generators",
-       "Number systems, Boolean algebra",
-       "Combinational logic circuits - arithmetic circuits, comparators, Schmitt trigger, encoder/decoder, MUX/DEMUX, multi-vibrators",
-       "Principles of ADC and DAC",
-       "Microprocessor- architecture, interfacing memory and input- output devices"
+       "Active filters: Sallen–Key and Butterworth",
+       "Comparators and multivibrators",
+       "Schmitt triggers",
+       "VCOs and timers"
+      ]
+     },
+     {
+      "name": "Digital Logic",
+      "topics": [
+       "Number representation",
+       "Boolean algebra",
+       "Combinational circuits",
+       "Sequential circuits"
+      ]
+     },
+     {
+      "name": "Digital Electronics",
+      "topics": [
+       "Multiplexers and demultiplexers",
+       "A/D and D/A converters"
+      ]
+     },
+     {
+      "name": "Data Acquisition and Embedded Systems",
+      "topics": [
+       "Microprocessors, microcontrollers and interfacing"
       ]
      }
     ]
@@ -1337,13 +1367,22 @@
     "name": "Measurements and Control Systems",
     "subjects": [
      {
-      "name": "Measurements and Control Systems",
+      "name": "Electrical and Electronic Measurements",
       "topics": [
-       "SI units, systematic and random errors in measurement, expression of uncertainty - accuracy and precision index, propagation of errors",
-       "PMMC, MI and dynamometer type instruments",
-       "DC potentiometer",
-       "Bridges for measurement of R, L and C, Q-meter",
-       "Basics of control system - transfer function"
+       "SI units and standards",
+       "Error analysis",
+       "Measurement of voltage, current, power, energy and power factor",
+       "Potentiometers",
+       "Bridges",
+       "Q-meter and megohm measurement"
+      ]
+     },
+     {
+      "name": "Control Systems",
+      "topics": [
+       "Feedback and transfer functions",
+       "Transient response",
+       "Bode plots"
       ]
      }
     ]
@@ -1352,49 +1391,63 @@
     "name": "Sensors and Bioinstrumentation",
     "subjects": [
      {
-      "name": "Sensors and Bioinstrumentation",
+      "name": "Sensors and Signal Conditioning",
       "topics": [
-       "Sensors - resistive, capacitive, inductive, piezoelectric, Hall effect, electro chemical, optical",
-       "Sensor signal conditioning circuits",
-       "Application of LASER in sensing and therapy",
-       "Origin of bio potentials and their measurement techniques - ECG",
-       "EEG",
-       "EMG",
-       "ERG",
-       "EOG",
-       "GSR",
-       "PCG",
-       "Principles of measuring blood pressure",
-       "Body temperature",
-       "Volume and flow in arteries",
-       "Veins and tissues",
-       "Respiratory measurements and cardiac output measurement",
-       "Operating principle of medical equipment-sphygmomanometer",
-       "Ventilator",
-       "Cardiac pacemaker",
-       "Defibrillator",
-       "Pulse oximeter",
-       "Hemodialyzer Electrical Isolation (optical and electrical)",
-       "Safety and Regulatory Aspects of Biomedical Instruments"
+       "Resistive sensors",
+       "Capacitive and inductive sensors",
+       "Piezoelectric, electromagnetic and Hall-effect sensors",
+       "Electrochemical and optical sensors",
+       "Lasers in sensing and therapy"
+      ]
+     },
+     {
+      "name": "Bioinstrumentation",
+      "topics": [
+       "Origin of biopotentials and electrodes",
+       "Electrocardiography (ECG)",
+       "EEG, EMG and evoked potentials",
+       "ERG, EOG, GSR and PCG",
+       "Blood pressure measurement",
+       "Blood flow and volume measurement",
+       "Body temperature measurement",
+       "Respiratory measurements",
+       "Cardiac output measurement",
+       "Pulse oximetry"
+      ]
+     },
+     {
+      "name": "Medical Equipment and Safety",
+      "topics": [
+       "Cardiac pacemakers",
+       "Defibrillators",
+       "Mechanical ventilators",
+       "Haemodialysis",
+       "Electrical safety and isolation",
+       "Regulation of medical devices"
       ]
      }
     ]
    },
    {
-    "name": "Mammalian Cell Biology, Human Anatomy and Physiology",
+    "name": "Human Anatomy and Physiology",
     "subjects": [
      {
-      "name": "Mammalian Cell Biology, Human Anatomy and Physiology",
+      "name": "Cells and Tissues",
       "topics": [
-       "Basics of cell, types of tissues and organ systems",
-       "Homeostasis",
-       "Basics of organ systems & their physiological aspects - musculoskeletal",
-       "Respiratory",
-       "Circulatory",
-       "Excretory",
-       "Endocrine",
-       "Nervous",
-       "And gastro-intestinal systems"
+       "Cells, tissues and organ systems",
+       "Homeostasis and feedback control in the body"
+      ]
+     },
+     {
+      "name": "Physiological Systems",
+      "topics": [
+       "Musculoskeletal system",
+       "Respiratory system",
+       "Circulatory system",
+       "Excretory system",
+       "Endocrine system",
+       "Nervous system",
+       "Gastrointestinal system"
       ]
      }
     ]
@@ -1405,12 +1458,12 @@
      {
       "name": "Medical Imaging Systems",
       "topics": [
-       "Instrumentation and image formation techniques in medical imaging modalities such as X-Ray",
-       "Computed Tomography",
-       "Single Photon Emission Computed Tomography",
-       "Positron Emission Tomography",
-       "Magnetic Resonance Imaging",
-       "Ultrasound"
+       "X-ray imaging",
+       "Computed tomography",
+       "Single photon emission computed tomography",
+       "Positron emission tomography",
+       "Magnetic resonance imaging",
+       "Ultrasound imaging"
       ]
      }
     ]
@@ -1421,9 +1474,10 @@
      {
       "name": "Biomechanics",
       "topics": [
-       "Kinematics of muscles and joints - free-body diagrams and equilibrium, forces and stresses in joints, biomechanical analysis of joints, Gait analysis",
-       "Hard Tissues - Definition of Stress and Strain, Structure and mechanical properties of bone - cortical and cancellous bones",
-       "Soft Tissues - Structure, functions, material properties"
+       "Statics of joints and free-body diagrams",
+       "Gait analysis",
+       "Mechanical properties of bone",
+       "Mechanics of soft tissues"
       ]
      }
     ]
@@ -1434,14 +1488,13 @@
      {
       "name": "Biomaterials and Tissue Engineering",
       "topics": [
-       "Basic properties of biomaterials - Metallic, Ceramic, Polymeric, Carbon-based and Composite materials",
-       "Fundamental characteristics of implants - biocompatibility, bioactivity, biodegradability",
-       "Basics of tissue engineering",
-       "Biomaterial characterization techniques - Atomic Force Microscopy, Electron Microscopy, Fourier Transform Infrared Spectroscopy",
-       "Scaffold fabrication techniques– Electrospinning, 3D Printing and Bioprinting",
-       "Artificial Organs",
-       "Organoid",
-       "Organ-on-chip"
+       "Classes of biomaterials",
+       "Biocompatibility, bioactivity and biodegradation",
+       "Principles of tissue engineering",
+       "Biomaterial characterisation: AFM, electron microscopy and FTIR",
+       "Scaffold fabrication: electrospinning and 3D bioprinting",
+       "Artificial organs",
+       "Organoids and organ-on-chip"
       ]
      }
     ]
