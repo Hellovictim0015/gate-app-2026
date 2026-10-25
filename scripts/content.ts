@@ -34,6 +34,7 @@ import { ES_AIR } from "./content/es-air";
 import { ES_BIO } from "./content/es-bio";
 import { ES_MANAGEMENT } from "./content/es-management";
 import { ES_WATER } from "./content/es-water";
+import { EY_BEHAVIOUR } from "./content/ey-behaviour";
 import { EY_ECOLOGY } from "./content/ey-ecology";
 import { EY_EVOLUTION } from "./content/ey-evolution";
 import { GE_CORE } from "./content/ge-core";
@@ -330,7 +331,7 @@ const CONTENT: ContentSet[] = [
       ...pick(EE_BASICS["Probability and Statistics"], "Correlation and regression"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["EY"], subject, topics })),
-  ...Object.entries({ ...EY_ECOLOGY, ...EY_EVOLUTION }).map(([subject, topics]): ContentSet => ({ branches: ["EY"], subject, topics })),
+  ...Object.entries({ ...EY_ECOLOGY, ...EY_EVOLUTION, ...EY_BEHAVIOUR }).map(([subject, topics]): ContentSet => ({ branches: ["EY"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
