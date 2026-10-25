@@ -12,6 +12,7 @@ import { AE_FLIGHT } from "./content/ae-flight";
 import { AG_MACHINERY } from "./content/ag-machinery";
 import { AG_PROCESS } from "./content/ag-process";
 import { AG_WATER } from "./content/ag-water";
+import { BM_INSTRUMENTATION } from "./content/bm-instrumentation";
 import { CE_GEO_WATER } from "./content/ce-geo-water";
 import { CE_INFRA } from "./content/ce-infra";
 import { CE_STRUCTURES } from "./content/ce-structures";
@@ -106,7 +107,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-* and ey-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-* and bm-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM"], subject, topics }),
@@ -341,6 +342,7 @@ const CONTENT: ContentSet[] = [
       ...pick(EY_BEHAVIOUR["Study Design and Statistical Methods"], "p-values, Type I and Type II errors and power"),
     },
   },
+  ...Object.entries({ ...BM_INSTRUMENTATION }).map(([subject, topics]): ContentSet => ({ branches: ["BM"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
