@@ -34,6 +34,7 @@ import { ES_AIR } from "./content/es-air";
 import { ES_BIO } from "./content/es-bio";
 import { ES_MANAGEMENT } from "./content/es-management";
 import { ES_WATER } from "./content/es-water";
+import { EY_ECOLOGY } from "./content/ey-ecology";
 import { GE_CORE } from "./content/ge-core";
 import { GE_IMAGE } from "./content/ge-image";
 import { GA_QUANT } from "./content/ga-quant";
@@ -103,7 +104,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-* and es-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-* and ey-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES"], subject, topics }),
@@ -316,6 +317,19 @@ const CONTENT: ContentSet[] = [
     "Noise Pollution": pick(MN_SAFETY["Surface Environment"], "Noise pollution and control"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["ES"], subject, topics })),
   ...Object.entries({ ...ES_WATER, ...ES_BIO, ...ES_AIR, ...ES_MANAGEMENT }).map(([subject, topics]): ContentSet => ({ branches: ["ES"], subject, topics })),
+  // EY files shared statistics topics under its own subject names.
+  ...Object.entries({
+    "Mathematics and Statistics in Ecology": {
+      ...pick(CS_MATH["Discrete Mathematics"], "Combinatorics: counting"),
+      ...pick(DA_BASICS["Probability and Statistics"], "Probability axioms and independence", "Confidence intervals"),
+      ...pick(CS_MATH["Probability and Statistics"], "Conditional probability and Bayes theorem", "Uniform, normal, exponential, Poisson and binomial distributions", "Mean, median, mode and standard deviation"),
+    },
+    "Study Design and Statistical Methods": {
+      ...pick(DA_BASICS["Probability and Statistics"], "Hypothesis tests: z, t and chi-squared"),
+      ...pick(EE_BASICS["Probability and Statistics"], "Correlation and regression"),
+    },
+  }).map(([subject, topics]): ContentSet => ({ branches: ["EY"], subject, topics })),
+  ...Object.entries({ ...EY_ECOLOGY }).map(([subject, topics]): ContentSet => ({ branches: ["EY"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */

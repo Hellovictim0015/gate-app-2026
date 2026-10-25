@@ -4131,52 +4131,53 @@
      {
       "name": "Fundamental Concepts",
       "topics": [
-       "Abiotic and biotic components of ecosystems",
-       "Levels of biological organization (individuals, population, species, community, ecosystems, biomes)",
-       "Niches",
-       "Habitats",
+       "Ecosystem components and levels of organisation",
+       "Niches and habitats",
        "Functional traits",
-       "Ecophysiology (e.g. physiological adaptations, homeostasis, acclimation)"
+       "Limiting factors and tolerance ranges",
+       "Ecophysiology: adaptation, homeostasis and acclimation"
       ]
      },
      {
       "name": "Population Ecology",
       "topics": [
-       "Population dynamics and growth (density dependent/independent)",
-       "Meta-population ecology",
-       "Age-structured populations"
+       "Exponential and logistic growth",
+       "Density-dependent and density-independent regulation",
+       "Metapopulations",
+       "Age-structured populations and life tables"
       ]
      },
      {
-      "name": "Interactions",
+      "name": "Species Interactions",
       "topics": [
-       "Types of interactions (mutualism, symbiosis, commensalism, competition, parasitism, predation, etc.)",
-       "Two species population models (Lotka-Voltera equations)",
-       "Trophic levels and their direct and indirect interactions"
+       "Types of species interactions",
+       "Lotka–Volterra competition",
+       "Lotka–Volterra predator–prey models",
+       "Trophic cascades and indirect effects"
       ]
      },
      {
       "name": "Community Ecology",
       "topics": [
        "Community assembly, structure and succession",
-       "Role of dispersal and habitat/environmental filtering",
-       "Levels of diversity (alpha, beta, gamma)",
-       "Species richness, Evenness and diversity indices",
-       "Relative abundance",
-       "Species-area relationships",
-       "Diversity gradients (e.g. latitudinal and altitudinal gradients)",
-       "Theory of island biogeography"
+       "Dispersal and environmental filtering",
+       "Alpha, beta and gamma diversity",
+       "Species richness, evenness and diversity indices",
+       "Relative abundance and rank–abundance curves",
+       "Species–area relationships",
+       "Latitudinal and altitudinal diversity gradients",
+       "Island biogeography"
       ]
      },
      {
-      "name": "Ecosystem Structure and Function",
+      "name": "Ecosystem Ecology",
       "topics": [
        "Primary and secondary productivity",
-       "Food web, energy flow, and biogeochemical cycles (e.g. carbon and nitrogen)",
-       "Ecosystem properties (e.g. stability, resilience)",
-       "Global biomes and biogeographic zones",
-       "Flora and fauna of India",
-       "Biogeography of India"
+       "Food webs and energy flow",
+       "Carbon and nitrogen cycles",
+       "Ecosystem stability and resilience",
+       "Global biomes and biogeographic realms",
+       "Biogeography, flora and fauna of India"
       ]
      }
     ]
@@ -4185,68 +4186,62 @@
     "name": "Evolution",
     "subjects": [
      {
-      "name": "Fundamentals",
+      "name": "Fundamentals of Evolution",
       "topics": [
-       "Lamarckism",
-       "Darwinism",
-       "Modern Synthesis",
-       "Variation",
-       "Heritability",
-       "Natural selection",
-       "Fitness and adaptation",
-       "Types of selection (e.g. stabilizing, directional, disruptive)"
+       "Lamarckism and Darwinism",
+       "The Modern Synthesis",
+       "Variation and heritability",
+       "Natural selection, fitness and adaptation",
+       "Stabilising, directional and disruptive selection"
       ]
      },
      {
       "name": "Diversity of Life",
       "topics": [
-       "Origin and history of life on earth",
-       "Paleobiological evidence",
-       "Diversity and classification of life",
-       "Classical taxonomy vs systematics (cladistics)"
+       "Origin and history of life on Earth",
+       "Fossil record and palaeobiological evidence",
+       "Classification of life",
+       "Classical taxonomy and cladistics"
       ]
      },
      {
       "name": "Life History Theory",
       "topics": [
-       "Allocation of resources",
-       "Tradeoffs",
-       "R/K selection",
-       "Strategies (e.g. semelparity and iteroparity)"
+       "Resource allocation and trade-offs",
+       "r and K selection",
+       "Semelparity and iteroparity"
       ]
      },
      {
-      "name": "Interactions",
+      "name": "Coevolution",
       "topics": [
-       "Co-evolution (e.g. mutualism, arms race, co-speciation)",
-       "Prey-predator interactions (e.g. mimicry, crypsis)",
-       "Host-parasite interactions"
+       "Coevolution: mutualism, arms races and co-speciation",
+       "Mimicry and crypsis",
+       "Host–parasite coevolution"
       ]
      },
      {
       "name": "Population and Quantitative Genetics",
       "topics": [
-       "Origins of genetic variation",
+       "Sources of genetic variation",
        "Mendelian genetics",
-       "Hardy-Weinberg equilibrium",
-       "Drift",
-       "Selection (one-locus two-alleles model)",
-       "Population genetic structure (panmixia, gene flow, FST)",
-       "Polygenic traits",
-       "Gene-environment interactions (phenotypic plasticity)",
-       "Heritability",
+       "Hardy–Weinberg equilibrium",
+       "Genetic drift and effective population size",
+       "Selection at one locus with two alleles",
+       "Gene flow, population structure and FST",
+       "Polygenic traits and heritability",
+       "Phenotypic plasticity and gene–environment interaction",
        "Epistasis and epigenetic inheritance"
       ]
      },
      {
       "name": "Molecular Evolution and Phylogenetics",
       "topics": [
-       "Mutation rates",
-       "Molecular clocks",
-       "Neutral processes",
+       "Mutation rates and molecular clocks",
+       "Neutral theory",
        "Rates of evolution",
-       "Chromosomal and genome evolution (e.g. hybridization, ploidy, introgression)",
-       "Phylogenetic methods (parsimony; maximum likelihood, Bayesian, etc)",
+       "Chromosomal and genome evolution: ploidy, hybridisation and introgression",
+       "Phylogenetic methods: parsimony, likelihood and Bayesian",
        "Phylogeography"
       ]
      },
@@ -4255,9 +4250,8 @@
       "topics": [
        "Species concepts",
        "Speciation and extinction",
-       "Adaptive radiation",
-       "Convergence",
-       "Biogeographic processes",
+       "Adaptive radiation and convergence",
+       "Biogeographic processes: dispersal and vicariance",
        "Continental drift"
       ]
      }
@@ -4269,21 +4263,24 @@
      {
       "name": "Mathematics and Statistics in Ecology",
       "topics": [
-       "Simple functions (linear, quadratic, exponential, logarithmic, etc)",
-       "Concept of derivatives and slope of a function",
-       "Permutations and combinations",
-       "Basic probability (probability of random events; Sequences of events, conditional probability, etc)",
-       "Probability distributions (e.g. binomial, normal, Poisson)",
-       "Descriptive statistics (mean, variance, coefficient of variation, confidence intervals, etc.)"
+       "Functions in ecology: linear, power, exponential and logarithmic",
+       "Derivatives and rates of change",
+       "Combinatorics: counting",
+       "Probability axioms and independence",
+       "Conditional probability and Bayes theorem",
+       "Uniform, normal, exponential, Poisson and binomial distributions",
+       "Mean, median, mode and standard deviation",
+       "Confidence intervals"
       ]
      },
      {
-      "name": "Study design and Statistical methods",
+      "name": "Study Design and Statistical Methods",
       "topics": [
-       "Statistical hypothesis testing",
-       "Concept of p-value",
-       "Type I and Type II error, Statistical tests (e.g. t- test, Chi-square test)",
-       "Correlation, linear regression and ANOVA"
+       "Study design: sampling, replication and controls",
+       "p-values, Type I and Type II errors and power",
+       "Hypothesis tests: z, t and chi-squared",
+       "Correlation and regression",
+       "Analysis of variance (ANOVA)"
       ]
      }
     ]
@@ -4292,63 +4289,62 @@
     "name": "Behavioural Ecology",
     "subjects": [
      {
-      "name": "Classical Ethology and Sensory Ecology",
+      "name": "Ethology and Sensory Ecology",
       "topics": [
-       "Proximate and ultimate explanations for behaviour",
-       "Innate and learnt behavior",
-       "Basic mechanisms (e.g., neuroethology, behavioural endocrinology)",
-       "Modes of communication (chemical, visual, etc)",
-       "Movement (e.g. navigation)"
+       "Proximate and ultimate causes of behaviour",
+       "Innate and learned behaviour",
+       "Neuroethology and behavioural endocrinology",
+       "Animal communication",
+       "Movement, migration and navigation"
       ]
      },
      {
       "name": "Foraging and Reproduction",
       "topics": [
        "Optimal foraging theory",
-       "Space use (e.g. territoriality)",
+       "Territoriality and space use",
        "Mating systems",
-       "Sexual selection and sexual conflict (runaway selection, good-genes, handicap principle, etc)",
+       "Sexual selection and sexual conflict",
        "Parental care"
       ]
      },
      {
       "name": "Social Behaviour",
       "topics": [
-       "Costs and benefits of group-living",
-       "Intraspecific competition (e.g. scramble and contest)",
-       "Kin selection",
-       "Altruism"
+       "Costs and benefits of group living",
+       "Scramble and contest competition",
+       "Kin selection and Hamilton's rule",
+       "Altruism and reciprocity"
       ]
      }
     ]
    },
    {
-    "name": "Applied Ecology & Evolution",
+    "name": "Applied Ecology and Evolution",
     "subjects": [
      {
       "name": "Biodiversity and Conservation",
       "topics": [
-       "Biodiversity-ecosystem function relationships",
+       "Biodiversity and ecosystem function",
        "Ecosystem services",
-       "Conservation (endemism, biodiversity hotspots, protected areas)",
-       "Global conservation initiatives (e.g",
-       "COP, IUCN, CBD, CITES)",
-       "Conservation genetics and methods (genetic diversity, inbreeding depression, DNA fingerprinting and DNA barcoding)"
+       "Endemism, hotspots and protected areas",
+       "Global conservation initiatives: CBD, IUCN and CITES",
+       "Conservation genetics: inbreeding, DNA fingerprinting and barcoding"
       ]
      },
      {
       "name": "Disease Ecology and Evolution",
       "topics": [
-       "Epidemiology",
+       "Epidemiological models: SIR and R₀",
        "Zoonotic diseases",
-       "Antibiotic resistance"
+       "Evolution of antibiotic resistance"
       ]
      },
      {
       "name": "Global Change",
       "topics": [
-       "Causes, consequences, adaptation and mitigation of climate change",
-       "Threats to biodiversity (e.g. pollution, habitat loss and change)",
+       "Climate change: causes, impacts, adaptation and mitigation",
+       "Threats to biodiversity: habitat loss and pollution",
        "Invasive species"
       ]
      }
