@@ -30,6 +30,7 @@ import { EE_BASICS } from "./content/ee-basics";
 import { EE_CONTROL } from "./content/ee-control";
 import { EE_ELECTRONICS } from "./content/ee-electronics";
 import { EE_POWER } from "./content/ee-power";
+import { ES_WATER } from "./content/es-water";
 import { GE_CORE } from "./content/ge-core";
 import { GE_IMAGE } from "./content/ge-image";
 import { GA_QUANT } from "./content/ga-quant";
@@ -99,16 +100,16 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-* and ag-*. Sets stay separate because the files reuse subject names.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG"], subject, topics })),
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-* and es-*. Sets stay separate because the files reuse subject names.
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES"], subject, topics }),
   ),
   ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN"], subject, topics })),
   ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN", "DA"], subject, topics })),
   ...Object.entries({ ...IN_CORE, ...IN_SENSORS }).map(([subject, topics]): ContentSet => ({ branches: ["IN", "CH"], subject, topics })),
-  ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "CH"], subject, topics })),
-  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT", "MN", "NM", "AG"], subject, topics })),
+  ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "CH", "ES"], subject, topics })),
+  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT", "MN", "NM", "AG", "ES"], subject, topics })),
   { branches: ["CH"], subject: "Fluid Mechanics", topics: CE_GEO_WATER["Fluid Mechanics"] },
   ...Object.entries(ME_THERMAL).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
   ...Object.entries({ ...CH_BASICS, ...CH_TRANSFER, ...CH_PLANT }).map(([subject, topics]): ContentSet => ({ branches: ["CH", "AG"], subject, topics })),
@@ -287,6 +288,31 @@ const CONTENT: ContentSet[] = [
     "Food Preservation": pick(ME_THERMAL["Refrigeration and Air-conditioning"], "Vapour and gas refrigeration and heat pump cycles"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["AG"], subject, topics })),
   ...Object.entries({ ...AG_MACHINERY, ...AG_WATER, ...AG_PROCESS }).map(([subject, topics]): ContentSet => ({ branches: ["AG"], subject, topics })),
+  // ES files shared topics under its own subject names.
+  ...Object.entries({
+    Calculus: pick(EC_BASICS["Complex Variables"], "Sequences, series and convergence tests"),
+    "Probability and Statistics": {
+      ...pick(DA_BASICS["Probability and Statistics"], "Probability axioms and independence", "Hypothesis tests: z, t and chi-squared"),
+      ...pick(CS_MATH["Probability and Statistics"], "Conditional probability and Bayes theorem", "Uniform, normal, exponential, Poisson and binomial distributions"),
+    },
+    Hydrology: pick(AG_WATER["Watershed Management"], "Water budgeting, rainwater harvesting and farm ponds"),
+    "Groundwater Resources": {
+      ...pick(AG_WATER["Groundwater Hydrology"], "Groundwater occurrence and exploration"),
+      ...pick(CE_GEO_WATER.Hydrology, "Well hydraulics and aquifers"),
+    },
+    Hydraulics: pick(CE_GEO_WATER.Irrigation, "Canals: lined and unlined"),
+    "Principles of Water Chemistry": pick(CE_INFRA["Water Supply"], "Water quality and standards"),
+    "Kinetics and Reactor Design": {
+      ...pick(CH_BASICS["Process Calculations"], "Material balances without reaction"),
+      ...pick(CH_TRANSFER["Chemical Reaction Engineering"], "Kinetics of homogeneous reactions", "Ideal reactors: batch, CSTR and PFR"),
+    },
+    "Gaseous Pollutants": {
+      ...pick(CH_TRANSFER["Mass Transfer Fundamentals"], "Fick's laws"),
+      ...pick(CH_TRANSFER["Mass Transfer Operations"], "Gas absorption", "Adsorption"),
+    },
+    "Noise Pollution": pick(MN_SAFETY["Surface Environment"], "Noise pollution and control"),
+  }).map(([subject, topics]): ContentSet => ({ branches: ["ES"], subject, topics })),
+  ...Object.entries({ ...ES_WATER }).map(([subject, topics]): ContentSet => ({ branches: ["ES"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */

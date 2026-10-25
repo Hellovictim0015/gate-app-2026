@@ -3769,50 +3769,49 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Determinants and matrices, Systems of linear equations, Eigenvalues and eigenvectors"
+       "Matrix algebra",
+       "Systems of linear equations",
+       "Eigenvalues and eigenvectors"
       ]
      },
      {
       "name": "Calculus",
       "topics": [
-       "Functions",
-       "Limit",
-       "Continuity",
-       "Differentiability",
-       "Local maxima and minima",
-       "Taylor series",
-       "Tests for convergence",
-       "Definite and indefinite integrals",
-       "Application of definite integral to obtain area and volume",
-       "Partial and total derivatives",
-       "Linear and non-linear first order ordinary differential equations (ODE)"
+       "Limits, continuity and differentiability",
+       "Maxima and minima",
+       "Taylor series (one and two variables)",
+       "Sequences, series and convergence tests",
+       "Definite and improper integrals",
+       "Partial and total derivatives"
+      ]
+     },
+     {
+      "name": "Differential Equations",
+      "topics": [
+       "First order equations (linear and nonlinear)"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Approximation, errors, accuracy and precision in numerical methods",
-       "Numerical solutions (roots) of linear and non-linear algebraic equations",
-       "Interpolation and curve fitting - Least square approximation, Newton’s and Lagrange polynomials",
-       "Numerical differentiation and integration - trapezoidal and Simpson’s rule",
-       "Numerical solution of ordinary differential equations - single and multi-step methods"
+       "Solving linear and non-linear algebraic equations",
+       "Interpolation: Newton and Lagrange polynomials",
+       "Numerical differentiation and error analysis",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Descriptive statistics",
-       "Measurement of central tendency",
-       "Dispersion",
-       "Skewness and kurtosis",
-       "Probability concepts",
-       "Conditional probability",
-       "Bayes theorem",
-       "Risk and reliability",
-       "Probability distributions",
-       "Correlation",
-       "Single and multiple regression models",
-       "Hypothesis testing (t-test, F-test, chi-square test)"
+       "Probability axioms and independence",
+       "Conditional probability and Bayes theorem",
+       "Mean, median, mode and standard deviation",
+       "Uniform, normal, exponential, Poisson and binomial distributions",
+       "Correlation and regression",
+       "Hypothesis tests: z, t and chi-squared",
+       "Skewness, kurtosis and multiple regression",
+       "Risk and reliability"
       ]
      }
     ]
@@ -3823,37 +3822,34 @@
      {
       "name": "Fundamentals of Environmental Chemistry",
       "topics": [
-       "Covalent and ionic bonding",
-       "Chemical equations, concentration and activity",
-       "Structure and chemistry of organic molecules",
-       "Chemical equilibria",
-       "Thermodynamics and kinetics of chemical reactions"
+       "Chemical bonding and organic molecules",
+       "Concentration, activity and chemical equilibria",
+       "Thermodynamics and kinetics of environmental reactions"
       ]
      },
      {
       "name": "Principles of Water Chemistry",
       "topics": [
-       "Water quality parameters and their measurement",
-       "Acid-base equilibria",
-       "Buffer solution",
-       "Carbonate equilibrium",
+       "Water quality and standards",
+       "Acid–base equilibria and buffers",
+       "Carbonate system and alkalinity",
        "Solubility of gases in water",
-       "Complexation, precipitation, and redox reactions",
+       "Precipitation, complexation and redox reactions",
        "Inorganic and organic contaminants"
       ]
      },
      {
       "name": "Soil Chemistry",
       "topics": [
-       "Organic matter, nitrogen, phosphorous, potassium, cation exchange capacity, base saturation, and sodium absorption ratio"
+       "Soil organic matter and nutrients",
+       "Cation exchange capacity, base saturation and SAR"
       ]
      },
      {
       "name": "Atmospheric Chemistry",
       "topics": [
-       "Composition of the atmosphere",
-       "Reactivity of trace substances in the atmosphere",
-       "Chemistry of ozone formation"
+       "Atmospheric composition and trace species",
+       "Tropospheric ozone and photochemical smog"
       ]
      }
     ]
@@ -3862,55 +3858,41 @@
     "name": "Environmental Microbiology",
     "subjects": [
      {
-      "name": "Prokaryotic and Eukaryotic Microorganisms",
+      "name": "Microorganisms",
       "topics": [
-       "Characteristics of diverse groups of microorganisms",
-       "Classification of microorganisms",
-       "Microbial diversity",
-       "Role of microorganisms in wastewater treatment, bioremediation and biogeochemical cycling"
+       "Classification and diversity of microorganisms",
+       "Microbes in treatment, bioremediation and biogeochemical cycles"
       ]
      },
      {
       "name": "Cell Chemistry and Cell Biology",
       "topics": [
-       "Structure of proteins, nucleic acid (DNA & RNA), lipids and polysaccharides",
-       "Structure of cell",
-       "Structure and function of cytoplasmic membrane, cell wall, outer membrane, glycocalyx",
-       "Antimicrobial resistance, quorum sensing"
+       "Biomolecules: proteins, nucleic acids, lipids and polysaccharides",
+       "Cell structure, membranes and cell walls",
+       "Antimicrobial resistance and quorum sensing"
       ]
      },
      {
       "name": "Microbial Metabolism",
       "topics": [
-       "Anabolism and catabolism",
-       "Phosphorylation",
-       "Glycolysis",
-       "TCA cycle",
-       "Electron transport chain",
-       "Fermentation",
-       "Anaerobic respiration",
-       "Energy balances",
-       "Enzymes and Enzyme kinetics"
+       "Glycolysis, TCA cycle and electron transport",
+       "Fermentation and anaerobic respiration",
+       "Enzymes and enzyme kinetics"
       ]
      },
      {
       "name": "Growth and Control of Microorganisms",
       "topics": [
-       "Bacterial nutrition and growth",
-       "Specific growth rate and doubling time",
-       "Monod’s model",
-       "Types of culture media",
+       "Microbial growth and Monod kinetics",
        "Batch and continuous culture",
-       "Effects of environmental factors on growth",
-       "Control of microbes using physical and chemical methods"
+       "Control of microorganisms"
       ]
      },
      {
       "name": "Microbiology and Health",
       "topics": [
-       "Pathogens and modes of transmission",
-       "Indicator organisms",
-       "Quantification of coliforms using MPN and membrane filtration techniques"
+       "Pathogens and indicator organisms",
+       "Coliform enumeration: MPN and membrane filtration"
       ]
      }
     ]
@@ -3921,81 +3903,91 @@
      {
       "name": "Global Water Resources",
       "topics": [
-       "Structure, properties and distribution of water",
-       "Threats to water resources",
-       "Water conservation"
+       "Global water distribution, threats and conservation"
       ]
      },
      {
-      "name": "Surface Water Resources",
+      "name": "Hydrology",
       "topics": [
-       "Hydrological cycle and water balance - precipitation, infiltration, evapotranspiration, runoff",
-       "Flow hydrographs",
-       "Unit hydrographs",
-       "Stage-discharge relationship",
+       "Hydrologic cycle and precipitation",
+       "Evaporation and infiltration",
+       "Streamflow measurement",
+       "Unit hydrograph",
        "Reservoir capacity",
-       "Surface water management",
-       "Rain water harvesting and storage"
+       "Water budgeting, rainwater harvesting and farm ponds"
       ]
      },
      {
       "name": "Groundwater Resources",
       "topics": [
-       "Geologic formations as aquifers",
-       "Vadose and saturated zones",
-       "Confined and unconfined aquifers and their parameters - porosity, permeability, transmissivity and storage coefficient",
-       "Darcy’s law and applications",
-       "Steady state well hydraulics"
+       "Groundwater occurrence and exploration",
+       "Well hydraulics and aquifers"
       ]
      },
      {
-      "name": "Environmental Hydraulics",
+      "name": "Fluid Mechanics",
       "topics": [
-       "Concepts of mechanics",
-       "Properties of fluids",
-       "Pressure measurement",
-       "Hydrostatic force on surfaces",
-       "Buoyancy and flotation",
-       "Laminar and turbulent flow",
-       "Flow through pipes",
+       "Fluid properties",
+       "Fluid statics, forces on submerged bodies, stability of floating bodies",
+       "Control-volume analysis of mass, momentum and energy",
+       "Bernoulli's equation",
+       "Viscous flow of incompressible fluids",
+       "Flow through pipes and head losses in pipes, bends and fittings",
        "Pipe networks",
-       "Forces on immersed bodies",
-       "Flow measurement in channels and pipes",
-       "Kinematics of flow",
-       "Continuity, momentum and energy equations",
-       "Channel hydraulics - specific energy, critical flow, hydraulic jump, rapid and gradually varied flow",
-       "Design of lined channels"
+       "Lift and drag on immersed bodies",
+       "Dimensional analysis"
+      ]
+     },
+     {
+      "name": "Hydraulics",
+      "topics": [
+       "Flow measurement in pipes and channels",
+       "Specific energy and critical flow",
+       "Uniform flow",
+       "Hydraulic jump",
+       "Gradually varied flow",
+       "Canals: lined and unlined"
       ]
      }
     ]
    },
    {
-    "name": "Water & Wastewater Treatment and Management",
+    "name": "Water and Wastewater Treatment and Management",
     "subjects": [
      {
-      "name": "Water & Wastewater Treatment and Management",
+      "name": "Water Supply",
       "topics": [
-       "Water and wastewater quality parameters",
-       "Eutrophication and thermal stratification in lakes",
-       "River pollution - Oxygen sag curve",
-       "Water treatment methods — screening, sedimentation with and without coagulation, filtration, desalination, disinfection",
-       "Water distribution and storage",
-       "Point and non-point sources of wastewater",
-       "Population forecasting methods",
-       "Design of sewer and storm water sewers",
-       "Sewer appurtenances",
-       "Preliminary, primary, secondary and tertiary sewage treatment",
-       "Sludge generation, processing and disposal methods",
-       "Sewage farming",
-       "Sources and characteristics of industrial effluents",
-       "Concept of Common Effluent Treatment Plants (CETP)",
-       "Wastewater recycling and zero liquid discharge"
+       "Water quality and standards",
+       "Water demand",
+       "Sedimentation and coagulation",
+       "Filtration and disinfection",
+       "Distribution systems",
+       "Desalination"
       ]
      },
      {
-      "name": "Kinetics and reactor design",
+      "name": "Wastewater Engineering",
       "topics": [
-       "Mass and energy balance, Order and rate of reactions, Batch reactors, Completely mixed flow reactors, Plug flow reactors"
+       "Eutrophication and lake stratification",
+       "River pollution and the oxygen sag curve",
+       "Population forecasting",
+       "Sewerage and wastewater quantity",
+       "BOD and wastewater characteristics",
+       "Primary and secondary treatment",
+       "Activated sludge process",
+       "Sludge treatment and effluent standards",
+       "Sewer and storm-water drain design",
+       "Tertiary treatment and nutrient removal",
+       "Industrial effluents and CETPs",
+       "Wastewater recycling, sewage farming and zero liquid discharge"
+      ]
+     },
+     {
+      "name": "Kinetics and Reactor Design",
+      "topics": [
+       "Material balances without reaction",
+       "Kinetics of homogeneous reactions",
+       "Ideal reactors: batch, CSTR and PFR"
       ]
      }
     ]
@@ -4004,61 +3996,45 @@
     "name": "Air and Noise Pollution",
     "subjects": [
      {
-      "name": "Air and Noise Pollution",
+      "name": "Air Pollution",
       "topics": [
-       "Structure and composition of the atmosphere",
-       "Sources (natural and anthropogenic)",
-       "Atmospheric processes (emission, transformation, transport, removal)",
-       "Indoor air pollution",
-       "Effects on health and environment",
-       "Air pollution: gases and particulate matter",
-       "Air quality standards",
-       "Primary and secondary pollutants",
-       "Criteria pollutants",
-       "Ambient and emission standards",
-       "Air quality indices",
-       "Visibility and radiative effects"
+       "Air pollutants and their sources",
+       "Air pollution control and air quality index",
+       "Atmospheric processes and indoor air pollution",
+       "Air quality standards, health and visibility effects"
       ]
      },
      {
       "name": "Particulate Pollutants",
       "topics": [
-       "Measurement and control methods",
-       "Control of particulate air pollutants using gravitational settling chambers",
-       "Cyclone separators",
-       "Wet scrubbers",
-       "Fabric filters (Baghouse filter)",
-       "Electrostatic precipitators (ESP)"
+       "Settling chambers and cyclones",
+       "Wet scrubbers and fabric filters",
+       "Electrostatic precipitators"
       ]
      },
      {
       "name": "Gaseous Pollutants",
       "topics": [
-       "Measurement and control methods",
-       "Control of gaseous contaminants: absorption, adsorption, condensation and combustion",
-       "Control of sulphur oxides, nitrogen oxides, carbon monoxide, and hydrocarbons",
-       "Diffusion, Fick’s law and interfacial mass transfer",
-       "Vehicular emission control systems, including diesel particulate filters (DPFs), catalytic converters, and fuel standards"
+       "Fick's laws",
+       "Gas absorption",
+       "Adsorption",
+       "Control of SOx, NOx, CO and hydrocarbons",
+       "Vehicular emission control"
       ]
      },
      {
       "name": "Air Quality Management",
       "topics": [
-       "Point, line and area sources",
-       "Inventory",
-       "Meteorology and dispersion",
-       "Atmospheric stability and inversion, mixing height, wind rose diagrams, Gaussian plume dispersion modelling, and topographic influences"
+       "Emission sources and inventories",
+       "Atmospheric stability, inversions and mixing height",
+       "Gaussian plume dispersion modelling"
       ]
      },
      {
       "name": "Noise Pollution",
       "topics": [
-       "Sources",
-       "Health effects",
-       "Standards",
-       "Measurement parameters (sound pressure level, equivalent continuous sound level Leq, day-night level Ldn)",
-       "Frequency analysis",
-       "And control and mitigation methods"
+       "Noise pollution and control",
+       "Noise indices: Leq and Ldn"
       ]
      }
     ]
@@ -4069,39 +4045,28 @@
      {
       "name": "Solid and Hazardous Waste Management",
       "topics": [
-       "Integrated solid waste management",
-       "Waste hierarchy",
-       "Rules and regulations for solid waste management in India"
+       "Integrated solid waste management and Indian rules"
       ]
      },
      {
-      "name": "Municipal solid waste management",
+      "name": "Municipal Solid Wastes",
       "topics": [
-       "Sources",
-       "Generation",
-       "Characteristics",
-       "Collection",
-       "Segregation",
-       "And transportation",
-       "Waste processing and disposal (including reuse options, biological methods, energy recovery processes and landfilling)",
+       "Solid waste characteristics and generation",
+       "Collection and transportation",
+       "Processing, recovery and landfills",
+       "Composting and anaerobic digestion",
        "Waste-to-energy technologies",
-       "Circular economy principles",
-       "Life-cycle energy analysis",
-       "Decentralized renewable systems",
-       "And urban metabolism"
+       "Landfill design and leachate",
+       "Circular economy and life-cycle energy analysis"
       ]
      },
      {
-      "name": "Hazardous waste management",
+      "name": "Hazardous Waste Management",
       "topics": [
-       "Characteristics, generation, fate of materials in the environment, treatment and disposal",
-       "Soil contamination and leaching of contaminants into groundwater",
-       "Management of biomedical waste",
-       "Plastic waste",
-       "Waste from energy sector (solar/wind/batteries etc)",
-       "C&D waste and E-waste: Sources",
-       "Generation and characteristics",
-       "Waste management practices including storage, collection and transfer"
+       "Hazardous waste characteristics, treatment and disposal",
+       "Soil contamination and leaching to groundwater",
+       "Biomedical and plastic waste",
+       "E-waste, C&D waste and energy-sector waste"
       ]
      }
     ]
@@ -4110,12 +4075,13 @@
     "name": "Global and Regional Environmental Issues",
     "subjects": [
      {
-      "name": "Global effects of air pollution",
+      "name": "Global Environmental Issues",
       "topics": [
-       "Greenhouse gases, radiative forcing and global warming potential (GWP), climate change, urban heat islands, acid rain, ozone hole",
-       "Ecology and various ecosystems",
-       "Biodiversity",
-       "Factors influencing increase in population, energy consumption, and environmental degradation"
+       "Greenhouse gases, radiative forcing and GWP",
+       "Climate change and urban heat islands",
+       "Acid rain and ozone depletion",
+       "Ecology, ecosystems and biodiversity",
+       "Population, energy and environmental degradation"
       ]
      }
     ]
@@ -4124,44 +4090,35 @@
     "name": "Environmental Management and Sustainable Development",
     "subjects": [
      {
-      "name": "Environmental Management and Sustainable Development",
+      "name": "Environmental Management",
       "topics": [
-       "Environmental Management Systems",
-       "ISO14000 series",
-       "Environmental Auditing: Environmental Impact Assessment",
+       "Environmental management systems and ISO 14000",
+       "Environmental auditing",
+       "Environmental impact assessment",
        "Life cycle assessment",
        "Human health risk assessment",
-       "Occupational Health and Hygiene, Physical & Chemical Hazards"
+       "Occupational health and hygiene"
       ]
      },
      {
       "name": "Environmental Law and Policy",
       "topics": [
-       "Objectives",
-       "Polluter pays principle, Precautionary principle",
-       "The Water and Air Acts with amendments",
-       "The Environment (Protection) Act (EPA) 1986",
-       "National Green Tribunal Act, 2010",
-       "National Environment Policy",
-       "Principles of International Law and International treaties"
+       "Principles of environmental law",
+       "Indian environmental legislation",
+       "International environmental treaties"
       ]
      },
      {
       "name": "Energy and Environment",
       "topics": [
-       "Energy Sources: Overview of resources and reserves",
-       "Renewable and non-renewable energy sources",
-       "Energy-Environment nexus"
+       "Energy resources and the energy–environment nexus"
       ]
      },
      {
       "name": "Sustainable Development",
       "topics": [
-       "Definition and concepts of sustainable development",
-       "Sustainable development goals",
-       "Hurdles to sustainability",
-       "Environment and economics",
-       "Carbon pricing, emission trading, Environmental, Social, and Governance (ESG) frameworks"
+       "Sustainable development and the SDGs",
+       "Carbon pricing, emission trading and ESG"
       ]
      }
     ]
