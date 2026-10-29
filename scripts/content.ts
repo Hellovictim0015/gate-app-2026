@@ -15,6 +15,7 @@ import { AG_WATER } from "./content/ag-water";
 import { BM_BODY } from "./content/bm-body";
 import { BM_INSTRUMENTATION } from "./content/bm-instrumentation";
 import { BT_BIOLOGY } from "./content/bt-biology";
+import { BT_MOLECULAR } from "./content/bt-molecular";
 import { CE_GEO_WATER } from "./content/ce-geo-water";
 import { CE_INFRA } from "./content/ce-infra";
 import { CE_STRUCTURES } from "./content/ce-structures";
@@ -379,7 +380,7 @@ const CONTENT: ContentSet[] = [
     "Analytical Tools": pick(IN_SENSORS["Instrument Networks and Optical Instrumentation"], "Spectrophotometry and mass spectrometry"),
     "Computational Tools": pick(EY_EVOLUTION["Molecular Evolution and Phylogenetics"], "Phylogenetic methods: parsimony, likelihood and Bayesian"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["BT"], subject, topics })),
-  ...Object.entries({ ...BT_BIOLOGY }).map(([subject, topics]): ContentSet => ({ branches: ["BT"], subject, topics })),
+  ...Object.entries({ ...BT_BIOLOGY, ...BT_MOLECULAR }).map(([subject, topics]): ContentSet => ({ branches: ["BT"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
