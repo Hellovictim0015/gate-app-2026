@@ -106,6 +106,7 @@ import { GG_EARTH } from "./content/gg-earth";
 import { GG_SURFACE } from "./content/gg-surface";
 import { GG_MINERALS } from "./content/gg-minerals";
 import { GG_PETROLOGY } from "./content/gg-petrology";
+import { GG_RESOURCES } from "./content/gg-resources";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -717,7 +718,7 @@ const CONTENT: ContentSet[] = [
       ...pick(ST_INFERENCE["Point Estimation"], "Maximum likelihood estimation and its properties"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["GG"], subject, topics })),
-  ...Object.entries({ ...GG_EARTH, ...GG_SURFACE, ...GG_MINERALS, ...GG_PETROLOGY }).map(([subject, topics]): ContentSet => ({ branches: ["GG"], subject, topics })),
+  ...Object.entries({ ...GG_EARTH, ...GG_SURFACE, ...GG_MINERALS, ...GG_PETROLOGY, ...GG_RESOURCES }).map(([subject, topics]): ContentSet => ({ branches: ["GG"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
