@@ -136,6 +136,7 @@ import { XH_SOCIO_THEORY } from "./content/xh-socio-theory";
 import { XH_SOCIO_CONCEPTS } from "./content/xh-socio-concepts";
 import { XH_SOCIO_INDIA } from "./content/xh-socio-india";
 import { XL_CHEMISTRY } from "./content/xl-chemistry";
+import { XL_BIOCHEM } from "./content/xl-biochem";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -1079,7 +1080,7 @@ const CONTENT: ContentSet[] = [
       ...pick(CH_TRANSFER["Mass Transfer Operations"], "Drying", "Humidification and dehumidification"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XL"], subject, topics })),
-  ...Object.entries({ ...XL_CHEMISTRY }).map(([subject, topics]): ContentSet => ({ branches: ["XL"], subject, topics })),
+  ...Object.entries({ ...XL_CHEMISTRY, ...XL_BIOCHEM }).map(([subject, topics]): ContentSet => ({ branches: ["XL"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
