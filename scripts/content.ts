@@ -134,6 +134,7 @@ import { XH_PSYCH_BASIS } from "./content/xh-psych-basis";
 import { XH_PSYCH_APPLIED } from "./content/xh-psych-applied";
 import { XH_SOCIO_THEORY } from "./content/xh-socio-theory";
 import { XH_SOCIO_CONCEPTS } from "./content/xh-socio-concepts";
+import { XH_SOCIO_INDIA } from "./content/xh-socio-india";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -906,7 +907,7 @@ const CONTENT: ContentSet[] = [
       ...pick(EY_BEHAVIOUR["Study Design and Statistical Methods"], "Analysis of variance (ANOVA)"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
-  ...Object.entries({ ...XH_MICRO, ...XH_MACRO, ...XH_QUANT, ...XH_ENGLISH, ...XH_THEORY, ...XH_GRAMMAR, ...XH_MEANING, ...XH_APPLIED, ...XH_INDIAN_PHILOSOPHY, ...XH_WESTERN_PHILOSOPHY, ...XH_CONTEMPORARY, ...XH_PSYCH_BASIS, ...XH_PSYCH_APPLIED, ...XH_SOCIO_THEORY, ...XH_SOCIO_CONCEPTS }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
+  ...Object.entries({ ...XH_MICRO, ...XH_MACRO, ...XH_QUANT, ...XH_ENGLISH, ...XH_THEORY, ...XH_GRAMMAR, ...XH_MEANING, ...XH_APPLIED, ...XH_INDIAN_PHILOSOPHY, ...XH_WESTERN_PHILOSOPHY, ...XH_CONTEMPORARY, ...XH_PSYCH_BASIS, ...XH_PSYCH_APPLIED, ...XH_SOCIO_THEORY, ...XH_SOCIO_CONCEPTS, ...XH_SOCIO_INDIA }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
