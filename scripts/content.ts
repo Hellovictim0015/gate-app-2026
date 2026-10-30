@@ -98,6 +98,7 @@ import { AR_DESIGN } from "./content/ar-design";
 import { AR_URBAN } from "./content/ar-urban";
 import { AR_HISTORY } from "./content/ar-history";
 import { AR_CONSTRUCTION } from "./content/ar-construction";
+import { AR_SERVICES } from "./content/ar-services";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -630,7 +631,7 @@ const CONTENT: ContentSet[] = [
       ...pick(DA_BASICS["Programming and Data Structures"], "Python programming basics"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["AR"], subject, topics })),
-  ...Object.entries({ ...AR_DESIGN, ...AR_URBAN, ...AR_HISTORY, ...AR_CONSTRUCTION }).map(([subject, topics]): ContentSet => ({ branches: ["AR"], subject, topics })),
+  ...Object.entries({ ...AR_DESIGN, ...AR_URBAN, ...AR_HISTORY, ...AR_CONSTRUCTION, ...AR_SERVICES }).map(([subject, topics]): ContentSet => ({ branches: ["AR"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
