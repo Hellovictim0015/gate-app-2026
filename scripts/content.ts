@@ -90,6 +90,7 @@ import { ME_MATH } from "./content/me-math";
 import { ME_MECHANICS } from "./content/me-mechanics";
 import { ME_THERMAL } from "./content/me-thermal";
 import { ST_FOUNDATIONS } from "./content/st-foundations";
+import { ST_DISTRIBUTIONS } from "./content/st-distributions";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -548,7 +549,7 @@ const CONTENT: ContentSet[] = [
     "Interval Estimation": pick(DA_BASICS["Probability and Statistics"], "Confidence intervals"),
     "Testing of Hypotheses": pick(DA_BASICS["Probability and Statistics"], "Hypothesis tests: z, t and chi-squared"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["ST"], subject, topics })),
-  ...Object.entries({ ...ST_FOUNDATIONS }).map(([subject, topics]): ContentSet => ({ branches: ["ST"], subject, topics })),
+  ...Object.entries({ ...ST_FOUNDATIONS, ...ST_DISTRIBUTIONS }).map(([subject, topics]): ContentSet => ({ branches: ["ST"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
