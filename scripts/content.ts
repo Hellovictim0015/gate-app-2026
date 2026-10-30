@@ -60,6 +60,7 @@ import { PE_RESERVOIR } from "./content/pe-reservoir";
 import { PH_MECHANICS } from "./content/ph-mechanics";
 import { PH_OPTICS } from "./content/ph-optics";
 import { PH_QUANTUM } from "./content/ph-quantum";
+import { PH_SOLIDS } from "./content/ph-solids";
 import { PI_CORE } from "./content/pi-core";
 import { PI_OPS } from "./content/pi-ops";
 import { MN_GEO } from "./content/mn-geo";
@@ -447,7 +448,7 @@ const CONTENT: ContentSet[] = [
       ...pick(EE_ELECTRONICS["Digital Electronics"], "A/D and D/A converters"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["PH"], subject, topics })),
-  ...Object.entries({ ...PH_MECHANICS, ...PH_OPTICS, ...PH_QUANTUM }).map(([subject, topics]): ContentSet => ({ branches: ["PH"], subject, topics })),
+  ...Object.entries({ ...PH_MECHANICS, ...PH_OPTICS, ...PH_QUANTUM, ...PH_SOLIDS }).map(([subject, topics]): ContentSet => ({ branches: ["PH"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
