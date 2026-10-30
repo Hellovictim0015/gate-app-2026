@@ -102,6 +102,7 @@ import { AR_SERVICES } from "./content/ar-services";
 import { AR_PRACTICE } from "./content/ar-practice";
 import { AR_POLICY } from "./content/ar-policy";
 import { AR_PLANNING } from "./content/ar-planning";
+import { GG_EARTH } from "./content/gg-earth";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -713,6 +714,7 @@ const CONTENT: ContentSet[] = [
       ...pick(ST_INFERENCE["Point Estimation"], "Maximum likelihood estimation and its properties"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["GG"], subject, topics })),
+  ...Object.entries({ ...GG_EARTH }).map(([subject, topics]): ContentSet => ({ branches: ["GG"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
