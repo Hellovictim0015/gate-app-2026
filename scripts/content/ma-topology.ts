@@ -89,7 +89,7 @@ export const MA_TOPOLOGY: Record<string, Record<string, TopicContent>> = {
         ["EASY", "The discrete metric induces the", ["discrete topology", "indiscrete topology", "cofinite topology", "standard topology"], "A", "Balls of radius 1/2 are points.", "Examples"],
         ["MEDIUM", "d and min(d, 1) on the same set induce", ["the same topology", "different topologies", "no topology", "the discrete topology"], "A", "Small balls agree.", "Equivalent metrics"],
         ["MEDIUM", "The cofinite topology on an infinite set is", ["not metrisable", "metrisable", "discrete", "compact Hausdorff"], "A", "Not Hausdorff.", "Metrisability"],
-        ["HARD", "Every metric space is", ["normal", "compact", "second countable", "separable"], "A", "Distance functions separate closed sets.", "Separation"],
+        ["HARD", "Among the separation axioms, every metric space satisfies", ["normality (T₄)", "compactness", "second countability", "separability"], "A", "Distance functions separate closed sets.", "Separation"],
         ["HARD", "d(x, y) = |x − y|/(1 + |x − y|) on ℝ gives a topology that is", ["the standard one, with a bounded metric", "discrete", "indiscrete", "finer than standard"], "A", "Same open balls locally.", "Equivalent metrics"],
       ],
     },
