@@ -121,6 +121,7 @@ import { XE_TEXTILE_YARN } from "./content/xe-textile-yarn";
 import { XE_TEXTILE_FABRIC } from "./content/xe-textile-fabric";
 import { XH_MICRO } from "./content/xh-micro";
 import { XH_MACRO } from "./content/xh-macro";
+import { XH_QUANT } from "./content/xh-quant";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -893,7 +894,7 @@ const CONTENT: ContentSet[] = [
       ...pick(EY_BEHAVIOUR["Study Design and Statistical Methods"], "Analysis of variance (ANOVA)"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
-  ...Object.entries({ ...XH_MICRO, ...XH_MACRO }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
+  ...Object.entries({ ...XH_MICRO, ...XH_MACRO, ...XH_QUANT }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
