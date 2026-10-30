@@ -67,6 +67,7 @@ import { MT_MECHANICAL } from "./content/mt-mechanical";
 import { MT_PHYSICAL } from "./content/mt-physical";
 import { MT_PROCESSING } from "./content/mt-processing";
 import { MT_THERMO } from "./content/mt-thermo";
+import { MA_ANALYSIS } from "./content/ma-analysis";
 import { ME_DESIGN } from "./content/me-design";
 import { ME_FLUIDS } from "./content/me-fluids";
 import { ME_INDUSTRIAL } from "./content/me-industrial";
@@ -112,7 +113,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-* and bt-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-* and ma-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics }),
@@ -395,6 +396,7 @@ const CONTENT: ContentSet[] = [
       ...pick(PI_OPS["Operations Research"], "Duality and sensitivity analysis"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["MA"], subject, topics })),
+  ...Object.entries({ ...MA_ANALYSIS }).map(([subject, topics]): ContentSet => ({ branches: ["MA"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
