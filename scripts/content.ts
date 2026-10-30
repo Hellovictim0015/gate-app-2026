@@ -123,6 +123,7 @@ import { XH_MICRO } from "./content/xh-micro";
 import { XH_MACRO } from "./content/xh-macro";
 import { XH_QUANT } from "./content/xh-quant";
 import { XH_ENGLISH } from "./content/xh-english";
+import { XH_THEORY } from "./content/xh-theory";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -895,7 +896,7 @@ const CONTENT: ContentSet[] = [
       ...pick(EY_BEHAVIOUR["Study Design and Statistical Methods"], "Analysis of variance (ANOVA)"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
-  ...Object.entries({ ...XH_MICRO, ...XH_MACRO, ...XH_QUANT, ...XH_ENGLISH }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
+  ...Object.entries({ ...XH_MICRO, ...XH_MACRO, ...XH_QUANT, ...XH_ENGLISH, ...XH_THEORY }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
