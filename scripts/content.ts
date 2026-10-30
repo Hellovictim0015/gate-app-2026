@@ -112,6 +112,7 @@ import { GG_FIELDS } from "./content/gg-fields";
 import { GG_SEISMIC } from "./content/gg-seismic";
 import { XE_CORE } from "./content/xe-core";
 import { XE_POLYMERS } from "./content/xe-polymers";
+import { XE_PROCESSING } from "./content/xe-processing";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -870,7 +871,7 @@ const CONTENT: ContentSet[] = [
       ...pick(AR_SERVICES["Building Services"], "Illumination and lighting design"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XE"], subject, topics })),
-  ...Object.entries({ ...XE_CORE, ...XE_POLYMERS }).map(([subject, topics]): ContentSet => ({ branches: ["XE"], subject, topics })),
+  ...Object.entries({ ...XE_CORE, ...XE_POLYMERS, ...XE_PROCESSING }).map(([subject, topics]): ContentSet => ({ branches: ["XE"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
