@@ -878,6 +878,19 @@ const CONTENT: ContentSet[] = [
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XE"], subject, topics })),
   ...Object.entries({ ...XE_CORE, ...XE_POLYMERS, ...XE_PROCESSING, ...XE_FOOD, ...XE_FOOD_PRODUCTS, ...XE_ATMOSPHERE, ...XE_ENERGY, ...XE_TEXTILE_YARN, ...XE_TEXTILE_FABRIC }).map(([subject, topics]): ContentSet => ({ branches: ["XE"], subject, topics })),
+  // XH: probability, regression, linear programming and ANOVA topics shared with CS, ST, DA, ME and EY.
+  ...Object.entries({
+    "Statistics, Econometrics and Mathematical Economics": {
+      ...pick(CS_MATH["Probability and Statistics"], "Conditional probability and Bayes theorem"),
+      ...pick(ST_DISTRIBUTIONS["Standard Univariate Distributions"], "Normal distribution"),
+      ...pick(DA_BASICS["Probability and Statistics"], "Central limit theorem", "Hypothesis tests: z, t and chi-squared"),
+      ...pick(ST_METHODS["Regression Analysis"], "Simple linear regression", "Gauss–Markov theorem"),
+      ...pick(ME_INDUSTRIAL["Operations Research"], "Linear programming and the simplex method"),
+    },
+    "Research Methods and Statistics": {
+      ...pick(EY_BEHAVIOUR["Study Design and Statistical Methods"], "Analysis of variance (ANOVA)"),
+    },
+  }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
