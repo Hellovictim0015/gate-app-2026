@@ -29,6 +29,7 @@ import { CS_MATH } from "./content/cs-math";
 import { CS_PROGRAMMING } from "./content/cs-programming";
 import { CS_SYSTEMS } from "./content/cs-systems";
 import { CY_DYNAMICS } from "./content/cy-dynamics";
+import { CY_INORGANIC } from "./content/cy-inorganic";
 import { CY_PHYSICAL } from "./content/cy-physical";
 import { DA_BASICS } from "./content/da-basics";
 import { DA_ML } from "./content/da-ml";
@@ -508,7 +509,7 @@ const CONTENT: ContentSet[] = [
     },
     "Experimental Techniques in Organic Chemistry": pick(BT_PROCESS["Upstream and Downstream Processing"], "Chromatography"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["CY"], subject, topics })),
-  ...Object.entries({ ...CY_PHYSICAL, ...CY_DYNAMICS }).map(([subject, topics]): ContentSet => ({ branches: ["CY"], subject, topics })),
+  ...Object.entries({ ...CY_PHYSICAL, ...CY_DYNAMICS, ...CY_INORGANIC }).map(([subject, topics]): ContentSet => ({ branches: ["CY"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
