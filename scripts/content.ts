@@ -449,6 +449,63 @@ const CONTENT: ContentSet[] = [
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["PH"], subject, topics })),
   ...Object.entries({ ...PH_MECHANICS, ...PH_OPTICS, ...PH_QUANTUM, ...PH_SOLIDS }).map(([subject, topics]): ContentSet => ({ branches: ["PH"], subject, topics })),
+  // CY files shared quantum, spectroscopy, thermodynamics, kinetics, solid-state and analytical topics under its own subjects.
+  ...Object.entries({
+    "Quantum Chemistry": pick(
+      PH_QUANTUM["Quantum Mechanics"],
+      "Wave–particle duality and the wavefunction",
+      "Operators and the Hilbert-space formalism",
+      "Uncertainty principle",
+      "Time-independent Schrödinger equation",
+      "Particle in a box (one and three dimensions)",
+      "Step potential and tunnelling",
+      "Harmonic oscillator and degeneracy",
+      "Orbital and spin angular momentum",
+      "Central potentials and the hydrogen atom",
+      "Variational method",
+      "Time-independent perturbation theory",
+    ),
+    Spectroscopy: pick(
+      PH_QUANTUM["Atomic and Molecular Physics"],
+      "Spectra of one- and many-electron atoms",
+      "L–S and j–j coupling",
+      "Electric dipole selection rules",
+      "Rotational and vibrational spectra of diatomic molecules",
+      "Raman spectroscopy",
+      "Electronic spectra and the Franck–Condon principle",
+      "NMR and ESR spectroscopy",
+    ),
+    "Chemical Thermodynamics": {
+      ...pick(ME_THERMAL.Thermodynamics, "Zeroth and first laws", "Second law and entropy", "Thermodynamic relations"),
+      ...pick(MT_THERMO.Thermodynamics, "Free energy functions and criteria of equilibrium"),
+      ...pick(CH_BASICS["Chemical Engineering Thermodynamics"], "Partial molar properties and chemical potential", "Fugacity", "Activity coefficients and excess properties", "Chemical reaction equilibrium"),
+    },
+    "Solutions and Electrochemistry": pick(ES_WATER["Fundamentals of Environmental Chemistry"], "Concentration, activity and chemical equilibria"),
+    "Phase Equilibria": {
+      ...pick(CH_BASICS["Process Calculations"], "Gibbs phase rule and degrees of freedom"),
+      ...pick(MT_THERMO["Solution Thermodynamics"], "Binary phase diagrams and the lever rule"),
+      ...pick(CH_TRANSFER["Mass Transfer Operations"], "Distillation"),
+    },
+    "Statistical Thermodynamics": pick(PH_MECHANICS["Thermodynamics and Statistical Mechanics"], "Microcanonical, canonical and grand canonical ensembles", "Partition function and thermodynamic quantities"),
+    "Kinetics and Reaction Dynamics": pick(CH_TRANSFER["Chemical Reaction Engineering"], "Kinetics of homogeneous reactions", "Theories of reaction rates", "Enzyme and microbial kinetics"),
+    "Surfaces and Interfaces": {
+      ...pick(CH_TRANSFER["Mass Transfer Operations"], "Adsorption"),
+      ...pick(CH_TRANSFER["Chemical Reaction Engineering"], "Heterogeneous catalytic kinetics"),
+    },
+    "Main Group Elements": pick(CH_PLANT["Chemical Technology"], "Fertilizers: ammonia and urea", "Synthesis gas and sulfuric acid"),
+    "Bioinorganic Chemistry": pick(BT_BIOLOGY.Biochemistry, "Biological membranes and transport"),
+    "Solid State Chemistry": {
+      ...pick(PH_SOLIDS["Solid State Physics"], "Crystal lattices and Miller indices"),
+      ...pick(MT_PHYSICAL["Materials Characterisation"], "X-ray diffraction and Bragg's law"),
+      ...pick(EC_BASICS["Semiconductor Physics"], "Energy bands in solids"),
+    },
+    "Instrumental Methods of Analysis": {
+      ...pick(IN_SENSORS["Instrument Networks and Optical Instrumentation"], "Spectrophotometry and mass spectrometry"),
+      ...pick(BT_TOOLS["Analytical Tools"], "Spectroscopy: fluorescence, CD, IR and NMR"),
+      ...pick(PH_QUANTUM["Atomic and Molecular Physics"], "X-ray and Mössbauer spectroscopy"),
+    },
+    "Experimental Techniques in Organic Chemistry": pick(BT_PROCESS["Upstream and Downstream Processing"], "Chromatography"),
+  }).map(([subject, topics]): ContentSet => ({ branches: ["CY"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */

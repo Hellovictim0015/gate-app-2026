@@ -2641,177 +2641,132 @@
     "name": "Physical Chemistry",
     "subjects": [
      {
-      "name": "Structure",
+      "name": "Quantum Chemistry",
       "topics": [
-       "Postulates of quantum mechanics",
-       "Operators",
-       "Commutation relations and expectations values",
-       "The role of the wave function and its absolute squares, time dependent and time independent Schrödinger equations",
-       "Born interpretation",
-       "Dirac bra-ket notation",
-       "Examples of model solvable quantum mechanical systems"
+       "Wave–particle duality and the wavefunction",
+       "Operators and the Hilbert-space formalism",
+       "Uncertainty principle",
+       "Time-independent Schrödinger equation",
+       "Particle in a box (one and three dimensions)",
+       "Step potential and tunnelling",
+       "Harmonic oscillator and degeneracy",
+       "Orbital and spin angular momentum",
+       "Central potentials and the hydrogen atom",
+       "Radial and angular distribution functions",
+       "Multi-electron atoms, Pauli principle and Slater determinants",
+       "Variational method",
+       "Time-independent perturbation theory"
       ]
      },
      {
-      "name": "Particle in a Box",
+      "name": "Chemical Bonding",
       "topics": [
-       "Solutions and interpretations for finite length and infinite potential barrier",
-       "Concept of tunnelling",
-       "Particle in 1D, 2D and 3D-boxes",
-       "Applications"
-      ]
-     },
-     {
-      "name": "Harmonic Oscillator",
-      "topics": [
-       "Exact solutions of wave functions, properties of Hermite polynomials. eigenvalues in one dimension",
-       "Calculation of expectation values for potential and kinetic energy, harmonic and anharmonic potentials"
-      ]
-     },
-     {
-      "name": "Rotational Motion",
-      "topics": [
-       "Angular momentum operators (orbital and spin), spherical harmonics and their properties"
-      ]
-     },
-     {
-      "name": "Hydrogen and Hydrogen-like Atoms",
-      "topics": [
-       "Atomic orbitals",
-       "Radial and angular distribution functions and their probabilities",
-       "Atomic units, Multi-electron atoms: Orbital approximation",
-       "Electron spin",
-       "Pauli exclusion principle",
-       "Slater determinants",
-       "Variational method and secular determinants",
-       "First order non-degenerate perturbation techniques"
-      ]
-     },
-     {
-      "name": "Molecular Structure and Chemical Bonding",
-      "topics": [
-       "Born-Oppenheimer approximation",
-       "Valence bond theory treatment for hydrogen molecule and linear combination of atomic orbitals – molecular orbitals (LCAO-MO) theory",
-       "Concept of hybridization and hybrid orbitals",
-       "Applications of LCAO-MO theory to H2 + , H2",
-       "Molecular orbital theory (MOT) of homo- and heteronuclear diatomic molecules",
-       "Hückel theory, applications to simple molecules, small conjugated π-electron systems"
+       "Born–Oppenheimer approximation and valence bond theory of H₂",
+       "LCAO-MO theory of H₂⁺ and H₂",
+       "Hybridisation",
+       "MO diagrams of homo- and heteronuclear diatomics",
+       "Hückel theory of conjugated π systems"
       ]
      },
      {
       "name": "Group Theory",
       "topics": [
-       "Symmetry elements and symmetry operations",
-       "Basic postulates of groups and group multiplication tables",
-       "Classes, reducible and irreducible representations of symmetry elements",
-       "Classification and labelling of molecular point groups",
-       "Symmetry based selection rules and their application to electronic and vibrational spectroscopy",
-       "Internal coordinates and symmetry labelling of vibrational modes",
-       "Symmetry adapted linear combination of atomic orbitals (LCAO-MO)",
-       "Construction of hybrid orbitals using molecular point group symmetry"
+       "Symmetry elements, operations and point groups",
+       "Group multiplication tables, classes and representations",
+       "Character tables and reduction of representations",
+       "Symmetry of vibrational modes and IR/Raman activity",
+       "SALCs and symmetry-based hybrid orbitals"
       ]
      },
      {
       "name": "Spectroscopy",
       "topics": [
-       "Atomic spectroscopy",
-       "Russell-Saunders coupling",
-       "Term symbols and spectral details",
-       "Origin of selection rules",
-       "Rotational, Vibrational, Electronic and Raman spectroscopy of diatomic and simple polyatomic molecules",
-       "Line broadening and line widths",
-       "Simple properties of Gaussian and Lorentzian line shapes",
-       "Molecular spectroscopy: Absorbance, Beer- Lambert’s law, Einstein’s coefficient, Jablonski diagram",
-       "Relationship of transition moment integral with molar extinction coefficient and oscillator strength",
-       "Basic principles of Nuclear"
+       "Spectra of one- and many-electron atoms",
+       "L–S and j–j coupling",
+       "Electric dipole selection rules",
+       "Rotational and vibrational spectra of diatomic molecules",
+       "Raman spectroscopy",
+       "Electronic spectra and the Franck–Condon principle",
+       "Line broadening and line shapes",
+       "Beer–Lambert law and the Jablonski diagram",
+       "Transition moments, extinction coefficient and oscillator strength",
+       "NMR and ESR spectroscopy"
       ]
      },
      {
-      "name": "Magnetic Resonance",
+      "name": "Chemical Thermodynamics",
       "topics": [
-       "Gyromagnetic ratio",
-       "Chemical shift, nuclear coupling"
-      ]
-     },
-     {
-      "name": "Equilibrium",
-      "topics": [
-       "Laws of thermodynamics",
-       "Standard states",
-       "Thermochemistry",
-       "Thermodynamic functions and their relationships: Gibbs-Helmholtz and Maxwell relations, Gibbs-Duhem equation, Van’t Hoff equation",
-       "Criteria of spontaneity and equilibrium",
-       "Absolute entropy",
-       "Partial molar quantities",
+       "Zeroth and first laws",
+       "Second law and entropy",
+       "Thermodynamic relations",
+       "Thermochemistry and standard states",
+       "Third law and absolute entropy",
+       "Free energy functions and criteria of equilibrium",
+       "Partial molar properties and chemical potential",
        "Thermodynamics of mixing",
-       "Chemical potential",
-       "Fugacity, Activity and Activity coefficient",
-       "Chemical equilibria",
-       "Dependence of equilibrium constant on temperature and pressure"
+       "Fugacity",
+       "Activity coefficients and excess properties",
+       "Chemical reaction equilibrium",
+       "Temperature and pressure dependence of equilibrium constants"
       ]
      },
      {
-      "name": "Solutions",
+      "name": "Solutions and Electrochemistry",
       "topics": [
-       "Ideal and non-ideal solutions, Raoult’s Law and Henry’s Law"
-      ]
-     },
-     {
-      "name": "Electrochemistry",
-      "topics": [
-       "Standard electrode potential and electrochemical cells",
-       "Nernst Equation and its application, relationship between electrode potential and thermodynamic quantities, Potentiometric and conductometric titrations",
-       "Ionic mobility and conductivity",
-       "Kohlrausch’s law, Debye-Hückel limiting law",
-       "Debye-Hückel-Onsager equation"
+       "Ideal and non-ideal solutions: Raoult's and Henry's laws",
+       "Electrochemical cells and standard electrode potentials",
+       "Nernst equation and cell thermodynamics",
+       "Potentiometric and conductometric titrations",
+       "Ionic mobility, conductivity and Kohlrausch's law",
+       "Concentration, activity and chemical equilibria",
+       "Debye–Hückel–Onsager equation"
       ]
      },
      {
       "name": "Phase Equilibria",
       "topics": [
-       "Phase rule",
-       "Clausius- Clapeyron equation",
-       "Phase diagram of one component system: CO2, H2O, S",
-       "Two component systems: liquid-vapor, liquid-liquid and solid-liquid systems",
-       "Fractional distillation",
-       "Azeotropes and Eutectics"
+       "Gibbs phase rule and degrees of freedom",
+       "Clausius–Clapeyron equation",
+       "One-component phase diagrams: H₂O, CO₂ and sulfur",
+       "Two-component liquid–vapour and liquid–liquid systems",
+       "Binary phase diagrams and the lever rule",
+       "Distillation"
       ]
      },
      {
       "name": "Statistical Thermodynamics",
       "topics": [
-       "Micro-canonical, Canonical and Grand canonical ensembles, Boltzmann distribution, Partition functions and thermodynamic properties",
-       "Statistical mechanics of non-interacting systems",
-       "Ideal monoatomic",
-       "Diatomic gases",
-       "Translational",
-       "Rotational",
-       "Vibrational and electronic partition functions"
+       "Microcanonical, canonical and grand canonical ensembles",
+       "Partition function and thermodynamic quantities",
+       "Translational partition function and monatomic gases",
+       "Rotational, vibrational and electronic partition functions"
       ]
      },
      {
       "name": "Kinetics and Reaction Dynamics",
       "topics": [
-       "Elementary, parallel, opposing, and consecutive reactions",
-       "Steady state approximation",
-       "Mechanism of complex reactions",
-       "Unimolecular reactions",
-       "Potential energy surface and classical trajectories, Concept of saddle points, Transition state theory: Eyring equation, thermodynamic aspects",
-       "Kinetics of polymerization",
-       "Catalysis concepts and enzyme catalysis",
+       "Kinetics of homogeneous reactions",
+       "Parallel, opposing and consecutive reactions",
+       "Steady-state approximation and complex mechanisms",
+       "Unimolecular reactions: Lindemann mechanism",
+       "Theories of reaction rates",
+       "Potential energy surfaces and transition state theory",
+       "Kinetics of polymerisation",
+       "Enzyme and microbial kinetics",
        "Kinetic isotope effects",
-       "Fast reaction kinetics: relaxation and flow methods",
-       "Diffusion controlled reactions",
-       "Kinetics of unimolecular and bimolecular photophysical processes, Quantum yield calculation, static and dynamic quenching"
+       "Fast reactions: relaxation and flow methods",
+       "Diffusion-controlled reactions",
+       "Photophysical kinetics, quantum yield and quenching"
       ]
      },
      {
       "name": "Surfaces and Interfaces",
       "topics": [
        "Physisorption and chemisorption",
-       "Langmuir, Freundlich and Brunauer-Emmett-Teller (BET) isotherms",
-       "Surface catalysis: Langmuir-Hinshelwood mechanism",
-       "Surface tension, viscosity, Self-assembly/ physical chemistry of colloids, micelles and macromolecules"
+       "Adsorption",
+       "BET isotherm and surface area",
+       "Heterogeneous catalytic kinetics",
+       "Surface tension, colloids and micelles"
       ]
      }
     ]
@@ -2822,97 +2777,79 @@
      {
       "name": "Main Group Elements",
       "topics": [
-       "Shapes and structures of molecules using VSEPR postulates, Hydrides, halides, oxides, oxoacids, nitrides, sulfides - shapes and reactivity",
-       "Structure and bonding of boranes",
-       "Carboranes",
-       "Silicones",
-       "Silicates",
-       "Boron nitride",
-       "Borazine and phosphazenes: electron counting in polyhedral boranes",
+       "VSEPR and shapes of molecules",
+       "Hydrides, halides, oxides and oxoacids",
+       "Boranes, carboranes and Wade's rules",
+       "Silicones, silicates, boron nitride, borazine and phosphazenes",
        "Isolobal analogy",
        "Allotropes of carbon, phosphorus and sulfur",
-       "Industrial synthesis of compounds of main group elements such as NH3, H2SO4 and HNO3",
-       "Chemistry of noble gases and interhalogen compounds",
-       "Acid-base concepts and principles (Lewis, Brønsted, HSAB and acid-base catalysis)"
+       "Fertilizers: ammonia and urea",
+       "Synthesis gas and sulfuric acid",
+       "Noble gas compounds and interhalogens",
+       "Acid–base concepts: Lewis, Brønsted and HSAB"
       ]
      },
      {
       "name": "Transition Metals",
       "topics": [
-       "Coordination chemistry – structure and isomerism, theories of bonding (VBT, CFT, and MOT)",
-       "Metal-metal multiple bonds",
-       "Energy level diagrams in various crystal fields, CFSE, applications of CFT, Jahn-Teller distortion",
-       "Electronic spectra of transition metal complexes: spectroscopic term symbols",
-       "Selection rules",
-       "Orgel and Tanabe-Sugano diagrams",
-       "Nephelauxetic effect and Racah parameter",
-       "Charge-transfer spectra",
-       "Magnetic properties of transition metal complexes",
-       "Ray-Dutt and Bailar twists, Reaction mechanisms: kinetic and thermodynamic stability, associative, dissociative substitution and redox reactions"
+       "Coordination compounds: structure and isomerism",
+       "Crystal field theory, CFSE and Jahn–Teller distortion",
+       "Ligand field and MO theory of complexes",
+       "Metal–metal multiple bonds",
+       "Term symbols, Orgel and Tanabe–Sugano diagrams",
+       "Nephelauxetic effect and charge-transfer spectra",
+       "Magnetic properties of complexes",
+       "Substitution and redox mechanisms of complexes"
       ]
      },
      {
       "name": "Lanthanides and Actinides",
       "topics": [
-       "Recovery",
-       "Periodic properties, spectral and magnetic properties"
+       "Lanthanide contraction and separation",
+       "Spectral and magnetic properties of f-block ions"
       ]
      },
      {
       "name": "Organometallics",
       "topics": [
-       "18-Electron rule",
-       "Metal-alkyl, metal-carbonyl, metal-olefin and metal-carbene complexes and metallocenes",
+       "18-electron rule",
+       "Metal carbonyls, alkyls, olefins, carbenes and metallocenes",
        "Fluxionality in organometallic complexes",
-       "Types of organometallic reactions",
-       "Homogeneous catalysis – Hydrogenation, hydroformylation, methanol to acetic acid process, olefin metathesis and Wacker oxidation",
-       "Heterogeneous catalysis – Fischer-Tropsch reaction, Ziegler-Natta polymerization"
+       "Oxidative addition, reductive elimination and insertion",
+       "Homogeneous catalysis",
+       "Heterogeneous catalysis: Fischer–Tropsch and Ziegler–Natta"
       ]
      },
      {
       "name": "Bioinorganic Chemistry",
       "topics": [
-       "Ion (Na + and K + ) transport",
-       "Oxygen binding",
-       "Transport and utilization",
-       "Electron transfer reactions",
-       "Nitrogen fixation",
-       "Metalloenzymes containing magnesium",
-       "Molybdenum",
-       "Iron",
-       "Cobalt",
-       "Copper and zinc"
+       "Biological membranes and transport",
+       "Oxygen binding and transport: haemoglobin and myoglobin",
+       "Electron-transfer proteins: cytochromes and iron–sulfur proteins",
+       "Nitrogen fixation and nitrogenase",
+       "Metalloenzymes of Mg, Mo, Fe, Co, Cu and Zn"
       ]
      },
      {
-      "name": "Solids",
+      "name": "Solid State Chemistry",
       "topics": [
-       "Crystal systems and lattices",
-       "Miller planes",
-       "Crystal packing",
-       "Crystal defects",
-       "Bragg’s law",
-       "Ionic crystals",
-       "Structure of AX",
-       "AX2",
-       "ABX3 type compounds",
-       "Spinels",
-       "Band theory",
-       "Metals and semiconductors",
-       "Zeolites and their applications"
+       "Crystal lattices and Miller indices",
+       "X-ray diffraction and Bragg's law",
+       "Close packing and ionic structures: AX, AX₂, ABX₃ and spinels",
+       "Crystal defects and non-stoichiometry",
+       "Energy bands in solids",
+       "Zeolites"
       ]
      },
      {
       "name": "Instrumental Methods of Analysis",
       "topics": [
-       "UV-visible",
-       "Fluorescence and FT-IR spectrophotometry",
-       "NMR and ESR spectroscopy",
-       "Mass spectrometry",
+       "Spectrophotometry and mass spectrometry",
+       "Spectroscopy: fluorescence, CD, IR and NMR",
+       "X-ray and Mössbauer spectroscopy",
        "Atomic absorption spectroscopy",
-       "Mössbauer spectroscopy (Fe and Sn) and X-ray crystallography",
-       "Electroanalytical methods – cyclic voltammetry, ion-selective electrodes",
-       "Thermo-analytical methods: TGA, DTA and DSC"
+       "Cyclic voltammetry and ion-selective electrodes",
+       "Thermal analysis: TGA, DTA and DSC"
       ]
      }
     ]
@@ -2923,118 +2860,101 @@
      {
       "name": "General Concepts",
       "topics": [
-       "Structure dependence on properties such as basicity and acidity",
-       "Role of aromatic stability on physical properties of organic compounds"
+       "Acidity and basicity of organic compounds",
+       "Aromaticity"
       ]
      },
      {
       "name": "Stereochemistry",
       "topics": [
-       "Chirality and symmetry of organic molecules with or without chiral centres and determination of their absolute configurations and optical purity",
-       "Relative stereochemistry in compounds having more than one stereogenic centre",
-       "Homotopic, enantiotopic and diastereotopic atoms, groups and faces",
-       "Conformational analysis of acyclic and cyclic compounds",
-       "Geometrical isomerism and optical isomerism",
-       "Configurational and conformational effects, atropisomerism, and neighbouring group participation on reactivity and selectivity/specificity",
-       "Stereoselective and stereospecific synthesis",
-       "Enantiomeric excess"
+       "Chirality, absolute configuration and optical purity",
+       "Molecules with several stereocentres",
+       "Topicity: homotopic, enantiotopic and diastereotopic groups",
+       "Conformational analysis",
+       "Geometrical isomerism and atropisomerism",
+       "Stereoselective and stereospecific reactions"
       ]
      },
      {
       "name": "Reaction Mechanisms",
       "topics": [
-       "Basic mechanistic concepts and energy profile diagrams - kinetics versus thermodynamic control, Hammond’s postulate and Curtin-Hammett principle",
-       "Methods of determining reaction mechanisms through kinetics, identification of products, intermediates and isotopic labelling",
-       "Solvent effects in substitution and elimination reactions",
-       "Linear free-energy relationship – Hammett and Taft equations"
+       "Energy profiles: kinetic vs thermodynamic control, Hammond and Curtin–Hammett",
+       "Determining mechanisms: kinetics, intermediates and isotopic labelling",
+       "Solvent effects in substitution and elimination",
+       "Hammett and Taft equations"
       ]
      },
      {
       "name": "Types of Reactions",
       "topics": [
-       "Nucleophilic and electrophilic substitution reactions (both aromatic and aliphatic)",
-       "Addition reactions to carbon-carbon and carbon-heteroatom (N and O) multiple bonds",
+       "Nucleophilic substitution: SN1 and SN2",
+       "Aromatic substitution",
+       "Addition to C=C and C=O bonds",
        "Elimination reactions",
-       "Reactive intermediates – carbocation, carbanion, carbenes, nitrenes, arynes and free radicals",
+       "Reactive intermediates",
        "Molecular rearrangements",
-       "Barton decarboxylation and Barton-McCombie reaction, Hunsdiecker reaction"
+       "Radical decarboxylation and deoxygenation: Barton, Barton–McCombie and Hunsdiecker"
       ]
      },
      {
       "name": "Organic Synthesis",
       "topics": [
-       "Synthesis",
-       "Reactions",
-       "Mechanisms and selectivity involving the following classes of compounds – alkenes",
-       "Alkynes",
+       "Alkenes and alkynes",
        "Arenes",
-       "Alcohols",
-       "Phenols",
-       "Aldehydes",
-       "Ketones",
-       "Carboxylic acids",
-       "Esters",
-       "Nitriles",
-       "Halides",
-       "Nitro compounds",
-       "Amines and amides",
-       "Uses of Mg, Li, Cu, B, Zn, P, S, Sn and Si based reagents in organic synthesis",
-       "Carbon-carbon bond formation through coupling reactions – Heck, Suzuki, Stille, Sonogashira, Negishi, Kumada, Hiyama, Tsuji-Trost reactions",
-       "Olefin metathesis, McMurry coupling and Buchwald-Hartwig amination reactions",
-       "Baylis-Hillman, Henry, Ritter, Sakurai, Tebbe olefination, Pauson-Khand and Nazarov cyclization reactions",
-       "Concepts of multistep synthesis – retrosynthetic analysis, strategic disconnections, synthons and synthetic equivalents",
-       "Atom economy and green chemistry, Umpolung reactivity – formyl and acyl anion equivalents",
-       "Selectivity in organic synthesis – chemo-, regio- and stereoselectivity",
-       "Protection and deprotection of functional groups",
-       "Concepts of asymmetric synthesis – resolution (including enzymatic), desymmetrization and use of chiral auxiliaries, organocatalysis",
-       "Carbon-carbon and carbonheteroatom bond forming reactions through enolates (including boron enolates), enamines and silyl enol ethers",
-       "Stereoselective addition to C=O groups (Cram, Prelog and Felkin-Anh models)",
-       "Asymmetric aldol reactions – Evans reaction and proline catalyzed reaction"
+       "Alcohols and phenols",
+       "Aldehydes and ketones",
+       "Carboxylic acids and their derivatives",
+       "Halides, nitro compounds and amines",
+       "Main-group reagents: Mg, Li, Cu, B, Zn, P, S, Sn and Si",
+       "Palladium-catalysed cross-coupling reactions",
+       "Olefin metathesis, McMurry coupling and Buchwald–Hartwig amination",
+       "Named reactions: Baylis–Hillman, Henry, Ritter, Sakurai, Tebbe, Pauson–Khand and Nazarov",
+       "Retrosynthesis, disconnections and synthons",
+       "Atom economy, green chemistry and umpolung",
+       "Chemo-, regio- and stereoselectivity",
+       "Protecting groups",
+       "Asymmetric synthesis and organocatalysis",
+       "Enolates, enamines and silyl enol ethers",
+       "Stereoselective addition to C=O: Cram, Prelog and Felkin–Anh",
+       "Asymmetric aldol reactions"
       ]
      },
      {
       "name": "Oxidation",
       "topics": [
-       "Oxidation of alcohols involving metal and non-metal-based (chromium, manganese, DMSO, and hypervalent iodine) reagents",
-       "Peracid oxidation of alkenes and carbonyls",
-       "Alkenes to diols (manganese and osmium-based reagents)",
-       "Alkenes to carbonyls with bond cleavage (ozonolysis)",
-       "And alkenes to alcohols/carbonyls without bond cleavage (hydroboration-oxidation)",
-       "Asymmetric epoxidations (Sharpless and Jacobsen) and Sharpless asymmetric hydroxylation"
+       "Oxidation of alcohols",
+       "Epoxidation and Baeyer–Villiger oxidation",
+       "Dihydroxylation and ozonolysis",
+       "Hydroboration–oxidation",
+       "Sharpless and Jacobsen asymmetric oxidations"
       ]
      },
      {
       "name": "Reduction",
       "topics": [
-       "Catalytic homogeneous and heterogeneous hydrogenation",
-       "Metal based reductions using Li/Na in liquid ammonia, magnesium, zinc, titanium, and samarium",
-       "Hydride transfer reagents: NaBH4, L-selectride, K-selectride, Luche reduction, LiAlH4 and DIBAL-H"
+       "Catalytic hydrogenation",
+       "Dissolving-metal and low-valent metal reductions",
+       "Hydride reducing agents"
       ]
      },
      {
       "name": "Pericyclic Reactions and Photochemistry",
       "topics": [
-       "Electrocyclic, cycloaddition and sigmatropic reactions",
-       "Diels-Alder reaction, Claisen and Cope rearrangements and their applications in organic synthesis",
-       "FMO method of analysis",
-       "Woodward-Hoffmann rules",
-       "Photochemistry of alkenes, arenes and carbonyl compounds",
-       "Photo-oxidation and photo-reduction",
-       "Di-π-methane rearrangements, Norrish type-I and II reactions",
-       "Paternό-Büchi reaction, Photo-Curtius and Wolff rearrangements",
-       "Barton and Hofmann-Lӧffler-Freytag reactions"
+       "Electrocyclic reactions",
+       "Cycloadditions and the Diels–Alder reaction",
+       "Sigmatropic rearrangements: Claisen and Cope",
+       "FMO analysis and Woodward–Hoffmann rules",
+       "Photochemistry of alkenes, arenes and carbonyls",
+       "Norrish reactions and the di-π-methane rearrangement",
+       "Paternò–Büchi reaction, photo-Curtius and Wolff rearrangements",
+       "Barton nitrite photolysis and Hofmann–Löffler–Freytag reaction"
       ]
      },
      {
       "name": "Heterocyclic Compounds",
       "topics": [
-       "Nomenclature of mono- and bicyclic",
-       "As well as mono- and di-heteroatomic compounds",
-       "Structure",
-       "Preparation",
-       "Properties and reactions of furan",
-       "Pyrrole",
-       "Thiophene",
+       "Nomenclature of heterocycles",
+       "Furan, pyrrole and thiophene",
        "Pyridine",
        "Indole",
        "Quinoline and isoquinoline"
@@ -3043,28 +2963,23 @@
      {
       "name": "Biomolecules",
       "topics": [
-       "Structure",
-       "Properties and reactions of mono- and di-saccharides",
-       "Physicochemical properties of amino acids",
-       "Chemical synthesis of peptides",
-       "Chemical structure determination of peptides and proteins",
-       "Structural features of proteins",
+       "Carbohydrates: mono- and disaccharides",
+       "Amino acids: physicochemical properties",
+       "Peptide synthesis",
+       "Protein sequencing and structure",
        "Nucleic acids",
-       "Lipids",
-       "Steroids",
-       "Terpenoids",
-       "Carotenoids",
-       "And alkaloids"
+       "Lipids and steroids",
+       "Terpenoids and carotenoids",
+       "Alkaloids"
       ]
      },
      {
       "name": "Experimental Techniques in Organic Chemistry",
       "topics": [
-       "Optical rotation (polarimetry)",
-       "Application of various chromatographic techniques such as thin-layer",
-       "Column",
-       "HPLC and GC. Applications of UV-visible",
-       "NMR spectroscopy and Mass spectrometry in the structural determination of organic molecules"
+       "Polarimetry",
+       "Chromatography",
+       "Structure determination by UV, IR and NMR",
+       "Mass spectrometry of organic compounds"
       ]
      }
     ]
