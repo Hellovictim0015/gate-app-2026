@@ -70,6 +70,7 @@ import { MT_THERMO } from "./content/mt-thermo";
 import { MA_ALGEBRA } from "./content/ma-algebra";
 import { MA_ANALYSIS } from "./content/ma-analysis";
 import { MA_EQUATIONS } from "./content/ma-equations";
+import { MA_TOPOLOGY } from "./content/ma-topology";
 import { ME_DESIGN } from "./content/me-design";
 import { ME_FLUIDS } from "./content/me-fluids";
 import { ME_INDUSTRIAL } from "./content/me-industrial";
@@ -398,7 +399,7 @@ const CONTENT: ContentSet[] = [
       ...pick(PI_OPS["Operations Research"], "Duality and sensitivity analysis"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["MA"], subject, topics })),
-  ...Object.entries({ ...MA_ANALYSIS, ...MA_EQUATIONS, ...MA_ALGEBRA }).map(([subject, topics]): ContentSet => ({ branches: ["MA"], subject, topics })),
+  ...Object.entries({ ...MA_ANALYSIS, ...MA_EQUATIONS, ...MA_ALGEBRA, ...MA_TOPOLOGY }).map(([subject, topics]): ContentSet => ({ branches: ["MA"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
