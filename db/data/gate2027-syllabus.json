@@ -8512,25 +8512,29 @@
      {
       "name": "Reading Comprehension",
       "topics": [
-       "Ability to understand complex language material in short paragraphs and answer questions regarding them"
+       "Main idea, inference and author's tone",
+       "Vocabulary in context and passage summary"
       ]
      },
      {
       "name": "Expression",
       "topics": [
-       "Questions on stylistic and rhetorical aspects of a short passage including corrections or modifications of particular sentences"
+       "Sentence correction and stylistic improvement",
+       "Rhetorical devices, coherence and paragraph order"
       ]
      },
      {
       "name": "Analytical Reasoning",
       "topics": [
-       "Ability to understand relationship in statements or short passages and being able to draw reasonable conclusions/inferences from them"
+       "Statements, assumptions and conclusions",
+       "Relational and arrangement puzzles"
       ]
      },
      {
       "name": "Logical Reasoning",
       "topics": [
-       "Thinking critically to evaluate or to predict an argument, identify the main and supporting arguments, predict outcomes etc"
+       "Argument structure: premises, conclusions and flaws",
+       "Strengthening, weakening and predicting outcomes"
       ]
      }
     ]
@@ -8541,621 +8545,124 @@
      {
       "name": "Microeconomics",
       "topics": [
-       [
-        "Cardinal Approach and Ordinal Approach",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Consumer Preferences",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Nature of the utility function",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Marshallian and Hicksian demand functions",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Duality Theorem",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Slutsky equation and Comparative Statics",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Homogeneous and Homothetic Utility Functions",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Euler’s Theorem",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "The Theory of Revealed Preference: Weak Axiom of Revealed Preference and Strong Axiom of Revealed Preference",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Theory of Production and Costs: Short-run and Long-run Analysis",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Existence",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Uniqueness and Stability of Market Equilibrium: Walrasian and Marshallian Stability Analysis",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "The Cobweb Model, Decision making under uncertainty and risk",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Asymmetric",
-        "Theory of Consumer Behaviour"
-       ],
-       [
-        "Adverse Selection and Moral Hazard",
-        "Information"
-       ],
-       [
-        "Theory of Agency costs",
-        "Information"
-       ],
-       [
-        "The Theory of Search, Non",
-        "Information"
-       ],
-       [
-        "Constant sum game",
-        "Cooperative games"
-       ],
-       [
-        "Mixed Strategy & Pure Strategy",
-        "Cooperative games"
-       ],
-       [
-        "Bayesian Nash Equilibrium",
-        "Cooperative games"
-       ],
-       [
-        "SPNE",
-        "Cooperative games"
-       ],
-       [
-        "Perfect Bayesian Equilibria",
-        "Cooperative games"
-       ],
-       [
-        "Theory of Firm: Market Structures — Competitive and Non-competitive equilibria and their efficiency properties",
-        "Cooperative games"
-       ],
-       [
-        "Structure-Conduct-Performance Paradigm, Factor Pricing: Marginal productivity Theory of Distribution in Perfectly Competitive markets",
-        "Cooperative games"
-       ],
-       [
-        "Theory of Employment in Imperfectly Competitive Markets — Monopolistic Exploitation, General Equilibrium Analysis",
-        "Cooperative games"
-       ],
-       [
-        "Welfare Economics: Fundamental Theorems, Social Welfare Function",
-        "Cooperative games"
-       ],
-       [
-        "Efficiency Criteria: Pareto-Optimality",
-        "Cooperative games"
-       ]
+       "Preferences, utility and indifference curves",
+       "Marshallian and Hicksian demand, duality and the Slutsky equation",
+       "Revealed preference: WARP and SARP",
+       "Production functions, returns to scale and Euler's theorem",
+       "Cost functions in the short run and long run",
+       "Market equilibrium: existence, uniqueness, stability and the cobweb model",
+       "Choice under uncertainty and risk",
+       "Asymmetric information: adverse selection, moral hazard, agency and search",
+       "Game theory: pure and mixed strategies and Nash equilibrium",
+       "Dynamic and incomplete-information games: SPNE and Bayesian equilibria",
+       "Market structures: perfect competition and monopoly",
+       "Imperfect competition: monopolistic competition and oligopoly",
+       "Structure–conduct–performance and marginal productivity theory of distribution",
+       "Factor markets under imperfect competition and monopolistic exploitation",
+       "General equilibrium and welfare economics"
       ]
      },
      {
       "name": "Macroeconomics",
       "topics": [
-       [
-        "Closed Economy Concepts and Measurement and Open Economy Issues",
-        "National Income Accounting"
-       ],
-       [
-        "Classical & Keynesian Framework",
-        "Determination of output and employment"
-       ],
-       [
-        "Theories of Consumption: Absolute Income Hypothesis",
-        "Determination of output and employment"
-       ],
-       [
-        "Relative Income Hypothesis",
-        "Determination of output and employment"
-       ],
-       [
-        "Life Cycle Hypothesis",
-        "Determination of output and employment"
-       ],
-       [
-        "Permanent Income Hypothesis and Robert Hall’s Random Walk Model",
-        "Determination of output and employment"
-       ],
-       [
-        "Investment Function Specifications - Dale Jorgenson’s Neoclassical Theory of Capital Accumulation and Tobin’s",
-        "Determination of output and employment"
-       ],
-       [
-        "Keynesian Stabilization Policies",
-        "Determination of output and employment"
-       ],
-       [
-        "(Autonomous) Multipliers and Investment Accelerator",
-        "Determination of output and employment"
-       ],
-       [
-        "Demand and Supply of Money",
-        "Determination of output and employment"
-       ],
-       [
-        "Components of Money Supply",
-        "Determination of output and employment"
-       ],
-       [
-        "Liquidity Preference and Liquidity Trap",
-        "Determination of output and employment"
-       ],
-       [
-        "Money Multiplier",
-        "Determination of output and employment"
-       ],
-       [
-        "Interest Rate determination",
-        "Determination of output and employment"
-       ],
-       [
-        "Central Banking",
-        "Determination of output and employment"
-       ],
-       [
-        "Objectives",
-        "Determination of output and employment"
-       ],
-       [
-        "Instruments (Direct and Indirect) of Monetary Policy",
-        "Determination of output and employment"
-       ],
-       [
-        "Prudential Regulation",
-        "Determination of output and employment"
-       ],
-       [
-        "Quantitative Easing (Unconventional Monetary Policy)",
-        "Determination of output and employment"
-       ],
-       [
-        "Commercial Banking",
-        "Determination of output and employment"
-       ],
-       [
-        "Non-Banking Financial Institutions",
-        "Determination of output and employment"
-       ],
-       [
-        "Capital Market and its Regulation",
-        "Determination of output and employment"
-       ],
-       [
-        "Theories of Inflation and Expectations Augmented Phillips Curve",
-        "Determination of output and employment"
-       ],
-       [
-        "Real Business Cycles",
-        "Determination of output and employment"
-       ],
-       [
-        "Adaptive Expectations Hypothesis",
-        "Determination of output and employment"
-       ],
-       [
-        "Rational Expectation Hypothesis and its critique",
-        "Determination of output and employment"
-       ],
-       [
-        "Closed Economy IS – LM Model and Mundell Fleming Model: Monetary and Fiscal Policy Efficacy",
-        "Determination of output and employment"
-       ],
-       [
-        "The Impossible Trinity",
-        "Determination of output and employment"
-       ]
+       "National income accounting",
+       "Classical and Keynesian theories of output and employment",
+       "Theories of consumption",
+       "Theories of investment: accelerator, Jorgenson and Tobin's q",
+       "Multipliers and Keynesian stabilisation policy",
+       "Demand for money, liquidity preference and the liquidity trap",
+       "Money supply and the money multiplier",
+       "Interest rate determination",
+       "Central banking and monetary policy instruments",
+       "Commercial banks, NBFIs and capital market regulation",
+       "Inflation and the expectations-augmented Phillips curve",
+       "Adaptive and rational expectations",
+       "Real business cycles",
+       "IS–LM model and policy efficacy",
+       "Mundell–Fleming model and the impossible trinity"
       ]
      },
      {
       "name": "Statistics, Econometrics and Mathematical Economics",
       "topics": [
-       [
-        "Probability Theory: Concepts of probability",
-        "Basic Statistics"
-       ],
-       [
-        "Probability Distributions [Discrete and Continuous]",
-        "Basic Statistics"
-       ],
-       [
-        "Central Limit Theorem",
-        "Basic Statistics"
-       ],
-       [
-        "Index Numbers and Construction of Price Indices",
-        "Basic Statistics"
-       ],
-       [
-        "Sampling Methods & Sampling Distribution",
-        "Basic Statistics"
-       ],
-       [
-        "Estimation and Hypothesis Testing",
-        "Basic Statistics"
-       ],
-       [
-        "Econometrics: Simple Linear Regression Models",
-        "Basic Statistics"
-       ],
-       [
-        "The Gauss Markov Theorem",
-        "Basic Statistics"
-       ],
-       [
-        "Regression with multiple variables",
-        "Basic Statistics"
-       ],
-       [
-        "Heteroscedasticity",
-        "Basic Statistics"
-       ],
-       [
-        "Multicollinearity and Autocorrelation",
-        "Basic Statistics"
-       ],
-       [
-        "Dummy variable regression",
-        "Basic Statistics"
-       ],
-       [
-        "Simultaneous Equation Models – recursive and non-recursive",
-        "Basic Statistics"
-       ],
-       [
-        "Identification Problem",
-        "Basic Statistics"
-       ],
-       [
-        "Time Series Analysis: Dynamic Models",
-        "Basic Statistics"
-       ],
-       [
-        "Models of Non-Stationarity",
-        "Basic Statistics"
-       ],
-       [
-        "Spurious Regression",
-        "Basic Statistics"
-       ],
-       [
-        "Univariate Time Series Analysis – AR",
-        "Basic Statistics"
-       ],
-       [
-        "ARMA",
-        "Basic Statistics"
-       ],
-       [
-        "Multivariate Time Series Analysis – cointegration",
-        "Basic Statistics"
-       ],
-       [
-        "Error-correction",
-        "Basic Statistics"
-       ],
-       [
-        "Causality and VAR",
-        "Basic Statistics"
-       ],
-       [
-        "Mathematical Economics: Differential Calculus and its Applications",
-        "Basic Statistics"
-       ],
-       [
-        "Linear Algebra – Matrices",
-        "Basic Statistics"
-       ],
-       [
-        "Applications of Cramer’s Rule",
-        "Basic Statistics"
-       ],
-       [
-        "Static Optimization Problems and Applications",
-        "Basic Statistics"
-       ],
-       [
-        "Input-Output Model",
-        "Basic Statistics"
-       ],
-       [
-        "Linear Programming",
-        "Basic Statistics"
-       ],
-       [
-        "Difference equations and Differential equations with applications",
-        "Basic Statistics"
-       ]
+       "Conditional probability and Bayes theorem",
+       "Normal distribution",
+       "Central limit theorem",
+       "Index numbers and price indices",
+       "Sampling methods and sampling distributions",
+       "Hypothesis tests: z, t and chi-squared",
+       "Simple linear regression",
+       "Gauss–Markov theorem",
+       "Multiple regression and dummy variables",
+       "Heteroscedasticity",
+       "Multicollinearity and autocorrelation",
+       "Simultaneous equation models and identification",
+       "Stationarity, unit roots and spurious regression",
+       "AR, MA and ARMA models",
+       "Cointegration, error correction, causality and VAR",
+       "Differential calculus in economics",
+       "Matrices and Cramer's rule in economic models",
+       "Static optimisation in economics",
+       "Leontief input–output model",
+       "Linear programming and the simplex method",
+       "Difference and differential equations in economics"
       ]
      },
      {
       "name": "International Economics",
       "topics": [
-       "Theories of International Trade",
-       "International Trade under Imperfect Competition",
-       "Gains from Trade",
-       "Terms of Trade",
-       "Trade Multiplier",
-       "Tariff and Non-Tariff barriers to trade",
-       "Dumping and Anti-Dumping Policies, GATT, WTO and Regional Trade Blocks",
-       "Trade Policy Issues",
-       "Balance of Payments: Composition",
-       "Equilibrium and Disequilibrium and Adjustment Mechanisms",
-       "Foreign Exchange Market and Arbitrage",
-       "Exchange rate determination",
-       "IMF & World Bank"
+       "Classical and Heckscher–Ohlin theories of trade",
+       "Trade under imperfect competition and gains from trade",
+       "Terms of trade and the trade multiplier",
+       "Tariffs and non-tariff barriers",
+       "Dumping, GATT, WTO and regional trade blocs",
+       "Balance of payments and adjustment mechanisms",
+       "Foreign exchange market and exchange rate determination",
+       "IMF and the World Bank"
       ]
      },
      {
       "name": "Public Economics",
       "topics": [
-       [
-        "Asymmetric Information, Public Goods, Externality, Regulation of",
-        "Market Failure and Remedial Measures"
-       ],
-       [
-        "Tax & Non-Tax Revenue",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Direct & Indirect Taxes",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Progressive and non-Progressive Taxation",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Incidence and Effects of Taxation",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Public expenditure",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Public Debt and its management",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Public Budget and Budget Multiplier",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Tax Incidence",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Fiscal Policy and its implications",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Environment as a Public Good",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Market Failure and Coase Theorem",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ],
-       [
-        "Cost-Benefit Analysis",
-        "Market – Collusion and Consumers’ Welfare, Public Revenue"
-       ]
+       "Market failure: public goods, externalities and asymmetric information",
+       "Coase theorem and the environment as a public good",
+       "Public revenue and principles of taxation",
+       "Incidence and effects of taxation",
+       "Public expenditure and public debt",
+       "Budget, budget multiplier and fiscal policy",
+       "Cost–benefit analysis"
       ]
      },
      {
       "name": "Development Economics",
       "topics": [
-       [
-        "Adam Smith",
-        "Theories of Economic Development"
-       ],
-       [
-        "David Ricardo",
-        "Theories of Economic Development"
-       ],
-       [
-        "Karl Marx",
-        "Theories of Economic Development"
-       ],
-       [
-        "J. Schumpeter",
-        "Theories of Economic Development"
-       ],
-       [
-        "W. Rostow",
-        "Theories of Economic Development"
-       ],
-       [
-        "Balanced & Unbalanced Growth",
-        "Theories of Economic Development"
-       ],
-       [
-        "Big Push Approach",
-        "Theories of Economic Development"
-       ],
-       [
-        "Indicators of Economic Development: HDI",
-        "Theories of Economic Development"
-       ],
-       [
-        "SDGs",
-        "Theories of Economic Development"
-       ],
-       [
-        "MDGs",
-        "Theories of Economic Development"
-       ],
-       [
-        "Poverty and Inequalities – Concepts and Measurement Issues",
-        "Theories of Economic Development"
-       ],
-       [
-        "Social Sector Development: Health",
-        "Theories of Economic Development"
-       ],
-       [
-        "Education",
-        "Theories of Economic Development"
-       ],
-       [
-        "Gender",
-        "Theories of Economic Development"
-       ],
-       [
-        "Fertility",
-        "Theories of Economic Development"
-       ],
-       [
-        "Morbidity",
-        "Theories of Economic Development"
-       ],
-       [
-        "Mortality",
-        "Theories of Economic Development"
-       ],
-       [
-        "Migration",
-        "Theories of Economic Development"
-       ],
-       [
-        "Child Labor",
-        "Theories of Economic Development"
-       ],
-       [
-        "Age Structure",
-        "Theories of Economic Development"
-       ],
-       [
-        "Demographic Dividend",
-        "Theories of Economic Development"
-       ],
-       [
-        "Models of",
-        "Theories of Economic Development"
-       ],
-       [
-        "Harrod-Domar, Solow, Ramsey, Technical progress – Disembodied & Embodied, Endogenous Growth Models",
-        "Economic Growth"
-       ]
+       "Classical theories of development: Smith, Ricardo and Marx",
+       "Schumpeter and Rostow",
+       "Balanced and unbalanced growth and the big push",
+       "Indicators of development: HDI, MDGs and SDGs",
+       "Poverty and inequality: concepts and measurement",
+       "Social sector development: health, education and gender",
+       "Population, demographic transition and demographic dividend",
+       "Migration and child labour",
+       "Growth models: Harrod–Domar, Solow and Ramsey",
+       "Technical progress and endogenous growth"
       ]
      },
      {
       "name": "Indian Economy",
       "topics": [
-       [
-        "Pattern and Structure",
-        "Economic Growth in India"
-       ],
-       [
-        "Agriculture",
-        "Economic Growth in India"
-       ],
-       [
-        "Industry & Services Sector: Pattern & Structure of Growth",
-        "Economic Growth in India"
-       ],
-       [
-        "Major Challenges",
-        "Economic Growth in India"
-       ],
-       [
-        "Policy Responses",
-        "Economic Growth in India"
-       ],
-       [
-        "Rural & Urban Development – Issues",
-        "Economic Growth in India"
-       ],
-       [
-        "Challenges & Policy Responses",
-        "Economic Growth in India"
-       ],
-       [
-        "Flow of Foreign Capital",
-        "Economic Growth in India"
-       ],
-       [
-        "Trade Policies",
-        "Economic Growth in India"
-       ],
-       [
-        "Infrastructure Development: Physical and Social",
-        "Economic Growth in India"
-       ],
-       [
-        "Public-Private Partnerships",
-        "Economic Growth in India"
-       ],
-       [
-        "Reforms in Land",
-        "Economic Growth in India"
-       ],
-       [
-        "Labour and Capital Markets",
-        "Economic Growth in India"
-       ],
-       [
-        "Poverty",
-        "Economic Growth in India"
-       ],
-       [
-        "Inequality & Unemployment",
-        "Economic Growth in India"
-       ],
-       [
-        "Functioning of Monetary Policy in India",
-        "Economic Growth in India"
-       ],
-       [
-        "Fiscal Policy in the Indian context: Structure of Receipts and Expenditure",
-        "Economic Growth in India"
-       ],
-       [
-        "Tax reforms-Goods and Services Tax",
-        "Economic Growth in India"
-       ],
-       [
-        "Issues of Growth and Equity",
-        "Economic Growth in India"
-       ],
-       [
-        "Fiscal Federalism",
-        "Economic Growth in India"
-       ],
-       [
-        "Centre-State Financial Relations and Finance Commissions of India",
-        "Economic Growth in India"
-       ],
-       [
-        "Sustainability of Deficits and Debt, The Fiscal Responsibility and Budget Management Act 2003, Demonetization and aftermath",
-        "Economic Growth in India"
-       ],
-       [
-        "India’s balance of payments, Composition of India’s Trade, Competitiveness of India’s exports, India’s exchange rate policy",
-        "Economic Growth in India"
-       ]
+       "Pattern and structure of growth in India",
+       "Indian agriculture: challenges and policy responses",
+       "Industry and services in India",
+       "Rural and urban development and land reforms",
+       "Infrastructure and public–private partnerships",
+       "Foreign capital and trade policy in India",
+       "Labour and capital markets in India",
+       "Poverty, inequality and unemployment in India",
+       "Monetary policy in India",
+       "Fiscal policy, GST and fiscal federalism in India",
+       "Deficits, debt, the FRBM Act and demonetisation",
+       "India's balance of payments, trade and exchange rate policy"
       ]
      }
     ]
@@ -9166,96 +8673,71 @@
      {
       "name": "Literary Forms, Genres, and Modes of Expression",
       "topics": [
-       "Poetry, drama, fiction (novels, short stories, graphic narratives), creative non-fiction, and nonfiction prose from the Medieval period to the present",
-       [
-        "History, evolution and importance of categorisation to understand different kinds of writing",
-        "Literary Genres and Subgenres"
-       ],
-       [
-        "Aesthetic and rhetorical strategies, including narrative and poetic techniques, and figures of speech",
-        "Literary Genres and Subgenres"
-       ]
+       "Poetry: forms and kinds",
+       "Drama: forms and kinds",
+       "Fiction: novel, short story and graphic narrative",
+       "Non-fiction prose and creative non-fiction",
+       "Genre theory and the categorisation of writing",
+       "Figures of speech",
+       "Narrative and poetic techniques"
       ]
      },
      {
       "name": "History of English Literature and Literary Studies",
       "topics": [
-       [
-        "Chaucer to Contemporary English Literature",
-        "English Literary Traditions across Time"
-       ],
-       [
-        "Anglophone literatures (British, American, Canadian and other Postcolonial literatures)",
-        "Global Perspectives on Literary Studies"
-       ],
-       [
-        "Intersections of literature with political, social, and intellectual movements",
-        "Global Perspectives on Literary Studies"
-       ],
-       [
-        "Literary Studies in relation to Sociology, Psychology, Philosophy, Environment and other allied disciplines",
-        "Global Perspectives on Literary Studies"
-       ]
+       "Old and Middle English literature and Chaucer",
+       "Renaissance and Elizabethan literature",
+       "Seventeenth-century literature",
+       "Restoration and eighteenth-century literature",
+       "Romantic literature",
+       "Victorian literature",
+       "Modernist literature",
+       "Post-war and contemporary British literature",
+       "American literature",
+       "Canadian, Australian, African and Caribbean literatures",
+       "Indian writing in English",
+       "Literature and political, social and intellectual movements",
+       "Literature and allied disciplines"
       ]
      },
      {
       "name": "Comparative and World Literatures in English Translation",
       "topics": [
-       "Literatures in English translation, particularly from India and the Global South",
-       "Cross-cultural Exchanges and their impact on literary traditions",
-       [
-        "Intertextuality, adaptation, interconnectedness and cosmopolitanism",
-        "Theoretical Frameworks for Comparative Literature"
-       ],
-       [
-        "Multilingualism, Translation Studies, and the politics of language in literary production",
-        "Theoretical Frameworks for Comparative Literature"
-       ]
+       "Indian literatures in English translation",
+       "Literatures of the Global South and cross-cultural exchange",
+       "Comparative literature: intertextuality, adaptation and cosmopolitanism",
+       "Translation studies, multilingualism and the politics of language"
       ]
      },
      {
       "name": "Critical Theories and Intellectual Traditions",
       "topics": [
-       "Theoretical Paradigms",
-       "Socio-Cultural Movements shaping Literary Studies: Structuralism",
-       "Marxism",
-       "Feminism",
-       "Existentialism",
-       "Poststructuralism",
-       "Modernism",
-       "Postmodernism",
-       "New Historicism",
+       "Classical and humanist criticism: Plato to Arnold",
+       "New Criticism and formalism",
+       "Structuralism and semiotics",
+       "Marxist literary theory",
+       "Feminist literary theory and gender studies",
+       "Psychoanalytic criticism",
+       "Existentialism and literature",
+       "Poststructuralism and deconstruction",
+       "Modernism and postmodernism as theory",
+       "New Historicism and cultural materialism",
        "Postcolonialism",
-       "Posthumanism",
-       "Etc",
-       [
-        "Cultural Studies",
-        "Interdisciplinary fields"
-       ],
-       [
-        "Film and Media studies, Memory and Trauma studies, Dalit and Subaltern Studies, Environmental, Medical and Digital humanities, etc",
-        "Interdisciplinary fields"
-       ],
-       [
-        "Classical poetics (Rasa, Dhvani, Vakrokti, Alamkara, Riti, Aucitya) and other indigenous frameworks for literary interpretation",
-        "Indian Literary and Aesthetic Traditions"
-       ]
+       "Posthumanism and ecocriticism",
+       "Cultural studies",
+       "Film, media, memory and trauma studies",
+       "Dalit and subaltern studies",
+       "Medical and digital humanities",
+       "Indian poetics: rasa, dhvani, vakrokti, alamkara, riti and aucitya"
       ]
      },
      {
       "name": "Contemporary Literary Cultures and Research Methodologies",
       "topics": [
-       "Major literary awards and prizes",
-       "Literary festivals",
+       "Literary awards, prizes and festivals",
        "Literary associations and networks",
-       [
-        "Archival research, ethnographic methods, textual analysis, discourse analysis, AI-assisted and multimodal approaches",
-        "Research in literary studies"
-       ],
-       [
-        "Structuring research arguments, academic integrity, plagiarism checking, citation ethics, and engagement with scholarly discourse",
-        "Research in literary studies"
-       ]
+       "Research methods in literary studies",
+       "Research arguments, citation and academic integrity"
       ]
      }
     ]
@@ -9266,444 +8748,133 @@
      {
       "name": "Language and Linguistics (Fundamental Concepts)",
       "topics": [
-       "This section covers the fundamental concepts of what language is and how linguists study it",
-       "What is Language? Understanding language in its spoken, written, and signed forms",
-       "Difference between description and prescription",
-       [
-        "Exploring the connection between language and a community’s cultural heritage",
-        "Language and Culture"
-       ],
-       [
-        "Social/personal identities",
-        "Language and Culture"
-       ],
-       [
-        "Linguistic determinism/relativity",
-        "Language and Culture"
-       ],
-       [
-        "Treating language as an object of scientific study, looking at its basic units and unique properties (design features)",
-        "The Science of Language"
-       ],
-       [
-        "Levels of adequacy of grammars",
-        "The Science of Language"
-       ],
-       [
-        "Principles of creativity and productivity",
-        "The Science of Language"
-       ],
-       [
-        "Knowledge vs",
-        "The Science of Language"
-       ],
-       [
-        "Use: Difference between a speaker’s subconscious knowledge of grammar (competence) and their actual use of language in real-world situations (performance)",
-        "The Science of Language"
-       ],
-       [
-        "Major schools of thought in linguistics (European, American traditions, as well as the Indian Grammatical Tradition)",
-        "History of Linguistics"
-       ]
+       "What is language: spoken, written and signed",
+       "Description versus prescription",
+       "Language, culture and identity",
+       "Linguistic relativity and determinism",
+       "Design features of language",
+       "Levels of adequacy of grammars",
+       "Creativity and productivity",
+       "Competence and performance",
+       "Schools of linguistics: European, American and Indian traditions"
       ]
      },
      {
-      "name": "Levels of Grammatical Analysis (The primary components of grammar)",
+      "name": "Phonetics and Phonology",
       "topics": [
-       "A. Phonetics and Phonology (Sounds)",
-       [
-        "Producing sounds using the vocal tract",
-        "Speech Production and Perception"
-       ],
-       [
-        "Articulation",
-        "Speech Production and Perception"
-       ],
-       [
-        "Phonation",
-        "Speech Production and Perception"
-       ],
-       [
-        "Acoustic properties of sounds",
-        "Speech Production and Perception"
-       ],
-       [
-        "Perceptual cues",
-        "Speech Production and Perception"
-       ],
-       [
-        "Auditory system",
-        "Speech Production and Perception"
-       ],
-       [
-        "How languages organize sounds into a system",
-        "Sound Systems"
-       ],
-       [
-        "IPA",
-        "Sound Systems"
-       ],
-       [
-        "Finding the abstract sound units (phonemes), analyzing their distribution (allophones, complementary vs. contrastive distribution)",
-        "Sound Systems"
-       ],
-       [
-        "Tonal, segmental and suprasegmental phonological processes and their representation (including distinctive features)",
-        "Sound Systems"
-       ],
-       [
-        "Key ideas from theories (linear and non-linear approaches) like autosegmental phonology",
-        "Modern Theories"
-       ],
-       [
-        "Generative phonology",
-        "Modern Theories"
-       ],
-       [
-        "Lexical phonology",
-        "Modern Theories"
-       ],
-       [
-        "Prosodic morphology",
-        "Modern Theories"
-       ],
-       [
-        "And optimality theory",
-        "Modern Theories"
-       ],
-       [
-        "B. Morphology (Words)",
-        "Modern Theories"
-       ],
-       [
-        "Identifying the smallest units of meaning (morphemes) and their variations (allomorphs)",
-        "Building Blocks"
-       ],
-       [
-        "Morpheme types",
-        "Building Blocks"
-       ],
-       [
-        "The difference between grammatical changes to words (inflection) and creating new words (derivation and other processes of lexeme building)",
-        "Word Formation"
-       ],
-       [
-        "Constraints on word formation",
-        "Word Formation"
-       ],
-       [
-        "Lexical and structural ambiguity",
-        "Word Formation"
-       ],
-       [
-        "The morphology-phonology interface",
-        "Word Formation"
-       ],
-       [
-        "How words and the rules to create them are stored in the mind (mental lexicon)",
-        "The Mental Dictionary"
-       ],
-       [
-        "Key ideas from theories like distributed morphology, lexicalist vs paradigm based approaches, construction morphology",
-        "Modern Theories"
-       ],
-       [
-        "C. Syntax (Sentences)",
-        "Modern Theories"
-       ],
-       [
-        "Understanding the basic units of syntax like words, phrases, and clauses, and the rules for combining them (e.g., Phrase Structure Rules, X-bar Theory)",
-        "Sentence Structure"
-       ],
-       [
-        "Syntactic processes and representations",
-        "Sentence Structure"
-       ],
-       [
-        "Diagnostics of structure",
-        "Sentence Structure"
-       ],
-       [
-        "Sub-modules of syntax such as theta theory, case theory, binding, argument structure",
-        "Sentence Structure"
-       ],
-       [
-        "Valency alternations etc",
-        "Sentence Structure"
-       ],
-       [
-        "Syntax-morphology and syntax-phonology interfaces",
-        "Sentence Structure"
-       ],
-       [
-        "Structural and semantic ambiguity",
-        "Sentence Structure"
-       ],
-       [
-        "The core principles of key syntactic theories, like generative grammar (including the Minimalist Programme), LFG, and HPSG",
-        "Major Theories"
-       ],
-       [
-        "The concept that all human languages share an underlying blueprint (Universal Grammar), which addresses the language acquisition problem",
-        "Universal Grammar"
-       ],
-       [
-        "Tacit knowledge vs. explicit knowledge",
-        "Universal Grammar"
-       ],
-       [
-        "Core grammar vs. peripheral grammar",
-        "Universal Grammar"
-       ],
-       [
-        "Analyzing common syntactic phenomena across languages",
-        "Syntactic Analysis"
-       ],
-       [
-        "D. Semantics and Pragmatics (Meaning)",
-        "Syntactic Analysis"
-       ],
-       [
-        "How word meanings combine to form sentence meaning (compositionality)",
-        "Literal Meaning (Semantics)"
-       ],
-       [
-        "Truth conditions",
-        "Literal Meaning (Semantics)"
-       ],
-       [
-        "Basic logic (propositions, quantifiers)",
-        "Literal Meaning (Semantics)"
-       ],
-       [
-        "Lexical semantics (e.g., synonymy, antonymy)",
-        "Literal Meaning (Semantics)"
-       ],
-       [
-        "Propositional semantics (paraphrase, entailment, contradiction etc.)",
-        "Literal Meaning (Semantics)"
-       ],
-       [
-        "Syntax-semantics and semantics-pragmatics interfaces",
-        "Literal Meaning (Semantics)"
-       ],
-       [
-        "Contextual use of language including speech acts",
-        "Meaning in Context (Pragmatics)"
-       ],
-       [
-        "Implied meanings based on conversational rules (Grice’s Maxims and implicatures), and assumed knowledge (presuppositions)",
-        "Meaning in Context (Pragmatics)"
-       ],
-       [
-        "Deictic and indexical elements",
-        "Meaning in Context (Pragmatics)"
-       ],
-       [
-        "Discourse analysis",
-        "Meaning in Context (Pragmatics)"
-       ]
+       "Articulatory phonetics: places and manners of articulation",
+       "Vowels and the vowel space",
+       "Phonation and airstream mechanisms",
+       "Acoustic phonetics",
+       "Speech perception and the auditory system",
+       "IPA and phonetic transcription",
+       "Phonemes, allophones and distribution",
+       "Distinctive features and phonological processes",
+       "Syllable structure",
+       "Suprasegmentals: stress, tone and intonation",
+       "Generative and lexical phonology",
+       "Autosegmental phonology, prosodic morphology and optimality theory"
+      ]
+     },
+     {
+      "name": "Morphology",
+      "topics": [
+       "Morphemes, allomorphs and morpheme types",
+       "Inflection and derivation",
+       "Compounding and other word-formation processes",
+       "Constraints on word formation and morphological ambiguity",
+       "Morphology–phonology interface",
+       "The mental lexicon",
+       "Theories of morphology"
+      ]
+     },
+     {
+      "name": "Syntax",
+      "topics": [
+       "Constituents, phrase structure rules and X-bar theory",
+       "Constituency diagnostics",
+       "Movement and syntactic processes",
+       "Theta theory and argument structure",
+       "Case theory",
+       "Binding theory",
+       "Valency alternations",
+       "Syntactic interfaces and ambiguity",
+       "Generative grammar and the Minimalist Programme",
+       "LFG and HPSG",
+       "Universal Grammar and the acquisition problem",
+       "Cross-linguistic syntactic phenomena"
+      ]
+     },
+     {
+      "name": "Semantics and Pragmatics",
+      "topics": [
+       "Compositionality and truth conditions",
+       "Logic for semantics: propositions and quantifiers",
+       "Lexical semantics",
+       "Sentence relations: paraphrase, entailment and contradiction",
+       "Semantic interfaces with syntax and pragmatics",
+       "Speech acts",
+       "Grice's maxims and implicature",
+       "Presupposition",
+       "Deixis and indexicals",
+       "Discourse analysis"
       ]
      },
      {
       "name": "Historical Linguistics (Language Change)",
       "topics": [
-       [
-        "Sound laws (e.g., Grimm’s Law, Verner’s Law)",
-        "Sound Changes over time"
-       ],
-       [
-        "How grammars change (grammaticalization) and how word meanings shift over time",
-        "Grammar and Meaning Change"
-       ],
-       [
-        "Comparative reconstruction of ancestral languages",
-        "Reconstruction"
-       ],
-       [
-        "Language Contact including borrowing",
-        "Reconstruction"
-       ]
+       "Sound change: Grimm's and Verner's laws",
+       "Grammaticalisation and semantic change",
+       "Comparative method and reconstruction",
+       "Language contact and borrowing"
       ]
      },
      {
       "name": "Sociolinguistics (Language and Society)",
       "topics": [
-       [
-        "How language varies based on social factors (e.g., creating sociolects or dialects)",
-        "Language Variation"
-       ],
-       [
-        "Language contact and migration (including dialect geography)",
-        "Language Variation"
-       ],
-       [
-        "The formation of pidgins and creoles",
-        "Language Variation"
-       ],
-       [
-        "Linguistic variables and their co-variation along linguistic/social dimensions",
-        "Language Variation"
-       ],
-       [
-        "Communicative competence",
-        "Language Variation"
-       ],
-       [
-        "The study of phenomena like code-switching and code-mixing",
-        "Bi- and Multilingualism"
-       ],
-       [
-        "Mother tongue and other tongues",
-        "Bi- and Multilingualism"
-       ],
-       [
-        "The role of language in society, including official language policies (especially in India)",
-        "Language and Policy"
-       ],
-       [
-        "Language endangerment (EGIDS), language loss, and revitalization",
-        "Language and Policy"
-       ],
-       [
-        "Language maintenance and language documentation",
-        "Language and Policy"
-       ],
-       [
-        "Minority and majority languages",
-        "Language and Policy"
-       ]
+       "Language variation: dialects and sociolects",
+       "Linguistic variables and variationist sociolinguistics",
+       "Dialect geography, contact and migration",
+       "Pidgins and creoles",
+       "Communicative competence",
+       "Code-switching, code-mixing and mother tongue",
+       "Language policy in India",
+       "Language endangerment, EGIDS and revitalisation",
+       "Language maintenance, documentation and minority languages"
       ]
      },
      {
       "name": "Typology and Universals (Language Classification)",
       "topics": [
-       [
-        "Grouping languages by their structural type (e.g., agglutinative, isolating, fusional) and by their family trees (genetic classification)",
-        "Classifying Languages"
-       ],
-       [
-        "Identifying features or patterns that are common to all or most languages (e.g., Greenberg’s universals on word order)",
-        "Language Universals"
-       ],
-       [
-        "The key areal features of the major language families found in South Asia (Indo-Aryan, Dravidian, Austro-Asiatic, Tibeto-Burman etc.)",
-        "South Asian Languages"
-       ],
-       [
-        "Constitutional provisions for languages",
-        "South Asian Languages"
-       ]
+       "Morphological typology",
+       "Genetic classification and language families",
+       "Greenberg's universals and word-order typology",
+       "South Asia as a linguistic area",
+       "Constitutional provisions for languages in India"
       ]
      },
      {
       "name": "Methods of Analysis (How to Do Linguistics)",
       "topics": [
-       [
-        "Methods for gathering linguistic data, such as fieldwork or experiments",
-        "Data Collection"
-       ],
-       [
-        "Elicitation techniques from speakers",
-        "Data Collection"
-       ],
-       [
-        "Sampling",
-        "Data Collection"
-       ],
-       [
-        "Using both quantitative (basic statistical) and qualitative methods to analyze data",
-        "Data Analysis"
-       ],
-       [
-        "The ethical responsibilities involved in working with languages and their speakers",
-        "Ethics"
-       ],
-       [
-        "Development",
-        "Corpora"
-       ],
-       [
-        "Annotation",
-        "Corpora"
-       ],
-       [
-        "Types",
-        "Corpora"
-       ],
-       [
-        "Analysis",
-        "Corpora"
-       ]
+       "Fieldwork, experiments and elicitation",
+       "Sampling and data analysis in linguistics",
+       "Research ethics in linguistics",
+       "Corpora: development, annotation, types and analysis"
       ]
      },
      {
       "name": "Applied Linguistics (Linguistics in the Real World)",
       "topics": [
-       [
-        "The psychology of language",
-        "Psycholinguistics"
-       ],
-       [
-        "Acquisition, production and comprehension of speech in real-time",
-        "Psycholinguistics"
-       ],
-       [
-        "Language and the brain",
-        "Psycholinguistics"
-       ],
-       [
-        "Bi- and multi-lingualism",
-        "Psycholinguistics"
-       ],
-       [
-        "Language and cognition (e.g. the relationships between language, mind, and experience)",
-        "Psycholinguistics"
-       ],
-       [
-        "Basic computational ideas of modelling and processing",
-        "Computational Linguistics"
-       ],
-       [
-        "Corpora",
-        "Computational Linguistics"
-       ],
-       [
-        "Parsing",
-        "Computational Linguistics"
-       ],
-       [
-        "LLMs",
-        "Computational Linguistics"
-       ],
-       [
-        "Basic computational applications for speech recognition, morphological analysis or sentiment analysis etc",
-        "Computational Linguistics"
-       ],
-       [
-        "Principles and practices of language teaching",
-        "Second Language Acquisition (SLA) and Language Teaching"
-       ],
-       [
-        "Methods and assessment",
-        "Second Language Acquisition (SLA) and Language Teaching"
-       ],
-       [
-        "Learning vs acquisition",
-        "Second Language Acquisition (SLA) and Language Teaching"
-       ],
-       [
-        "Cognitive resources",
-        "Second Language Acquisition (SLA) and Language Teaching"
-       ],
-       [
-        "Assessments and evidence-based therapies",
-        "Clinical Linguistics"
-       ],
-       [
-        "Language disorders (both developmental and acquired)",
-        "Clinical Linguistics"
-       ]
+       "First language acquisition",
+       "Speech production and comprehension",
+       "Language and the brain",
+       "Bilingualism and language and cognition",
+       "Computational linguistics: modelling, corpora and parsing",
+       "Large language models",
+       "NLP applications: speech recognition, morphological analysis and sentiment analysis",
+       "Second language acquisition: learning versus acquisition",
+       "Language teaching methods and assessment",
+       "Clinical linguistics: language disorders and therapy"
       ]
      }
     ]
@@ -9714,586 +8885,97 @@
      {
       "name": "Classical Indian Philosophy",
       "topics": [
-       [
-        "Sānkhya – Puruṣa, Prakṛti, Guṇas, Satkāryavāda, Mokṣa (Kaivalya), Pramāṇas and Theory of Error",
-        "Orthodox Systems"
-       ],
-       [
-        "Yoga – Pramāṇas, Theory of Error, Iśvara, Citta, Kleśa, Aṣṭānga-yoga, Kaivalya (Mokṣa)",
-        "Orthodox Systems"
-       ],
-       [
-        "Nyāya – Pramāṇas, Hetvābhāsa, Iśvara, Asatkāryavāda, Theory of Error, Navya-Nyāya",
-        "Orthodox Systems"
-       ],
-       [
-        "Vaiśeṣika – Parataḥprāmāṇya, Padārthas (categories), Theory of Atomism (paramāṇuvāda)",
-        "Orthodox Systems"
-       ],
-       [
-        "Mīmāmsā – Dharma, Apūrva, Mokṣa, Pramāṇas (both in Kumārila and Prabhākara), Anyathākhyāti",
-        "Orthodox Systems"
-       ],
-       [
-        "Vedānta – Advaita (Adhyāsa, Brahman, Iśvara, Ātman, Jīva, Mokṣa, Viśiṣṭādvaita (Tattva-traya, Mokṣa, and Refutation of Māyāvāda), Dvaita, Dvaitādvaita, Śud",
-        "Orthodox Systems"
-       ],
-       [
-        "Cārvāka – Pramāṇa, Indian materialism and Hedonism",
-        "Heterodox Systems"
-       ],
-       [
-        "Jainism – Pramāṇas, Syādvāda, Anekāntavāda, Padārtha (categories), Jīva and Ajīva, Mokṣa, Mahāvrata, Aṇuvrata",
-        "Heterodox Systems"
-       ],
-       [
-        "Buddhism – Ti-piṭaka",
-        "Heterodox Systems"
-       ],
-       [
-        "Sarvāstivāda",
-        "Heterodox Systems"
-       ],
-       [
-        "Sautrāntika",
-        "Heterodox Systems"
-       ],
-       [
-        "Mādhyamika",
-        "Heterodox Systems"
-       ],
-       [
-        "Yogācāra-Vijñānavāda",
-        "Heterodox Systems"
-       ],
-       [
-        "Pañca-skandha",
-        "Heterodox Systems"
-       ],
-       [
-        "Anityavāda",
-        "Heterodox Systems"
-       ],
-       [
-        "Anātmavāda",
-        "Heterodox Systems"
-       ],
-       [
-        "Doctrine of Momentariness",
-        "Heterodox Systems"
-       ],
-       [
-        "Doctrine of Dependent Origination",
-        "Heterodox Systems"
-       ],
-       [
-        "Pramānas",
-        "Heterodox Systems"
-       ],
-       [
-        "Doctrine of Two Truths",
-        "Heterodox Systems"
-       ],
-       [
-        "Doctrine of Tri-kāya",
-        "Heterodox Systems"
-       ],
-       [
-        "Ṣaḍ-pāramitās",
-        "Heterodox Systems"
-       ],
-       [
-        "Brahmavihāras",
-        "Heterodox Systems"
-       ],
-       [
-        "Pāñcaśīla",
-        "Heterodox Systems"
-       ],
-       [
-        "And Bodhisattva Ideal",
-        "Heterodox Systems"
-       ],
-       [
-        "And Upāyakauśalya",
-        "Heterodox Systems"
-       ],
-       [
-        "Upaniṣads",
-        "Heterodox Systems"
-       ],
-       [
-        "Bhagavadgītā",
-        "Heterodox Systems"
-       ],
-       [
-        "And Dharmaśāstras: Philosophy of the Upaniṣads – Pure Monism",
-        "Heterodox Systems"
-       ],
-       [
-        "Brahman and Ātman",
-        "Heterodox Systems"
-       ],
-       [
-        "Pañca-kośa",
-        "Heterodox Systems"
-       ],
-       [
-        "Parā-vidyā and Aparā-vidyā",
-        "Heterodox Systems"
-       ],
-       [
-        "Meaning of Dharma",
-        "Heterodox Systems"
-       ],
-       [
-        "Ṛta",
-        "Heterodox Systems"
-       ],
-       [
-        "Purusārtha",
-        "Heterodox Systems"
-       ],
-       [
-        "Śreyas and Preyas",
-        "Heterodox Systems"
-       ],
-       [
-        "Varṇāśramadharma",
-        "Heterodox Systems"
-       ],
-       [
-        "Svadharma and Sādhāraṇa Dharma",
-        "Heterodox Systems"
-       ],
-       [
-        "Ṛna",
-        "Heterodox Systems"
-       ],
-       [
-        "Yajña",
-        "Heterodox Systems"
-       ],
-       [
-        "Karma-yoga",
-        "Heterodox Systems"
-       ],
-       [
-        "Sthitaprajña",
-        "Heterodox Systems"
-       ],
-       [
-        "Lokasaṃgraha",
-        "Heterodox Systems"
-       ],
-       [
-        "And Law of Karma",
-        "Heterodox Systems"
-       ],
-       [
-        "Kāṣmira Śaivism",
-        "Heterodox Systems"
-       ],
-       [
-        "Śaivasiddhānta",
-        "Heterodox Systems"
-       ],
-       [
-        "Vīra Śaivism",
-        "Heterodox Systems"
-       ],
-       [
-        "Śāktism and Vaiṣṇavism: Kāṣmīra Śaivism – Pratyābhijña school",
-        "Heterodox Systems"
-       ],
-       [
-        "Śiva and Śakti",
-        "Heterodox Systems"
-       ],
-       [
-        "And Conception of Kriyā. Śaivasiddhānta – God (pati) and Divine Power (śakti)",
-        "Heterodox Systems"
-       ],
-       [
-        "Proofs for God’s Existence",
-        "Heterodox Systems"
-       ],
-       [
-        "Bondage and Liberation",
-        "Heterodox Systems"
-       ],
-       [
-        "Philosophical basis of Vīra Śaivism, Śāktism, and Vaiṣṇavism",
-        "Heterodox Systems"
-       ]
+       "Sāṅkhya",
+       "Yoga",
+       "Nyāya",
+       "Vaiśeṣika",
+       "Mīmāṃsā",
+       "Advaita Vedānta",
+       "Viśiṣṭādvaita, Dvaita and other Vedānta schools",
+       "Theories of error (khyātivāda)",
+       "Cārvāka",
+       "Jainism",
+       "Early Buddhism: skandhas, anitya, anātman and dependent origination",
+       "Buddhist schools: Sarvāstivāda, Sautrāntika, Mādhyamika and Yogācāra",
+       "Buddhist ethics and the Bodhisattva ideal",
+       "Philosophy of the Upaniṣads",
+       "Bhagavadgītā",
+       "Dharmaśāstras: dharma, ṛta, puruṣārthas and varṇāśrama",
+       "Law of karma",
+       "Kāśmīra Śaivism and Śaivasiddhānta",
+       "Vīraśaivism, Śāktism and Vaiṣṇavism"
       ]
      },
      {
       "name": "Contemporary Indian Philosophy",
       "topics": [
-       [
-        "Practical Vedanta, Nature of Religion, Destiny of the Soul – Realisation of Immortality",
-        "Swami Vivekananda"
-       ],
-       [
-        "Sri",
-        "Swami Vivekananda"
-       ],
-       [
-        "Evolution, Mind and Supermind, Integral Yoga",
-        "Aurobindo"
-       ],
-       [
-        "Iqbal: Self, God, Man and Superman, Intellect and Intuition",
-        "Aurobindo"
-       ],
-       [
-        "Tagore: Religion of man, ideas on education, Concept of Nationalism",
-        "Aurobindo"
-       ],
-       [
-        "K. C. Bhattacharyya: Swaraj in ideas",
-        "Aurobindo"
-       ],
-       [
-        "Concept of Philosophy",
-        "Aurobindo"
-       ],
-       [
-        "Subject as Freedom",
-        "Aurobindo"
-       ],
-       [
-        "The doctrine of Māyā. Radhakrishnan: Intellect and intuition",
-        "Aurobindo"
-       ],
-       [
-        "The Idealist view of life",
-        "Aurobindo"
-       ],
-       [
-        "Concept of Universal Religion",
-        "Aurobindo"
-       ],
-       [
-        "Hindu view of life",
-        "Aurobindo"
-       ],
-       [
-        "J. Krishnamurti: Conception of thought, Freedom from the known, analysis of self, Choiceless awareness",
-        "Aurobindo"
-       ],
-       [
-        "Gandhi: Notion of Truth, Non-violence, satyagraha, swaraj, critique of modern civilization (Hind Swaraj)",
-        "Aurobindo"
-       ],
-       [
-        "Ambedkar: Basic Features of Indian Constitution",
-        "Aurobindo"
-       ],
-       [
-        "Untouchability, Democracy",
-        "Aurobindo"
-       ],
-       [
-        "Daya Krishna: Three Myths about Indian Philosophy",
-        "Aurobindo"
-       ]
+       "Swami Vivekananda",
+       "Sri Aurobindo",
+       "Muhammad Iqbal",
+       "Rabindranath Tagore",
+       "K. C. Bhattacharyya",
+       "S. Radhakrishnan",
+       "J. Krishnamurti",
+       "M. K. Gandhi",
+       "B. R. Ambedkar",
+       "Daya Krishna"
       ]
      },
      {
       "name": "Classical and Modern Western Philosophy",
       "topics": [
-       [
-        "Pre-Socratic Philosophy of Thales, Anaxagoras, Anaximenies, Ionians, Pythagoras, Parmenides, Heraclitus, and Democritus",
-        "Metaphysics"
-       ],
-       [
-        "Plato and Aristotle: The question of Being (Ousia)",
-        "Metaphysics"
-       ],
-       [
-        "Being as Idea in Plato's Phaedo",
-        "Metaphysics"
-       ],
-       [
-        "Republic and the Sophist",
-        "Metaphysics"
-       ],
-       [
-        "Being as the synthesis of Matter [hyle] and Form [morphe] in Aristotle's Metaphysics and Physics",
-        "Metaphysics"
-       ],
-       [
-        "Problem of evil and existence of God in St",
-        "Metaphysics"
-       ],
-       [
-        "Augustine, St",
-        "Metaphysics"
-       ],
-       [
-        "Anselm, and St",
-        "Metaphysics"
-       ],
-       [
-        "Thomas Aquinas",
-        "Metaphysics"
-       ],
-       [
-        "Substance",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Mind-Body Dualism",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Attribute",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Parallelism",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Pre-established harmony",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "The existence of God",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Problem of Solipsism",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Self and Personal Identity",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Rejection of Metaphysics",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Phenomena and Noumena",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Transcendental Deduction of Categories",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Being and Becoming",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Absolute Idealism",
-        "Metaphysics in Modern Philosophy"
-       ],
-       [
-        "Plato and Aristotle’s Theory of Knowledge, Doxa, Episteme, and Sophia, Method of Dialectics, Theoretical and Practical Reason, Theory of Causation",
-        "Epistemology"
-       ],
-       [
-        "Descartes’ Method of Doubt",
-        "Epistemology"
-       ],
-       [
-        "Cogito ergo sum",
-        "Epistemology"
-       ],
-       [
-        "Innate Ideas and its refutation",
-        "Epistemology"
-       ],
-       [
-        "Principle of Non-contradiction",
-        "Epistemology"
-       ],
-       [
-        "Sufficient Reason",
-        "Epistemology"
-       ],
-       [
-        "And Identity of Indiscernibles",
-        "Epistemology"
-       ],
-       [
-        "Locke’s Three Grades of Knowledge, Berkeley’s Critique of Abstract Ideas, Hume’s Impressions and Ideas, Induction and Causality",
-        "Epistemology"
-       ],
-       [
-        "Kant’s Copernican Revolution, Forms of Sensibility, Possibility of Synthetic a priori Judgments",
-        "Epistemology"
-       ],
-       [
-        "Hegel’s Dialectics, Spirit, and Absolute Idealism",
-        "Epistemology"
-       ],
-       [
-        "The Gettier Problem and major responses to it",
-        "Epistemology"
-       ],
-       [
-        "Egoism",
-        "Ethics"
-       ],
-       [
-        "Altruism",
-        "Ethics"
-       ],
-       [
-        "Universalism",
-        "Ethics"
-       ],
-       [
-        "Subjectivism",
-        "Ethics"
-       ],
-       [
-        "Cultural Relativism",
-        "Ethics"
-       ],
-       [
-        "Super-naturalism",
-        "Ethics"
-       ],
-       [
-        "Ethical realism and anti-realism",
-        "Ethics"
-       ],
-       [
-        "Ethical Cognitivism and Non-cognitivism",
-        "Ethics"
-       ],
-       [
-        "Intuitionism",
-        "Ethics"
-       ],
-       [
-        "Concepts of Good, Right, Justice, Duty, Obligation, Cardinal Virtues, Eudaemonism",
-        "Ethics"
-       ],
-       [
-        "Kant’s moral theory, Postulates of Morality, Good will, Categorical Imperative, Duty, Means and ends, Maxims",
-        "Ethics"
-       ],
-       [
-        "Utilitarianism: Principle of Utility, Problem of Sanction and Justification of Morality, Moral theories of Bentham, J. S. Mill",
-        "Ethics"
-       ],
-       [
-        "Care Ethics",
-        "Ethics"
-       ],
-       [
-        "Theories of Punishment",
-        "Ethics"
-       ],
-       [
-        "Professional",
-        "Ethics"
-       ],
-       [
-        "Corporate Governance and Social Responsibility",
-        "Ethics"
-       ],
-       [
-        "Environmental Ethics: Nature as means or end, land ethic (Aldo Leopold), Deep Ecology (Arne Naess), Animal Rights (Peter Singer)",
-        "Ethics"
-       ],
-       [
-        "Principles of Bioethics: Autonomy, Beneficence, Non-maleficence and Justice",
-        "Ethics"
-       ],
-       [
-        "Doctor-patient relationship, Euthanasia",
-        "Ethics"
-       ],
-       [
-        "Plato’s theory of Justice and State, Aristotle’s definition of State and Political Naturalism",
-        "Social and Political Philosophy"
-       ],
-       [
-        "Classical Liberalism and Social Contract Theory (Hobbes, Rousseau, Locke)",
-        "Social and Political Philosophy"
-       ],
-       [
-        "Marx’s Dialectical Materialism, Alienation, and critique of Capitalism",
-        "Social and Political Philosophy"
-       ],
-       [
-        "Rawls’ Veil of Ignorance, Principles of Justice",
-        "Social and Political Philosophy"
-       ],
-       [
-        "Civic virtue",
-        "Social and Political Philosophy"
-       ],
-       [
-        "Libertarianism (Robert Nozick)",
-        "Social and Political Philosophy"
-       ],
-       [
-        "Feminist Political Theory (Simone de Beauvoir, Judith Butler)",
-        "Social and Political Philosophy"
-       ],
-       [
-        "Multiculturalism (Charles Taylor)",
-        "Social and Political Philosophy"
-       ],
-       [
-        "Capability Approach",
-        "Social and Political Philosophy"
-       ],
-       [
-        "Truth and Validity, Nature of Propositions, Categorical Syllogism, Laws of Thought",
-        "Logic"
-       ],
-       [
-        "Classification of Propositions, Square of Opposition, Truth-Functions and Propositional Logic, Quantification, and Rules of Quantification",
-        "Logic"
-       ],
-       [
-        "Symbolic Logic: Use of symbols",
-        "Logic"
-       ],
-       [
-        "Truth Table for testing the validity of arguments",
-        "Logic"
-       ],
-       [
-        "Differences between Deductive and Inductive Logic",
-        "Logic"
-       ],
-       [
-        "Causality and Mill’s Method",
-        "Logic"
-       ]
+       "Pre-Socratic philosophy",
+       "Plato's metaphysics and theory of knowledge",
+       "Aristotle's metaphysics and theory of knowledge",
+       "Medieval philosophy: Augustine, Anselm and Aquinas",
+       "Descartes",
+       "Spinoza and Leibniz",
+       "Locke, Berkeley and Hume",
+       "Kant's metaphysics and epistemology",
+       "Hegel",
+       "The Gettier problem",
+       "Metaethics: realism, cognitivism and intuitionism",
+       "Egoism, altruism and relativism",
+       "Virtue ethics and key ethical concepts",
+       "Kant's moral philosophy",
+       "Utilitarianism",
+       "Care ethics and theories of punishment",
+       "Professional ethics and corporate social responsibility",
+       "Environmental ethics",
+       "Bioethics",
+       "Plato and Aristotle on justice and the state",
+       "Social contract theory: Hobbes, Locke and Rousseau",
+       "Marx: dialectical materialism and alienation",
+       "Rawls and Nozick",
+       "Feminist political theory",
+       "Multiculturalism, civic virtue and the capability approach",
+       "Propositions, truth and validity, and the categorical syllogism",
+       "Square of opposition and laws of thought",
+       "Propositional logic and truth tables",
+       "Quantification and rules of inference",
+       "Deduction, induction and Mill's methods"
       ]
      },
      {
       "name": "Contemporary Western Philosophy",
       "topics": [
-       "Frege’s Sense and Reference",
-       "Logical Positivism’s Verification theory of meaning, Elimination of Metaphysics",
-       "Moore’s Distinction between Sense and Reference, Defense of common-sense, Proof of an External World",
-       "Russell’s Logical Atomism, Definite Descriptions, Refutation of Idealism",
-       "Wittgenstein on Language and Reality, the Picture Theory, critique of private language, Meaning and Use, Forms of life",
-       "Gilbert Ryle on Systematically Misleading Expressions, critique of Cartesian dualism",
-       "W.V.O. Quine’s Two Dogmas of Empiricism",
-       "P.F. Strawson’s concept of Person",
-       "Husserl’s Phenomenological Method, Philosophy as a rigorous science, Intentionality, Phenomenological Reduction, Inter-subjectivity",
-       "Heidegger’s concept of Being (Dasein), Being in the world",
-       "Sartre’s Types of Being, Concept of Freedom, Bad-faith",
-       "Merleau-Ponty on Perception, Embodied Consciousness",
-       "William James’s Pragmatic Theories of Meaning and Truth, Varieties of Religious experience",
-       "John Dewey on Pragmatist Epistemology with focus on Inquiry, Fallibilism and Experience, Education",
-       "Nietzsche on the Critique of Enlightenment, Will to Power, Genealogy of Morals, Idea of Overman",
-       "Richard Rorty’s Critique of Representationalism",
-       "Habermas: Communicative Rationality"
+       "Frege: sense and reference",
+       "Logical positivism",
+       "G. E. Moore",
+       "Bertrand Russell",
+       "Wittgenstein",
+       "Gilbert Ryle",
+       "W. V. O. Quine",
+       "P. F. Strawson",
+       "Husserl's phenomenology",
+       "Heidegger",
+       "Sartre",
+       "Merleau-Ponty",
+       "William James",
+       "John Dewey",
+       "Nietzsche",
+       "Richard Rorty",
+       "Habermas"
       ]
      }
     ]
@@ -10304,425 +8986,137 @@
      {
       "name": "Research Methods and Statistics",
       "topics": [
-       [
-        "Philosophical worldviews & criteria involved in approach",
-        "Approaches to Research"
-       ],
-       [
-        "Research design: Quantitative, Qualitative, and Mixed methods",
-        "Approaches to Research"
-       ],
-       [
-        "Research problems, Purpose statement, Variables and Operational Definitions, Hypothesis, Sampling",
-        "Designing Research"
-       ],
-       [
-        "Interview",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Self-completion questionnaires (Survey)",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Observation",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Experiment",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Quasi-experiment",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Field studies",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Focus groups discussions",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Narratives",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Case studies",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Ethnography",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Ethics in conducting and reporting research",
-        "Nature of Quantitative & Qualitative Research"
-       ],
-       [
-        "Measures of Central Tendency and Dispersion",
-        "Statistics in Psychology"
-       ],
-       [
-        "Normal Probability Curve",
-        "Statistics in Psychology"
-       ],
-       [
-        "Parametric and Non-parametric tests, Effect size and Power analysis",
-        "Statistics in Psychology"
-       ],
-       [
-        "Correlation [Product Moment, Rank Order], Partial correlation, multiple correlation",
-        "Correlational Analysis"
-       ],
-       [
-        "Biserial, Point biserial, tetrachoric, phi coefficient",
-        "Special Correlation Methods"
-       ],
-       [
-        "Regression: Simple linear regression, Multiple regression",
-        "Special Correlation Methods"
-       ],
-       [
-        "Factor analysis: Assumptions, Methods, Rotation and Interpretation",
-        "Special Correlation Methods"
-       ],
-       [
-        "Factorial Design",
-        "Experimental Designs"
-       ],
-       [
-        "Randomized Block Designs",
-        "Experimental Designs"
-       ],
-       [
-        "Repeated Measures Design",
-        "Experimental Designs"
-       ],
-       [
-        "Single-subject designs",
-        "Experimental Designs"
-       ],
-       [
-        "Cohort studies",
-        "Experimental Designs"
-       ],
-       [
-        "Statistics for experimental design: ANOVA",
-        "Experimental Designs"
-       ],
-       [
-        "MANOVA",
-        "Experimental Designs"
-       ],
-       [
-        "ANCOVA",
-        "Experimental Designs"
-       ]
+       "Philosophical worldviews and research approaches",
+       "Research problems, variables, hypotheses and sampling",
+       "Interviews, questionnaires and observation",
+       "Experiments, quasi-experiments and field studies",
+       "Qualitative methods: focus groups, narratives, case studies and ethnography",
+       "Research ethics in psychology",
+       "Central tendency, dispersion and the normal curve",
+       "Parametric and non-parametric tests, effect size and power",
+       "Correlation: product-moment, rank, partial and multiple",
+       "Special correlations: biserial, point-biserial, tetrachoric and phi",
+       "Regression in psychology",
+       "Factor analysis",
+       "Experimental designs",
+       "Analysis of variance (ANOVA)",
+       "ANCOVA and MANOVA"
       ]
      },
      {
       "name": "Psychometrics",
       "topics": [
-       "Foundations of Psychological measurement",
-       "Basic components: Scales and items’ construction and analysis of items: Intelligence test items",
-       "Performance tests",
-       "Ability & Aptitude test",
+       "Foundations of psychological measurement and scaling",
+       "Item construction and item analysis",
+       "Intelligence, ability, aptitude and performance tests",
        "Personality questionnaires",
-       "Method of test construction",
-       "Standardization of measures: Reliability, Validity, Norms",
-       "Application of assessment and measurements in Tests",
-       "Applications of psychological testing in various settings-educations, counselling and guidance, clinical, organizational and developmental"
+       "Reliability, validity and norms",
+       "Applications of psychological testing"
       ]
      },
      {
       "name": "Biological and Evolutionary Basis of Behaviour",
       "topics": [
-       "Heredity and behaviour, Evolution and natural selection, Nervous system, Structures of the brain and their functions",
-       "Neurons: Structure, functions, types, neural impulse, synaptic transmission",
+       "Heredity, evolution and behaviour",
+       "Nervous system and brain structures",
+       "Neurons and synaptic transmission",
        "Neurotransmitters",
-       "Hemispheric lateralization, The endocrine system types and functions",
-       "Biological basis of Motivation: Hunger, Thirst, Sleep and Sex",
-       "Biological basis of emotion: The Limbic system",
-       "Biological basis of Memory",
-       "Hormonal regulation of behaviour",
-       "Methods of Physiological",
-       [
-        "Invasive methods – Anatomical methods",
-        "Psychology"
-       ],
-       [
-        "Degeneration techniques",
-        "Psychology"
-       ],
-       [
-        "Lesion techniques",
-        "Psychology"
-       ],
-       [
-        "Chemical methods",
-        "Psychology"
-       ],
-       [
-        "Microelectrode studies",
-        "Psychology"
-       ],
-       [
-        "Non-invasive methods – EEG",
-        "Psychology"
-       ],
-       [
-        "Scanning methods",
-        "Psychology"
-       ],
-       [
-        "Muscular and Glandular system: Genetics and behaviour: Chromosomal anomalies",
-        "Psychology"
-       ],
-       [
-        "Nature-Nurture controversy [Twin studies and adoption studies]",
-        "Psychology"
-       ]
+       "Hemispheric lateralisation",
+       "Endocrine system and hormonal regulation of behaviour",
+       "Biological bases of motivation, emotion and memory",
+       "Methods of physiological psychology",
+       "Behaviour genetics: chromosomal anomalies, twin and adoption studies"
       ]
      },
      {
       "name": "Perception, Learning, Memory and Forgetting",
       "topics": [
-       "Sensation, sensory thresholds and sensory adaptations, Vision, hearing, touch and pain, smell and taste, kinesthesis and vestibular sense",
-       "Perception: Role of attention",
-       "Organizing principles of perception, Gestalt perception, depth perception and illusions",
-       "Theories of learning: Classical conditioning, operant conditioning, social learning theory, cognitive learning",
-       "Memory: encoding, storage, retrieval, Information processing theories of memory, retrieval in long term memory, reconstructive nature of long-term memory",
-       "Forgetting: encoding failure, interference theory, memory trace decay theory"
+       "Sensation, thresholds and adaptation",
+       "Sensory systems",
+       "Attention and perception",
+       "Perceptual organisation, depth perception and illusions",
+       "Classical conditioning",
+       "Operant conditioning",
+       "Social and cognitive learning",
+       "Memory: encoding, storage, retrieval and models",
+       "Forgetting"
       ]
      },
      {
       "name": "Cognition",
       "topics": [
-       [
-        "Basic elements of thought: Concepts, Propositions, Imagery",
-        "Thinking, Intelligence and Language"
-       ],
-       [
-        "Current paradigms of cognitive psychology: Information processing approach, ecological approach",
-        "Thinking, Intelligence and Language"
-       ],
-       [
-        "Problem solving: Methods of problem solving, Strategies and obstacles, Role of Metacognitive processing",
-        "Thinking, Intelligence and Language"
-       ],
-       [
-        "Decision-making",
-        "Thinking, Intelligence and Language"
-       ],
-       [
-        "Theories of intelligence (Spearman; Thurstone; Jensen; Cattell; Gardner; Stenberg) and Emotional Intelligence",
-        "Choosing among alternatives, Intelligence"
-       ],
-       [
-        "Measuring intelligence, Individual differences in Intelligence",
-        "Choosing among alternatives, Intelligence"
-       ],
-       [
-        "Role of heredity and environment, Difference between Intelligence, Aptitude and Creativity",
-        "Choosing among alternatives, Intelligence"
-       ]
+       "Elements of thought and cognitive paradigms",
+       "Problem solving and metacognition",
+       "Decision making",
+       "Theories of intelligence and emotional intelligence",
+       "Measuring intelligence and individual differences",
+       "Heredity, environment, aptitude and creativity"
       ]
      },
      {
       "name": "Personality",
       "topics": [
-       [
-        "Psychoanalytic, Behaviourist, Social, Cognitive, Humanism, Trait and Type theories",
-        "Theories of personality"
-       ],
-       [
-        "Biology of personality",
-        "Theories of personality"
-       ],
-       [
-        "Assessment of personality",
-        "Theories of personality"
-       ]
+       "Psychoanalytic theories of personality",
+       "Behaviourist, social-cognitive and humanistic theories",
+       "Trait and type theories",
+       "Biology of personality",
+       "Assessment of personality"
       ]
      },
      {
       "name": "Motivation, Emotion and Stress and Coping",
       "topics": [
-       [
-        "Instinct, Drive-reduction, Arousal, Incentive, Humanistic, Achievement motivation, Intrinsic motivation, Aggression, Curiosity and Exploration",
-        "Approaches to understanding motivation"
-       ],
-       [
-        "Emotions: Nature of emotions",
-        "Approaches to understanding motivation"
-       ],
-       [
-        "Theories of emotions",
-        "Approaches to understanding motivation"
-       ],
-       [
-        "Definition of stress, what are stressors, cognitive factors in stress",
-        "Approaches to understanding motivation"
-       ],
-       [
-        "Factors in stress reaction: General adaptation syndrome, Effect of stress",
-        "Approaches to understanding motivation"
-       ],
-       [
-        "Coping with stress: Problem-focused coping and Emotion-focused coping",
-        "Approaches to understanding motivation"
-       ]
+       "Theories of motivation",
+       "Achievement, intrinsic motivation, aggression and curiosity",
+       "Nature and theories of emotion",
+       "Stress, stressors and the general adaptation syndrome",
+       "Coping with stress"
       ]
      },
      {
       "name": "Social Psychology",
       "topics": [
-       [
-        "Attribution, Impression formation, Social categorization, Implicit personality theory",
-        "Social perception"
-       ],
-       [
-        "Social influence: Conformity, Compliance and obedience, Attitudes, Beliefs and Values",
-        "Social perception"
-       ],
-       [
-        "Evaluating the social world",
-        "Social perception"
-       ],
-       [
-        "Attitude formation",
-        "Social perception"
-       ],
-       [
-        "Attitude change and persuasion",
-        "Social perception"
-       ],
-       [
-        "Cognitive dissonance",
-        "Social perception"
-       ],
-       [
-        "Prejudice",
-        "Social perception"
-       ],
-       [
-        "Discrimination",
-        "Social perception"
-       ],
-       [
-        "Aggression",
-        "Social perception"
-       ],
-       [
-        "Power and prosocial behaviour",
-        "Social perception"
-       ],
-       [
-        "Belief systems and value patterns",
-        "Social perception"
-       ],
-       [
-        "Group dynamics, Theories of intergroup relations and conflicts",
-        "Social perception"
-       ]
+       "Attribution and impression formation",
+       "Social categorisation and implicit personality theory",
+       "Conformity, compliance and obedience",
+       "Attitudes: formation and change",
+       "Cognitive dissonance",
+       "Prejudice and discrimination",
+       "Aggression and prosocial behaviour",
+       "Beliefs, values and power",
+       "Group dynamics and intergroup relations"
       ]
      },
      {
       "name": "Development Across the Life Span",
       "topics": [
-       [
-        "Chromosomes, Genes and DNA. Physical, cognitive and psychosocial development in infancy, childhood, adolescence and adulthood",
-        "Nature versus nurture in human development, Prenatal development"
-       ],
-       [
-        "Moral development",
-        "Nature versus nurture in human development, Prenatal development"
-       ],
-       [
-        "Theories of aging",
-        "Nature versus nurture in human development, Prenatal development"
-       ]
+       "Genetic foundations and prenatal development",
+       "Physical and cognitive development",
+       "Psychosocial development",
+       "Moral development",
+       "Adulthood and theories of ageing"
       ]
      },
      {
       "name": "Clinical Psychology and Organizational Behavior",
       "topics": [
-       "Psychological disorders, Conceptions of mental disorders, Assessment and diagnosis, DSM and Other tools",
-       [
-        "Psychodynamic",
-        "Psychotherapies"
-       ],
-       [
-        "Phenomenological/Experiential therapy",
-        "Psychotherapies"
-       ],
-       [
-        "Behaviour therapy",
-        "Psychotherapies"
-       ],
-       [
-        "Cognitive therapy",
-        "Psychotherapies"
-       ],
-       [
-        "Rational emotive behavior therapy (REBT)",
-        "Psychotherapies"
-       ],
-       [
-        "Meditation",
-        "Psychotherapies"
-       ],
-       [
-        "Biological therapy",
-        "Psychotherapies"
-       ],
-       [
-        "Organizational Behavior",
-        "Psychotherapies"
-       ],
-       [
-        "Organizational demographic and cultural diversity",
-        "Psychotherapies"
-       ],
-       [
-        "Organizational Culture",
-        "Psychotherapies"
-       ],
-       [
-        "Making decisions in organization",
-        "Psychotherapies"
-       ],
-       [
-        "Power and Politics",
-        "Psychotherapies"
-       ],
-       [
-        "Leadership theories",
-        "Psychotherapies"
-       ],
-       [
-        "Leadership styles and effectiveness",
-        "Psychotherapies"
-       ],
-       [
-        "Positive organizational behavior",
-        "Psychotherapies"
-       ],
-       [
-        "Performance management by reward and punishment",
-        "Psychotherapies"
-       ]
+       "Psychological disorders and diagnosis",
+       "Psychodynamic and experiential therapies",
+       "Behaviour, cognitive and rational emotive behaviour therapies",
+       "Meditation and biological therapies",
+       "Organisational behaviour, diversity and culture",
+       "Decision making, power and politics in organisations",
+       "Leadership theories and styles",
+       "Positive organisational behaviour and performance management"
       ]
      },
      {
       "name": "Applications of Psychology",
       "topics": [
-       "Applications of theories of Motivation and Learning in School, Factors in educational achievement, Counselling and Guidance in Schools",
-       "Application of theories of motivation, learning, emotions, perceptions in Group dynamics and Organizational setup",
-       "Issues of Personal space, Crowding, and Territoriality",
-       "Intervention for Mental health and Wellbeing"
+       "Educational psychology, counselling and guidance",
+       "Psychology in groups and organisations",
+       "Personal space, crowding and territoriality",
+       "Mental health and wellbeing interventions"
       ]
      }
     ]
@@ -10733,418 +9127,118 @@
      {
       "name": "Sociological Theory",
       "topics": [
-       [
-        "Emile Durkheim (Social Solidarity, Social Facts, Religion, Functionalism, Suicide, Anomie, Division of Labour, Law; Max Weber (Types of authority, Social a",
-        "Classical Sociological Traditions"
-       ],
-       [
-        "Bronislaw Malinowski",
-        "Structural-Functionalism and Structuralism"
-       ],
-       [
-        "A.R. Radcliffe- Brown",
-        "Structural-Functionalism and Structuralism"
-       ],
-       [
-        "Talcott Parsons (AGIL, Systems approach)",
-        "Structural-Functionalism and Structuralism"
-       ],
-       [
-        "Robert K. Merton (Middle range theory, reference groups, latent and manifest function)",
-        "Structural-Functionalism and Structuralism"
-       ],
-       [
-        "Claude Levi Strauss (Myths, Structuralism)",
-        "Structural-Functionalism and Structuralism"
-       ],
-       [
-        "G.H. Mead, Alfred Schutz (Phenomenology)",
-        "Hermeneutic and Interpretative Traditions"
-       ],
-       [
-        "Harold Garfinkel (Ethnomethodology)",
-        "Hermeneutic and Interpretative Traditions"
-       ],
-       [
-        "Erving Goffman (Symbolic interaction, dramaturgy)",
-        "Hermeneutic and Interpretative Traditions"
-       ],
-       [
-        "Clifford Geertz (Culture, thick description)",
-        "Hermeneutic and Interpretative Traditions"
-       ],
-       [
-        "Pierre Bourdieu, Michel Foucault, Jurgen Habermas, Anthony Giddens, Frankfurt School",
-        "Recent theoretical developments, Post-Modernism and Post-Structuralism"
-       ],
-       [
-        "Ralf Dahrendorf, Lewis Coser, Louis Althusser",
-        "Conflict Theory"
-       ],
-       [
-        "M.K. Gandhi, B.R. Ambedkar, Radha Kamal Mukherjee, G. S. Ghurye, M.N. Srinivas, Irawati Karve, A. R. Desai, Andre Beteille",
-        "Indian Thinkers"
-       ]
+       "Karl Marx",
+       "Emile Durkheim",
+       "Max Weber",
+       "Malinowski and Radcliffe-Brown",
+       "Talcott Parsons",
+       "Robert K. Merton",
+       "Lévi-Strauss and structuralism",
+       "Mead and Schutz",
+       "Garfinkel's ethnomethodology",
+       "Erving Goffman",
+       "Clifford Geertz",
+       "Conflict theory: Dahrendorf, Coser and Althusser",
+       "Bourdieu, Foucault, Habermas, Giddens and the Frankfurt School",
+       "Indian sociological thinkers"
       ]
      },
      {
       "name": "Research Methodology and Methods",
       "topics": [
-       [
-        "Philosophy of Science (Karl Popper & Thomas Kuhn)",
-        "Conceptualizing Social Reality"
-       ],
-       [
-        "Scientific Method and Epistemology in Social Science",
-        "Conceptualizing Social Reality"
-       ],
-       [
-        "Hermeneutic Traditions",
-        "Conceptualizing Social Reality"
-       ],
-       [
-        "Etic and Emic approaches",
-        "Conceptualizing Social Reality"
-       ],
-       [
-        "Inductive and Deductive methods",
-        "Conceptualizing Social Reality"
-       ],
-       [
-        "Objectivity and Reflexivity in Social Science",
-        "Conceptualizing Social Reality"
-       ],
-       [
-        "Ethics and Politics of research",
-        "Conceptualizing Social Reality"
-       ],
-       [
-        "Reading Social Science Research, Data and Documents",
-        "Research Design"
-       ],
-       [
-        "Fact, Concept and Theory",
-        "Research Design"
-       ],
-       [
-        "Hypotheses, Research Questions, Objectives",
-        "Research Design"
-       ],
-       [
-        "Ethnography",
-        "Quantitative and Qualitative Methods"
-       ],
-       [
-        "Survey Method",
-        "Quantitative and Qualitative Methods"
-       ],
-       [
-        "Historical Method",
-        "Quantitative and Qualitative Methods"
-       ],
-       [
-        "Comparative Method",
-        "Quantitative and Qualitative Methods"
-       ],
-       [
-        "Statistical Methods",
-        "Quantitative and Qualitative Methods"
-       ],
-       [
-        "Sampling",
-        "Research Techniques"
-       ],
-       [
-        "Questionnaire and Schedule",
-        "Research Techniques"
-       ],
-       [
-        "Statistical Analysis",
-        "Research Techniques"
-       ],
-       [
-        "Observation, Interview and Case study",
-        "Research Techniques"
-       ],
-       [
-        "Interpretation, Data Analysis and Report Writing",
-        "Research Techniques"
-       ]
+       "Philosophy of science: Popper and Kuhn",
+       "Positivism, hermeneutics and interpretive approaches",
+       "Etic and emic, induction and deduction",
+       "Objectivity, reflexivity, ethics and politics of research",
+       "Fact, concept, theory and hypothesis",
+       "Ethnography and qualitative methods",
+       "Survey, historical and comparative methods",
+       "Sampling, questionnaires and schedules",
+       "Statistical analysis in sociology",
+       "Data analysis, interpretation and report writing"
       ]
      },
      {
       "name": "Sociological Concepts",
       "topics": [
-       [
-        "Social Structure",
-        "Sociological Concepts"
-       ],
-       [
-        "Culture",
-        "Sociological Concepts"
-       ],
-       [
-        "Network",
-        "Sociological Concepts"
-       ],
-       [
-        "Status and Role",
-        "Sociological Concepts"
-       ],
-       [
-        "Identity",
-        "Sociological Concepts"
-       ],
-       [
-        "Community",
-        "Sociological Concepts"
-       ],
-       [
-        "Socialization",
-        "Sociological Concepts"
-       ],
-       [
-        "Diaspora",
-        "Sociological Concepts"
-       ],
-       [
-        "Values, Norms and Rules",
-        "Sociological Concepts"
-       ],
-       [
-        "Personhood, Habitus and Agency",
-        "Sociological Concepts"
-       ],
-       [
-        "Bureaucracy, Power and Authority",
-        "Sociological Concepts"
-       ],
-       [
-        "Self and society",
-        "Sociological Concepts"
-       ],
-       [
-        "Marriage, Family and Kinship",
-        "Social Institutions"
-       ],
-       [
-        "Economy",
-        "Social Institutions"
-       ],
-       [
-        "Polity",
-        "Social Institutions"
-       ],
-       [
-        "Religion",
-        "Social Institutions"
-       ],
-       [
-        "Education",
-        "Social Institutions"
-       ],
-       [
-        "Law and Customs",
-        "Social Institutions"
-       ],
-       [
-        "Social Difference, Hierarchy, Inequality and Marginalization: Caste and Class",
-        "Social Stratification"
-       ],
-       [
-        "Status and Power",
-        "Social Stratification"
-       ],
-       [
-        "Gender, Sexuality and Disability",
-        "Social Stratification"
-       ],
-       [
-        "Race, Tribe and Ethnicity",
-        "Social Stratification"
-       ],
-       [
-        "Evolution and Diffusion",
-        "Social Change"
-       ],
-       [
-        "Modernization and Development",
-        "Social Change"
-       ],
-       [
-        "Social Transformations and Globalization",
-        "Social Change"
-       ],
-       [
-        "Social Mobility –Sanskritization, Westernization, Educational and Occupational change",
-        "Social Change"
-       ]
+       "Social structure, status and role",
+       "Culture, values and norms",
+       "Socialisation and the self",
+       "Community, network, identity and diaspora",
+       "Habitus, agency and personhood",
+       "Bureaucracy, power and authority",
+       "Economy and polity as institutions",
+       "Religion",
+       "Education, law and customs",
+       "Caste and class",
+       "Gender, sexuality and disability",
+       "Race, tribe and ethnicity",
+       "Theories of social change",
+       "Modernisation, development and globalisation",
+       "Social mobility, Sanskritisation and Westernisation"
       ]
      },
      {
       "name": "Agrarian Sociology and Rural Transformation",
       "topics": [
-       "Rural and Peasant Society",
-       "Caste- Tribe Distinction and Continuum",
-       "Agrarian Social Structure and Emergent Class Relations",
-       "Land Ownership and Agrarian Relations",
-       "Decline of Agrarian Economy, De-Peasantization and Agrarian Change",
-       "Agrarian Unrest and Peasant Movements",
-       "Feudalism, Mode of production debate",
+       "Rural and peasant society and the caste–tribe continuum",
+       "Agrarian social structure and class relations",
+       "Feudalism and the mode of production debate",
+       "De-peasantisation and agrarian change",
        "Land reforms",
-       "Panchayati Raj",
-       "Rural development programmes and community development",
-       "Green revolution and agricultural change",
-       "Peasants and farmers movements"
+       "Panchayati Raj and rural development",
+       "Green Revolution",
+       "Peasant and farmers' movements"
       ]
      },
      {
-      "name": "Family, Marriage and Kinship; Theoretical Approaches",
+      "name": "Family, Marriage and Kinship",
       "topics": [
-       "Structural- Functionalist, Alliance and Cultural",
-       "Gender Relations and Power Dynamics",
-       "Inheritance, Succession and Authority",
-       "Gender, Sexuality and Reproduction",
-       "Children, Youth and Elderly",
-       "Emotions and Family",
-       "Emergent Forms of Family",
-       "Changing Marriage Practices",
-       "Changing Care and Support Systems",
-       "Family Laws",
-       "Domestic Violence and Crime against Women",
-       "Honour Killing"
+       "Theoretical approaches to kinship",
+       "Gender, power, inheritance and authority in the family",
+       "Reproduction, children, youth and the elderly",
+       "Emotions and emergent forms of family",
+       "Changing marriage practices and care systems",
+       "Family laws",
+       "Domestic violence and honour killing"
       ]
      },
      {
-      "name": "Indian Society/Sociology of India",
+      "name": "Sociology of India",
       "topics": [
-       "Colonial, Nationalist, Indological perspectives (G.S. Ghurye)",
-       "Structural-Functional approach (M.N. Srinivas)",
-       "Dialectical approach (A.R. Desai)",
-       "Subaltern studies (R. Guha)",
-       "Non Brahmin perspectives (Phule, Dr",
-       "Babasaheb Ambedkar)",
-       "Feminist perspectives (Leela Dube, Sharmila Rege)",
-       "Social Institutions – Family, Kinship, Household, Village and Urban Settings",
-       "Social Stratification – Caste, Class, Tribe and Gender",
-       "Tradition and Modernity (M.N. Srinivas, Yogendra Singh, Dipankar Gupta)",
-       "Peasants and agrarian sociology (Andre Beteille, A.R. Desai, D.N. Dhanagare)",
-       "Social Movement (T.K. Oommen), Village studies",
-       "Communalism and Secularism"
+       "Indological perspective: G. S. Ghurye",
+       "Structural-functional approach: M. N. Srinivas",
+       "Dialectical approach: A. R. Desai",
+       "Subaltern studies",
+       "Non-Brahmin perspectives: Phule and Ambedkar",
+       "Feminist perspectives: Leela Dube and Sharmila Rege",
+       "Village studies, household and urban settings",
+       "Tradition and modernity",
+       "Communalism and secularism"
       ]
      },
      {
       "name": "Social Movements",
       "topics": [
-       [
-        "Nature, Definitions, Characteristics",
-        "Introduction to Social Movements"
-       ],
-       [
-        "Social Movement and Social Change",
-        "Introduction to Social Movements"
-       ],
-       [
-        "Types of social movements (Reform, Rebellion, Revival, Revolution, Insurrection, Counter Movement)",
-        "Introduction to Social Movements"
-       ],
-       [
-        "Structural–functional",
-        "Theories of Social Movements"
-       ],
-       [
-        "Marxist",
-        "Theories of Social Movements"
-       ],
-       [
-        "Resource Mobilization Theory",
-        "Theories of Social Movements"
-       ],
-       [
-        "New Social Movements",
-        "Theories of Social Movements"
-       ],
-       [
-        "Social Movement in India with Specific Reference to Social Basis, Leadership, Ideology and Actions: Peasant movement",
-        "Theories of Social Movements"
-       ],
-       [
-        "Labour movement",
-        "Theories of Social Movements"
-       ],
-       [
-        "Dalit movement",
-        "Theories of Social Movements"
-       ],
-       [
-        "Women’s movement, Environmental movement",
-        "Theories of Social Movements"
-       ],
-       [
-        "Social movement and its relationship with state and civil society",
-        "Social Movements, Civil Society and Globalization"
-       ],
-       [
-        "Social movements and impact of globalization: Debates",
-        "Social Movements, Civil Society and Globalization"
-       ],
-       [
-        "Issues of citizenship",
-        "Social Movements, Civil Society and Globalization"
-       ]
+       "Nature and types of social movements",
+       "Theories of social movements",
+       "Peasant and labour movements in India",
+       "Dalit movement",
+       "Women's and environmental movements",
+       "Social movements, state, civil society and globalisation",
+       "Citizenship"
       ]
      },
      {
       "name": "Sociology of Development",
       "topics": [
-       [
-        "Definitions and Indices",
-        "Perspectives on the Study of Development"
-       ],
-       [
-        "Liberal (Modernization theory), Marxist, and Neo-Marxist Perspectives (Dependency theory, World Systems)",
-        "Perspectives on the Study of Development"
-       ],
-       [
-        "Transforming Communities: Maps and Models",
-        "The Micro-Politics of Development"
-       ],
-       [
-        "Knowledge and Power in Development",
-        "The Micro-Politics of Development"
-       ],
-       [
-        "Re-inventing Development: Subaltern Movements",
-        "The Micro-Politics of Development"
-       ],
-       [
-        "Post- colonial development",
-        "The Micro-Politics of Development"
-       ],
-       [
-        "Decentralization and devolution",
-        "The Micro-Politics of Development"
-       ],
-       [
-        "Participatory approaches",
-        "The Micro-Politics of Development"
-       ],
-       [
-        "Post-development perspectives (Escobar)",
-        "Development and its critique"
-       ],
-       [
-        "Alternative development paradigms",
-        "Development and its critique"
-       ],
-       [
-        "Feminist critique",
-        "Development and its critique"
-       ],
-       [
-        "Human development, development induced dispossession",
-        "Development and its critique"
-       ]
+       "Concepts and indices of development",
+       "Modernisation, dependency and world-systems theories",
+       "Knowledge, power and the micro-politics of development",
+       "Decentralisation and participatory development",
+       "Post-colonial and post-development perspectives",
+       "Feminist critique and alternative development",
+       "Human development and development-induced displacement"
       ]
      }
     ]
