@@ -908,6 +908,176 @@ const CONTENT: ContentSet[] = [
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
   ...Object.entries({ ...XH_MICRO, ...XH_MACRO, ...XH_QUANT, ...XH_ENGLISH, ...XH_THEORY, ...XH_GRAMMAR, ...XH_MEANING, ...XH_APPLIED, ...XH_INDIAN_PHILOSOPHY, ...XH_WESTERN_PHILOSOPHY, ...XH_CONTEMPORARY, ...XH_PSYCH_BASIS, ...XH_PSYCH_APPLIED, ...XH_SOCIO_THEORY, ...XH_SOCIO_CONCEPTS, ...XH_SOCIO_INDIA }).map(([subject, topics]): ContentSet => ({ branches: ["XH"], subject, topics })),
+  // XL: chemistry, biochemistry, molecular biology, microbiology, immunology, plant biotechnology, ecology, evolution, behaviour and food technology topics shared with CY, BT, EY and XE.
+  ...Object.entries({
+    "Atomic Structure and Periodicity": {
+      ...pick(PH_QUANTUM["Quantum Mechanics"], "Wave–particle duality and the wavefunction", "Uncertainty principle"),
+    },
+    "Structure and Bonding": {
+      ...pick(CY_PHYSICAL["Chemical Bonding"], "MO diagrams of homo- and heteronuclear diatomics", "Hybridisation"),
+      ...pick(CY_INORGANIC["Main Group Elements"], "VSEPR and shapes of molecules", "Acid–base concepts: Lewis, Brønsted and HSAB"),
+    },
+    "S, p and d Block Elements": {
+      ...pick(CY_INORGANIC["Main Group Elements"], "Hydrides, halides, oxides and oxoacids"),
+      ...pick(CY_INORGANIC["Transition Metals"], "Coordination compounds: structure and isomerism", "Crystal field theory, CFSE and Jahn–Teller distortion", "Magnetic properties of complexes"),
+    },
+    "Bioinorganic Chemistry": {
+      ...pick(CY_STRUCTURE["Bioinorganic Chemistry"], "Oxygen binding and transport: haemoglobin and myoglobin", "Electron-transfer proteins: cytochromes and iron–sulfur proteins"),
+    },
+    "Electrochemistry": {
+      ...pick(CY_DYNAMICS["Solutions and Electrochemistry"], "Ionic mobility, conductivity and Kohlrausch's law", "Nernst equation and cell thermodynamics"),
+    },
+    "Reaction Kinetics": {
+      ...pick(CH_TRANSFER["Chemical Reaction Engineering"], "Kinetics of homogeneous reactions", "Enzyme and microbial kinetics"),
+    },
+    "Thermodynamics": {
+      ...pick(ME_THERMAL["Thermodynamics"], "Zeroth and first laws", "Second law and entropy"),
+      ...pick(CY_PHYSICAL["Chemical Thermodynamics"], "Thermochemistry and standard states"),
+      ...pick(MT_THERMO["Thermodynamics"], "Free energy functions and criteria of equilibrium"),
+      ...pick(CH_BASICS["Chemical Engineering Thermodynamics"], "Chemical reaction equilibrium"),
+    },
+    "Structure-Reactivity Correlations and Organic Reaction Mechanisms": {
+      ...pick(CY_STRUCTURE["General Concepts"], "Acidity and basicity of organic compounds", "Aromaticity"),
+      ...pick(CY_STRUCTURE["Stereochemistry"], "Chirality, absolute configuration and optical purity", "Geometrical isomerism and atropisomerism", "Conformational analysis"),
+      ...pick(CY_SYNTHESIS["Types of Reactions"], "Nucleophilic substitution: SN1 and SN2", "Elimination reactions", "Aromatic substitution"),
+      ...pick(CY_PERICYCLIC["Oxidation"], "Hydroboration–oxidation"),
+    },
+    "Chemistry of Biomolecules": {
+      ...pick(CY_NATURAL["Biomolecules"], "Amino acids: physicochemical properties", "Protein sequencing and structure", "Nucleic acids", "Carbohydrates: mono- and disaccharides"),
+    },
+    "Structure and Function of Biomolecules": {
+      ...pick(ES_BIO["Cell Chemistry and Cell Biology"], "Biomolecules: proteins, nucleic acids, lipids and polysaccharides"),
+    },
+    "Enzymes and General Principles of Metabolism": {
+      ...pick(ES_BIO["Microbial Metabolism"], "Enzymes and enzyme kinetics"),
+      ...pick(BT_BIOLOGY["Biochemistry"], "Enzyme classification and catalytic mechanisms", "Regulation of metabolism"),
+    },
+    "Metabolic Pathways and Associated Disorders": {
+      ...pick(ES_BIO["Microbial Metabolism"], "Glycolysis, TCA cycle and electron transport"),
+      ...pick(BT_BIOLOGY["Biochemistry"], "Fatty acid oxidation and lipid metabolism", "Amino acid and nucleotide metabolism", "Photosynthesis"),
+      ...pick(CY_STRUCTURE["Bioinorganic Chemistry"], "Nitrogen fixation and nitrogenase"),
+    },
+    "Analytical Techniques": {
+      ...pick(BT_PROCESS["Upstream and Downstream Processing"], "Chromatography"),
+      ...pick(BT_TOOLS["Analytical Tools"], "Electrophoresis", "Immunoassays: ELISA, RIA and immunoblotting", "Flow cytometry"),
+      ...pick(BT_TOOLS["Molecular Tools"], "DNA–protein and protein–protein interaction methods", "DNA sequencing: Sanger and next-generation", "Polymerase chain reaction", "Site-directed mutagenesis"),
+      ...pick(IN_SENSORS["Instrument Networks and Optical Instrumentation"], "Spectrophotometry and mass spectrometry"),
+      ...pick(BT_BIOLOGY["Immunology"], "Polyclonal and monoclonal antibodies"),
+    },
+    "Cell Structure and Function": {
+      ...pick(BT_MOLECULAR["Cell Biology"], "Eukaryotic cell structure", "Post-translational modifications and protein trafficking", "Cell signalling and signal transduction"),
+      ...pick(BT_BIOLOGY["Biochemistry"], "Biological membranes and transport"),
+      ...pick(BT_BIOLOGY["Microbiology"], "Two-component signalling systems"),
+    },
+    "Gene Expression and Its Regulation, and DNA Repair": {
+      ...pick(BT_MOLECULAR["Molecular Biology"], "DNA replication", "Transcription and RNA processing", "Translation", "Mutation, DNA damage and repair", "Regulation of gene expression in eukaryotes"),
+    },
+    "Plant Systematics": {
+      ...pick(EY_EVOLUTION["Diversity of Life"], "Classical taxonomy and cladistics"),
+    },
+    "Genetics and Genomics": {
+      ...pick(BT_MOLECULAR["Cell Biology"], "Cell cycle and its control"),
+      ...pick(EY_EVOLUTION["Population and Quantitative Genetics"], "Mendelian genetics", "Epistasis and epigenetic inheritance"),
+      ...pick(BT_MOLECULAR["Genetics and Evolutionary Biology"], "Linkage, recombination and chromosome mapping", "Extrachromosomal inheritance", "Transposable elements"),
+      ...pick(BT_MOLECULAR["Molecular Biology"], "Non-coding RNA and RNA interference"),
+      ...pick(BT_TOOLS["Molecular Tools"], "Genomics and proteomics"),
+      ...pick(BT_TOOLS["Computational Tools"], "Biological databases and search tools"),
+    },
+    "Plant Breeding, Genetic Modification, Genome Editing": {
+      ...pick(BT_PROCESS["Plant Biotechnology"], "Totipotency, organogenesis and regeneration", "Artificial seeds and somaclonal variation", "Protoplast fusion: somatic hybrids and cybrids", "Gene transfer methods for transgenic plants", "Plastid transformation"),
+      ...pick(BT_PROCESS["Animal Biotechnology"], "Cell preservation and cryopreservation"),
+      ...pick(BT_TOOLS["Molecular Tools"], "CRISPR–Cas genome editing"),
+    },
+    "Ecology and Environment": {
+      ...pick(EY_ECOLOGY["Community Ecology"], "Community assembly, structure and succession"),
+      ...pick(EY_ECOLOGY["Ecosystem Ecology"], "Food webs and energy flow", "Carbon and nitrogen cycles", "Global biomes and biogeographic realms", "Biogeography, flora and fauna of India"),
+      ...pick(EY_BEHAVIOUR["Global Change"], "Climate change: causes, impacts, adaptation and mitigation"),
+      ...pick(EY_EVOLUTION["Macroevolution"], "Speciation and extinction"),
+      ...pick(EY_BEHAVIOUR["Biodiversity and Conservation"], "Endemism, hotspots and protected areas", "Global conservation initiatives: CBD, IUCN and CITES"),
+    },
+    "Methods in Microbiology": {
+      ...pick(BT_TOOLS["Analytical Tools"], "Microscopy: light, fluorescence, confocal and electron"),
+    },
+    "Microbial Taxonomy and Diversity": {
+      ...pick(ES_BIO["Microorganisms"], "Classification and diversity of microorganisms"),
+      ...pick(BT_BIOLOGY["Microbiology"], "Viruses: structure and classification"),
+    },
+    "Prokaryotic Cells: Structure and Function": {
+      ...pick(ES_BIO["Cell Chemistry and Cell Biology"], "Cell structure, membranes and cell walls"),
+    },
+    "Microbial Growth": {
+      ...pick(ES_BIO["Growth and Control of Microorganisms"], "Microbial growth and Monod kinetics", "Batch and continuous culture"),
+    },
+    "Microbial Diseases and Host Pathogen Interaction": {
+      ...pick(BT_BIOLOGY["Microbiology"], "Microbial diseases and host–pathogen interactions"),
+      ...pick(BT_BIOLOGY["Immunology"], "Innate immunity and inflammation", "Humoral and cell-mediated immunity", "Immunological memory and vaccines", "Tolerance, autoimmunity and immunodeficiency"),
+    },
+    "Microbial Genetics": {
+      ...pick(BT_BIOLOGY["Microbiology"], "Operons: lac, trp and ara"),
+    },
+    "Microbial Ecology": {
+      ...pick(BT_TOOLS["Computational Tools"], "Omics and metagenomics"),
+    },
+    "Animal Diversity": {
+      ...pick(EY_EVOLUTION["Molecular Evolution and Phylogenetics"], "Phylogenetic methods: parsimony, likelihood and Bayesian"),
+    },
+    "Evolution": {
+      ...pick(EY_EVOLUTION["Diversity of Life"], "Origin and history of life on Earth"),
+      ...pick(EY_EVOLUTION["Fundamentals of Evolution"], "Lamarckism and Darwinism", "Natural selection, fitness and adaptation"),
+      ...pick(EY_EVOLUTION["Macroevolution"], "Species concepts", "Speciation and extinction"),
+    },
+    "Genetics": {
+      ...pick(EY_EVOLUTION["Population and Quantitative Genetics"], "Mendelian genetics", "Hardy–Weinberg equilibrium"),
+      ...pick(BT_MOLECULAR["Genetics and Evolutionary Biology"], "Chromosomal variation and sex determination", "Extrachromosomal inheritance", "Linkage, recombination and chromosome mapping", "Human genetic disorders"),
+    },
+    "Cell Biology": {
+      ...pick(BT_TOOLS["Analytical Tools"], "Microscopy: light, fluorescence, confocal and electron"),
+      ...pick(BT_MOLECULAR["Cell Biology"], "Eukaryotic cell structure", "Cell cycle and its control"),
+    },
+    "Gene Expression in Eukaryotes": {
+      ...pick(BT_MOLECULAR["Molecular Biology"], "Regulation of gene expression in eukaryotes"),
+      ...pick(BT_MOLECULAR["Genetics and Evolutionary Biology"], "Transposable elements"),
+    },
+    "Animal Anatomy and Physiology": {
+      ...pick(BM_BODY["Physiological Systems"], "Respiratory system", "Circulatory system", "Nervous system", "Excretory system", "Endocrine system"),
+    },
+    "Parasitology and Immunology": {
+      ...pick(BT_BIOLOGY["Immunology"], "Lymphoid organs and cells of the immune system", "Humoral and cell-mediated immunity"),
+    },
+    "Development Biology": {
+      ...pick(BT_PROCESS["Animal Biotechnology"], "Stem cell technology"),
+    },
+    "Ecology": {
+      ...pick(EY_ECOLOGY["Fundamental Concepts"], "Ecosystem components and levels of organisation", "Niches and habitats"),
+      ...pick(EY_ECOLOGY["Ecosystem Ecology"], "Food webs and energy flow", "Carbon and nitrogen cycles"),
+      ...pick(EY_ECOLOGY["Population Ecology"], "Exponential and logistic growth"),
+      ...pick(EY_ECOLOGY["Community Ecology"], "Species richness, evenness and diversity indices"),
+      ...pick(EY_BEHAVIOUR["Biodiversity and Conservation"], "Global conservation initiatives: CBD, IUCN and CITES", "Endemism, hotspots and protected areas"),
+    },
+    "Animal Behaviour": {
+      ...pick(EY_BEHAVIOUR["Ethology and Sensory Ecology"], "Proximate and ultimate causes of behaviour", "Innate and learned behaviour", "Animal communication"),
+      ...pick(EY_BEHAVIOUR["Foraging and Reproduction"], "Mating systems", "Sexual selection and sexual conflict", "Territoriality and space use"),
+      ...pick(EY_BEHAVIOUR["Social Behaviour"], "Kin selection and Hamilton's rule"),
+    },
+    "Food Chemistry and Nutrition": {
+      ...pick(XE_FOOD["Food Chemistry and Nutrition"], "Carbohydrates in foods: structure and functionality", "Starch gelatinisation and retrogradation", "Food proteins: classification and denaturation", "Food lipids: rancidity and oxidation", "Food pigments and flavours", "Balanced diet and protein quality", "Vitamins and minerals in nutrition", "Anti-nutrients, nutraceuticals and functional foods", "Food adulteration and its detection", "Chemical changes during processing: browning reactions"),
+      ...pick(ES_BIO["Microbial Metabolism"], "Enzymes and enzyme kinetics"),
+    },
+    "Food Microbiology": {
+      ...pick(XE_FOOD["Food Microbiology"], "Microbial growth and thermal death kinetics: D, z and F values", "Food spoilage microorganisms", "Foodborne pathogens", "Fermented foods", "Probiotics, prebiotics and synbiotics"),
+    },
+    "Food Products Technology": {
+      ...pick(XE_FOOD_PRODUCTS["Food Products Technology"], "Thermal processing: blanching, pasteurisation and sterilisation", "Chilling and freezing of foods", "Dehydration and intermediate moisture foods", "Preservatives, additives and hurdle technology", "Non-thermal and novel processing technologies", "Food packaging", "Cereal processing: rice, wheat and maize", "Bakery and extruded products", "Pulse and oilseed processing", "Fruit and vegetable products", "Dairy products", "Meat, poultry and fish processing", "Tea, coffee, cocoa and spices", "Food waste utilisation", "Food safety, quality standards and HACCP"),
+    },
+    "Food Engineering": {
+      ...pick(CH_BASICS["Process Calculations"], "Material balances without reaction", "Energy balances"),
+      ...pick(XE_FOOD["Food Engineering"], "Size reduction, homogenisation and mechanical separations", "Spray drying and freeze drying", "Food freezing and crystallisation"),
+      ...pick(ME_FLUIDS["Heat Transfer"], "Heat exchangers: LMTD and NTU methods"),
+      ...pick(CH_TRANSFER["Mass Transfer Fundamentals"], "Fick's laws"),
+      ...pick(CH_TRANSFER["Heat Transfer Equipment"], "Evaporators: single and multiple effect"),
+      ...pick(CH_TRANSFER["Mass Transfer Operations"], "Drying", "Humidification and dehumidification"),
+    },
+  }).map(([subject, topics]): ContentSet => ({ branches: ["XL"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
