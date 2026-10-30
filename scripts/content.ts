@@ -135,6 +135,7 @@ import { XH_PSYCH_APPLIED } from "./content/xh-psych-applied";
 import { XH_SOCIO_THEORY } from "./content/xh-socio-theory";
 import { XH_SOCIO_CONCEPTS } from "./content/xh-socio-concepts";
 import { XH_SOCIO_INDIA } from "./content/xh-socio-india";
+import { XL_CHEMISTRY } from "./content/xl-chemistry";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -173,7 +174,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-*, cy-*, st-*, ar-*, gg-*, xe-* and xh-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-*, cy-*, st-*, ar-*, gg-*, xe-*, xh-* and xl-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics }),
@@ -1078,6 +1079,7 @@ const CONTENT: ContentSet[] = [
       ...pick(CH_TRANSFER["Mass Transfer Operations"], "Drying", "Humidification and dehumidification"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XL"], subject, topics })),
+  ...Object.entries({ ...XL_CHEMISTRY }).map(([subject, topics]): ContentSet => ({ branches: ["XL"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
