@@ -9251,109 +9251,111 @@
      {
       "name": "Atomic Structure and Periodicity",
       "topics": [
-       "Planck’s quantum theory",
-       "Wave particle duality",
+       "Planck's quantum theory and the photoelectric effect",
+       "Wave–particle duality and the wavefunction",
        "Uncertainty principle",
-       "Comparison between Bohr’s model and quantum mechanical model of hydrogen atom",
-       "Electronic configuration of atoms and ions",
-       "Hund’s rule and Pauli’s exclusion principle",
-       "Periodic table and periodic properties: ionization energy, electron affinity, electronegativity and atomic size"
+       "Bohr model versus the quantum mechanical model of hydrogen",
+       "Electronic configuration, Aufbau, Hund's rule and Pauli principle",
+       "Periodic properties: ionisation energy, electron affinity, electronegativity and size"
       ]
      },
      {
       "name": "Structure and Bonding",
       "topics": [
        "Ionic and covalent bonding",
-       "MO and VB approaches for diatomic molecules",
-       "VSEPR theory and shape of molecules",
-       "Hybridization",
-       "Resonance",
-       "Dipole moment",
-       "Structure parameters such as bond length",
-       "Bond angle and bond energy",
+       "MO diagrams of homo- and heteronuclear diatomics",
+       "VSEPR and shapes of molecules",
+       "Hybridisation",
+       "Resonance and dipole moment",
+       "Bond length, bond angle and bond energy",
        "Hydrogen bonding and van der Waals interactions",
-       "Ionic solids, ionic radii and lattice energy (Born‐ Haber cycle)",
-       "HSAB principle"
+       "Ionic solids, lattice energy and the Born–Haber cycle",
+       "Acid–base concepts: Lewis, Brønsted and HSAB"
       ]
      },
      {
       "name": "S, p and d Block Elements",
       "topics": [
-       "Oxides, halides and hydrides of alkali, alkaline earth metals, B, Al, Si, N, P, and S. General characteristics of 3d elements",
-       "Coordination complexes: valence bond and crystal field theory, colour, geometry, magnetic properties and isomerism"
+       "Hydrides, halides, oxides and oxoacids",
+       "General characteristics of 3d elements",
+       "Coordination compounds: structure and isomerism",
+       "Crystal field theory, CFSE and Jahn–Teller distortion",
+       "Magnetic properties of complexes"
       ]
      },
      {
       "name": "Bioinorganic Chemistry",
       "topics": [
-       "Oxygen transport and storage metalloproteins (hemoglobin, myoglobin, hemocyanin)",
-       "Electron transport Fe-S metalloproteins",
-       "Carbonic anhydrase and Cu-Zn Superoxide dismutase"
+       "Oxygen binding and transport: haemoglobin and myoglobin",
+       "Electron-transfer proteins: cytochromes and iron–sulfur proteins",
+       "Carbonic anhydrase and Cu–Zn superoxide dismutase"
       ]
      },
      {
       "name": "Chemical Equilibria",
       "topics": [
-       "Osmotic pressure",
-       "Elevation of boiling point and depression of freezing point",
-       "Ionic equilibria in solution",
-       "Solubility product",
-       "Common ion effect",
-       "Hydrolysis of salts",
-       "Buffer and their applications",
-       "Equilibrium constants (Kc, Kp, and KX) for homogeneous reactions"
+       "Colligative properties: osmotic pressure, boiling-point elevation and freezing-point depression",
+       "Ionic equilibria, solubility product and common ion effect",
+       "Hydrolysis of salts and buffer solutions",
+       "Equilibrium constants Kc, Kp and Kx"
       ]
      },
      {
       "name": "Electrochemistry",
       "topics": [
-       "Conductance, Kohlrausch law, cell potentials, EMF, Nernst equation, thermodynamic aspects and their applications"
+       "Ionic mobility, conductivity and Kohlrausch's law",
+       "Nernst equation and cell thermodynamics"
       ]
      },
      {
       "name": "Reaction Kinetics",
       "topics": [
-       "Rate constant, order of reaction, molecularity, activation energy, zero, first and second order kinetics, catalysis and elementary enzyme reactions",
-       "Reversible and irreversible inhibition of enzymes"
+       "Kinetics of homogeneous reactions",
+       "Arrhenius equation, activation energy and catalysis",
+       "Enzyme and microbial kinetics",
+       "Reversible and irreversible enzyme inhibition"
       ]
      },
      {
       "name": "Thermodynamics",
       "topics": [
-       "Qualitative treatment of state and path functions",
-       "First law",
-       "Reversible and irreversible processes",
-       "Internal energy",
-       "Enthalpy",
-       "Kirchoff equation",
-       "Heat of reaction",
-       "Hess’s law",
-       "Heat of formation",
-       "Second law, entropy and free energy",
-       "Gibbs‐Helmholtz equation, free energy change and spontaneity, Free energy changes from equilibrium constant"
+       "State and path functions; reversible and irreversible processes",
+       "Zeroth and first laws",
+       "Thermochemistry and standard states",
+       "Second law and entropy",
+       "Free energy functions and criteria of equilibrium",
+       "Chemical reaction equilibrium"
       ]
      },
      {
       "name": "Structure-Reactivity Correlations and Organic Reaction Mechanisms",
       "topics": [
-       "Acids and bases, electronic and steric effects, Stereochemistry, optical and geometrical isomerism, tautomerism, conformers and concept of aromaticity",
-       "Elementary treatment of SN1, SN2, E1, E2 and radical reactions, Hoffmann/Saytzeff rules, addition reactions, Markownikoff rule and Kharasch effect",
-       "Elementary hydroboration reactions",
-       "Grignard’s reagents and their uses",
-       "Aromatic electrophilic substitutions, nucleophilic aromatic substitutions, and orientation effect as exemplified by various functional groups",
-       "Identification of common functional groups by chemical tests"
+       "Acidity and basicity of organic compounds",
+       "Electronic and steric effects; tautomerism",
+       "Chirality, absolute configuration and optical purity",
+       "Geometrical isomerism and atropisomerism",
+       "Conformational analysis",
+       "Aromaticity",
+       "Nucleophilic substitution: SN1 and SN2",
+       "Elimination reactions",
+       "Addition reactions: Markovnikov rule and the Kharasch effect",
+       "Hydroboration–oxidation",
+       "Grignard reagents and their uses",
+       "Aromatic substitution",
+       "Chemical tests for functional groups"
       ]
      },
      {
       "name": "Chemistry of Biomolecules",
       "topics": [
-       "Amino acids, proteins, nucleic acids and nucleotides",
-       "Peptide sequencing by chemical and enzymatic proteolytic methods",
-       "DNA sequencing by chemical and enzymatic methods",
-       "Carbohydrates (upto hexoses only)",
-       "Lipids (triglycerides only)",
-       "Principles of biomolecule purification-Ion exchange and gel filtration chromatography",
-       "Electronic absorption and fluorescence spectroscopy for the identification of biological molecules"
+       "Amino acids: physicochemical properties",
+       "Protein sequencing and structure",
+       "Nucleic acids",
+       "Chemical and enzymatic DNA sequencing",
+       "Carbohydrates: mono- and disaccharides",
+       "Triglycerides",
+       "Ion exchange and gel filtration chromatography",
+       "Absorption and fluorescence spectroscopy of biomolecules"
       ]
      }
     ]
@@ -9364,81 +9366,75 @@
      {
       "name": "Structure and Function of Biomolecules",
       "topics": [
-       "Organization of life",
-       "Importance of water",
-       "Structure and function of biomolecules: Carbohydrates, lipids, proteins, and nucleic acids",
-       "Protein structure, folding/misfolding, and function",
-       "Myoglobin, hemoglobin, lysozyme, ribonuclease A, carboxypeptidase, and chymotrypsin"
+       "Organisation of life and the importance of water",
+       "Biomolecules: proteins, nucleic acids, lipids and polysaccharides",
+       "Protein structure, folding and misfolding",
+       "Model proteins: myoglobin, haemoglobin, lysozyme, ribonuclease A, carboxypeptidase and chymotrypsin"
       ]
      },
      {
       "name": "Enzymes and General Principles of Metabolism",
       "topics": [
-       [
-        "Catalysis, specificity, and regulation, kinetics (up to two substrates), enzyme inhibitors",
-        "Enzymes"
-       ],
-       [
-        "Regulatory Enzymes",
-        "Enzymes"
-       ],
-       [
-        "Vitamins and coenzymes",
-        "Enzymes"
-       ],
-       [
-        "General principles of metabolism, hormonal regulation of metabolism",
-        "Enzymes"
-       ],
-       [
-        "Generation and utilization of ATP",
-        "Enzymes"
-       ]
+       "Enzymes and enzyme kinetics",
+       "Enzyme classification and catalytic mechanisms",
+       "Regulatory enzymes and allostery",
+       "Vitamins and coenzymes",
+       "Regulation of metabolism",
+       "Bioenergetics: generation and utilisation of ATP"
       ]
      },
      {
       "name": "Metabolic Pathways and Associated Disorders",
       "topics": [
-       "Glycolysis, TCA cycle, pentose phosphate pathway, oxidative phosphorylation, gluconeogenesis, and fatty acid metabolism",
-       "Metabolism of nitrogen-containing compounds: nitrogen fixation, amino acids, and nucleotides",
-       "Photosynthesis, photophosphorylation, Calvin cycle",
-       "Metabolic disorders (Sugars, amino acids, and lipids)"
+       "Glycolysis, TCA cycle and electron transport",
+       "Pentose phosphate pathway and gluconeogenesis",
+       "Fatty acid oxidation and lipid metabolism",
+       "Nitrogen fixation and nitrogenase",
+       "Amino acid and nucleotide metabolism",
+       "Photosynthesis",
+       "Inborn errors and metabolic disorders"
       ]
      },
      {
       "name": "Analytical Techniques",
       "topics": [
-       "Buffering against pH changes in biological systems, the Henderson-Hasselbalch equation",
-       "Ion exchange, size exclusion and affinity chromatography, Thin layer and paper chromatography, centrifugation",
-       "Characterization of biomolecules by electrophoresis",
-       "Analytical methods to study DNA-protein and protein–protein interactions",
-       "Lambert-Beer law, UV-visible, and fluorescence spectroscopy",
-       "Next-generation DNA sequencing, PCR, and site-directed mutagenesis",
-       "Antibody-antigen interaction",
-       "Immunological techniques: immunodiffusion, immune-electrophoresis, RIA and ELISA, flow cytometry",
-       "Monoclonal antibodies and their applications"
+       "Henderson–Hasselbalch equation and biological buffers",
+       "Chromatography",
+       "Centrifugation techniques",
+       "Electrophoresis",
+       "DNA–protein and protein–protein interaction methods",
+       "Spectrophotometry and mass spectrometry",
+       "DNA sequencing: Sanger and next-generation",
+       "Polymerase chain reaction",
+       "Site-directed mutagenesis",
+       "Antigen–antibody interactions, immunodiffusion and immunoelectrophoresis",
+       "Immunoassays: ELISA, RIA and immunoblotting",
+       "Flow cytometry",
+       "Polyclonal and monoclonal antibodies"
       ]
      },
      {
       "name": "Cell Structure and Function",
       "topics": [
-       "Cell structure and organelles",
-       "Biological membranes",
-       "Transport across membranes",
-       "Membrane assembly, Protein targeting and degradation",
-       "Biosignalling",
-       "Receptor-ligand interaction",
-       "Two-component system, hormones and neurotransmitters",
+       "Eukaryotic cell structure",
+       "Biological membranes and transport",
+       "Post-translational modifications and protein trafficking",
+       "Cell signalling and signal transduction",
+       "Receptor–ligand interactions",
+       "Two-component signalling systems",
+       "Hormones and neurotransmitters",
        "Toxins and ion channels"
       ]
      },
      {
       "name": "Gene Expression and Its Regulation, and DNA Repair",
       "topics": [
-       "DNA replication, transcription, and translation",
-       "DNA damage and repair",
+       "DNA replication",
+       "Transcription and RNA processing",
+       "Translation",
+       "Mutation, DNA damage and repair",
        "Nuclease accessibility methods",
-       "Biochemical regulation of gene expression"
+       "Regulation of gene expression in eukaryotes"
       ]
      }
     ]
@@ -9450,215 +9446,133 @@
       "name": "Plant Systematics",
       "topics": [
        "Botanical nomenclature",
-       "History of plant taxonomy",
-       "Diversity and classification of plants",
-       "APG system of plant classification",
-       "Major families such as Apiaceae, Apocynaceae, Asteraceae, Lamiaceae, Myrtaceae, Solanaceae, Verbenaceae, Poaceae and Orchidaceae",
-       "Phylogenetics and cladistics",
+       "History and systems of plant classification",
+       "APG system of classification",
+       "Major angiosperm families",
+       "Classical taxonomy and cladistics",
        "Molecular taxonomy and DNA barcoding",
-       "Centers for plant taxonomy and herbaria in India"
+       "Herbaria and taxonomic centres in India"
       ]
      },
      {
       "name": "Plant Anatomy",
       "topics": [
-       "Anatomy of root, stem and leaves, floral organs, embryo and young seedlings",
+       "Anatomy of root, stem and leaf",
        "Primary and secondary meristems",
-       "Stellar organization",
-       "Vascular system and their ontogeny",
-       "Xylem and phloem structure",
-       "Secondary growth in plants and wood anatomy",
-       "Plant cell structure and differences from animal cells"
+       "Stelar organisation and vascular ontogeny",
+       "Xylem and phloem",
+       "Secondary growth and wood anatomy",
+       "Plant cells versus animal cells"
       ]
      },
      {
-      "name": "Plant development; Cell and Tissue Morphogenesis",
+      "name": "Plant Development; Cell and Tissue Morphogenesis",
       "topics": [
-       "Life cycle of an angiosperm",
-       "Development of male and female gametophyte",
-       "Cell fate determination and tissue patterning",
-       "Spacing mechanisms in trichomes and stomata",
-       "Embryogenesis, organization and function of shoot and root apical meristems",
-       "Transition to flowering: photoperiodism and vernalization",
-       "ABC model of floral organ patterning, pollen germination, double fertilization, seed development",
-       "Xylem and phloem cell differentiation, photomorphogenesis",
-       "Phytochrome, cryptochrome, phototropin",
-       "Role of auxin, cytokinin, gibberellins, and brassinosteroids on plant development"
+       "Angiosperm life cycle and gametophyte development",
+       "Cell fate, tissue patterning and stomatal spacing",
+       "Embryogenesis and apical meristems",
+       "Photoperiodism and vernalisation",
+       "ABC model, double fertilisation and seed development",
+       "Photoreceptors and photomorphogenesis",
+       "Hormonal control of plant development"
       ]
      },
      {
       "name": "Plant Physiology and Biochemistry",
       "topics": [
-       "Plant water relations, mechanisms of uptake and transport of water, ions, solutes from soil to plants, apoplastic and symplastic transport mechanisms",
-       "Mechanism of stomatal movements, nitrogen metabolism, photosynthesis",
-       [
-        "Glycolysis, TCA cycle and electron transport chain",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Plant responses and mechanisms of abiotic stresses including drought, salinity, freezing and heat stress, metal toxicity",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Role of abscisic acid in abiotic stresses",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Structure and function of biomolecules (proteins, carbohydrates, lipids, nucleic acid), enzyme kinetics",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Structure and biosynthesis of major plant secondary metabolites (alkaloids, terpenes, phenylpropanoids, flavonoids)",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Biosynthesis",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Mechanism of action and physiological effects of auxin",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Cytokinin",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Gibberellic acids",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Brassinosteroid",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Ethylene",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Strigolactone",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Abscisic acid",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Salicylic and jasmonic acid",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Plant peptide hormones",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Concept of hormone-receptor-repressor",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ],
-       [
-        "Senescence and programmed cell death",
-        "C3, C4 and CAM cycles, photorespiration, respiration"
-       ]
+       "Plant water relations and transport",
+       "Stomatal movements",
+       "Nitrogen metabolism in plants",
+       "Light reactions of photosynthesis",
+       "C3, C4 and CAM pathways and photorespiration",
+       "Plant respiration",
+       "Abiotic stress responses and abscisic acid",
+       "Plant secondary metabolites",
+       "Auxin",
+       "Cytokinins and gibberellins",
+       "Ethylene, brassinosteroids and strigolactones",
+       "Salicylic acid, jasmonates and peptide hormones",
+       "Hormone–receptor–repressor signalling",
+       "Senescence and programmed cell death"
       ]
      },
      {
       "name": "Genetics and Genomics",
       "topics": [
-       "Cell cycle and cell division",
-       "Principles of Mendelian inheritance, linkage, recombination, genetic mapping",
-       "Extra chromosomal inheritance",
-       "Introduction to epigenetics",
-       "Gene silencing- transgene silencing, post transcriptional gene silencing, miRNA and siRNA",
-       "Evolution and organization of eukaryotic genome structure",
-       "Gene expression",
-       "Gene mutation and repair",
-       "Chromosomal aberrations (numerical: euploidy and aneuploidy and structural: deletion, duplication, inversion, translocation)",
-       "Transposons",
-       "Model organisms for functional genetics and genomics",
-       "Introduction to transcriptomics, proteomics and metabolomics",
-       "Large data analysis, bioinformatics, statistical analysis"
+       "Cell cycle and its control",
+       "Mendelian genetics",
+       "Linkage, recombination and chromosome mapping",
+       "Extrachromosomal inheritance",
+       "Epistasis and epigenetic inheritance",
+       "Non-coding RNA and RNA interference",
+       "Eukaryotic genome organisation and evolution",
+       "Chromosomal aberrations",
+       "Transposable elements",
+       "Model organisms in plant genetics",
+       "Genomics and proteomics",
+       "Biological databases and search tools"
       ]
      },
      {
       "name": "Plant Breeding, Genetic Modification, Genome Editing",
       "topics": [
-       "Principles, methods – selection, hybridization, heterosis",
+       "Selection, hybridisation and heterosis",
        "Male sterility",
-       "Genetic maps and molecular markers",
-       "Embryo rescue",
-       "Haploid and doubled haploids",
-       "Plant tissue culture: micropropagation",
-       "Embryo culture and in vitro regeneration",
-       "Somatic embryogenesis",
-       "Artificial seed",
-       "Cryopreservation",
-       "Somaclonal variation",
-       "Somatic cell hybridization",
-       "Marker-assisted selection",
-       "Gene transfer methods viz. direct and vector-mediated",
-       "Generation of transgenic plants",
-       "Introduction to genome editing: CRISPR/Cas9, Cre-Lox system to generate chimeras",
+       "Molecular markers and marker-assisted selection",
+       "Haploids, doubled haploids and embryo rescue",
+       "Totipotency, organogenesis and regeneration",
+       "Micropropagation and somatic embryogenesis",
+       "Artificial seeds and somaclonal variation",
+       "Cell preservation and cryopreservation",
+       "Protoplast fusion: somatic hybrids and cybrids",
+       "Gene transfer methods for transgenic plants",
        "Plastid transformation",
-       "Chemical mutagenesis"
+       "CRISPR–Cas genome editing",
+       "Cre-lox recombination and chemical mutagenesis"
       ]
      },
      {
       "name": "Economic and Applied Botany",
       "topics": [
-       "A general account of economically and medicinally important plants - cereals",
-       "Pulses",
-       "Plants yielding fibers",
-       "Timber",
-       "Sugar",
-       "Beverages",
-       "Oils",
-       "Rubber",
-       "Pigments",
-       "Dyes",
-       "Gums",
-       "Drugs and narcotics",
-       "Economic importance of algae, fungi, lichen and bacteria",
+       "Cereals and pulses",
+       "Fibre, timber, sugar and rubber plants",
+       "Beverages, oils, gums, dyes and pigments",
+       "Medicinal plants, drugs and narcotics",
+       "Economic importance of algae, fungi, lichens and bacteria",
        "Major Indian cash crops",
-       "Effect of industrialization on agricultural botany such as plastic on fiber economy",
-       "Genetically modified crops and its regulation eg",
-       "Bt cotton, Bt brinjal, golden rice etc",
+       "Genetically modified crops and their regulation",
        "Chemical biology of phytochemicals",
-       "Postharvest processing of tea and essential oil-bearing plants"
+       "Post-harvest processing of tea and essential oils"
       ]
      },
      {
       "name": "Plant Pathology",
       "topics": [
        "Nature and classification of plant diseases",
-       "Diseases of important crops caused by fungi",
-       "Bacteria",
-       "Nematodes and viruses",
-       "And their control measures (chemical and biological) mechanism(s) of pathogenesis",
-       "Resistance: basal",
-       "Systemic",
-       "Induced systemic resistance",
-       "Gene for gene concept",
-       "Molecular detection of pathogens",
-       "Plant-microbe interactions: symbionts and mycorrhiza, pathogens and pests",
-       "Signaling pathways in plant defence response",
-       "Salicylic acid (SA) and jasmonic acid (JA) in plant-pathogen and plant-herbivore interaction, necrosis",
-       "Calcium signalling in plants",
-       "Host-parasitic plant interaction (such as Cuscuta)"
+       "Fungal diseases of crops",
+       "Bacterial, viral and nematode diseases",
+       "Disease control and mechanisms of pathogenesis",
+       "Plant immunity: PTI, ETI and the gene-for-gene concept",
+       "Systemic acquired and induced systemic resistance",
+       "Molecular detection of plant pathogens",
+       "Plant–microbe interactions: symbionts and mycorrhiza",
+       "Defence signalling: salicylic acid, jasmonic acid and calcium",
+       "Parasitic plants"
       ]
      },
      {
       "name": "Ecology and Environment",
       "topics": [
-       "Ecosystems – types, dynamics, degradation, biogeochemical cycles, ecological succession",
-       "Food webs and energy flow through ecosystem",
-       "Vegetation types of the world, Indian vegetation types and biogeographical zones, climate and flora endemism",
-       "Pollution and global climate change",
+       "Community assembly, structure and succession",
+       "Food webs and energy flow",
+       "Carbon and nitrogen cycles",
+       "Global biomes and biogeographic realms",
+       "Biogeography, flora and fauna of India",
+       "Climate change: causes, impacts, adaptation and mitigation",
        "Speciation and extinction",
-       "Biodiversity and conservation strategies",
-       "Ecological hotspots",
-       "Afforestation",
-       "Habitat restoration",
-       "Plant interactions with other organisms",
+       "Endemism, hotspots and protected areas",
+       "Global conservation initiatives: CBD, IUCN and CITES",
+       "Afforestation and habitat restoration",
        "Epiphytes, parasites and endophytes"
       ]
      }
@@ -9670,182 +9584,111 @@
      {
       "name": "Historical Perspective",
       "topics": [
-       "Discovery of microbial world",
-       "Landmark discoveries relevant to the field of microbiology",
-       "Controversy over spontaneous generation",
-       "Role of microorganisms in transformation of organic matter and in the causation of diseases"
+       "Discovery of the microbial world and spontaneous generation",
+       "Germ theory and microbes in decomposition"
       ]
      },
      {
       "name": "Methods in Microbiology",
       "topics": [
-       "Pure culture techniques",
-       "Disinfection and Sterilization: principles, methods and assessment of efficacy",
-       "Principles of microbial nutrition",
-       "Enrichment culture techniques for isolation of microorganisms",
-       "Antigen and antibody detection methods for microbial diagnosis",
-       "Light-, phase contrast-, fluorescence- and electron-microscopy",
-       "PCR, Real-time PCR for quantitation of microbes",
-       "CRISPR-Cas"
+       "Pure culture and enrichment techniques",
+       "Sterilisation and disinfection",
+       "Microbial nutrition and culture media",
+       "Microscopy: light, fluorescence, confocal and electron",
+       "Serological diagnosis of infections",
+       "Real-time PCR for microbial quantitation",
+       "CRISPR–Cas as bacterial immunity"
       ]
      },
      {
       "name": "Microbial Taxonomy and Diversity",
       "topics": [
-       "Bacteria, Archea and their broad classification",
-       "Eukaryotic microbes: Yeasts, molds and protozoa",
-       "Viruses and their classification",
-       "Molecular approaches to microbial taxonomy and phylogeny"
+       "Classification and diversity of microorganisms",
+       "Eukaryotic microbes: yeasts, moulds and protozoa",
+       "Viruses: structure and classification",
+       "Molecular microbial taxonomy"
       ]
      },
      {
       "name": "Prokaryotic Cells: Structure and Function",
       "topics": [
-       "Cell walls, cell membranes and their biosynthesis",
-       "Mechanisms of solute transport across membranes",
-       "Flagella and Pili, Capsules, Cell inclusions like endospores and gas vesicles",
-       "Bacterial locomotion, including positive and negative chemotaxis"
+       "Cell structure, membranes and cell walls",
+       "Solute transport in bacteria",
+       "Flagella, pili, capsules and endospores",
+       "Bacterial motility and chemotaxis"
       ]
      },
      {
       "name": "Microbial Growth",
       "topics": [
-       "Definition of growth",
-       "Growth curve",
-       "Mathematical expression of exponential growth phase",
-       "Measurement of growth and growth yields",
-       "Synchronous growth",
-       "Continuous culture",
-       "Effect of environmental factors on growth",
+       "Growth curve and exponential growth kinetics",
+       "Measurement of growth and growth yield",
+       "Microbial growth and Monod kinetics",
+       "Batch and continuous culture",
+       "Synchronous growth and environmental effects on growth",
        "Sporulation",
-       "Quorum sensing",
-       "Bacterial biofilm and biofouling"
+       "Quorum sensing and biofilms"
       ]
      },
      {
       "name": "Microbial Metabolism",
       "topics": [
-       [
-        "Redox reactions and electron carriers",
-        "Energetics"
-       ],
-       [
-        "Electron transport and oxidative phosphorylation",
-        "Energetics"
-       ],
-       [
-        "An overview of metabolism",
-        "Energetics"
-       ],
-       [
-        "Glycolysis",
-        "Energetics"
-       ],
-       [
-        "Pentose-phosphate pathway",
-        "Energetics"
-       ],
-       [
-        "Entner-Doudoroff pathway",
-        "Energetics"
-       ],
-       [
-        "Glyoxalate pathway",
-        "Energetics"
-       ],
-       [
-        "The citric acid cycle",
-        "Energetics"
-       ],
-       [
-        "Fermentation",
-        "Energetics"
-       ],
-       [
-        "Aerobic and anaerobic respiration",
-        "Energetics"
-       ],
-       [
-        "Chemolithotrophy",
-        "Energetics"
-       ],
-       [
-        "Photosynthesis",
-        "Energetics"
-       ],
-       [
-        "Calvin cycle",
-        "Energetics"
-       ],
-       [
-        "Biosynthetic pathway for fatty acids synthesis",
-        "Energetics"
-       ],
-       [
-        "Common regulatory mechanisms in synthesis of amino acids",
-        "Energetics"
-       ],
-       [
-        "Regulation of major metabolic pathways",
-        "Energetics"
-       ]
+       "Microbial energetics: redox carriers and electron transport",
+       "Glucose catabolism: EMP, pentose phosphate and Entner–Doudoroff pathways",
+       "TCA and glyoxylate cycles",
+       "Fermentation",
+       "Anaerobic respiration and chemolithotrophy",
+       "Bacterial photosynthesis and the Calvin cycle",
+       "Biosynthesis and its regulation in microbes"
       ]
      },
      {
       "name": "Microbial Diseases and Host Pathogen Interaction",
       "topics": [
-       "Normal microbiota",
-       "Classification of infectious diseases",
-       "Reservoirs of infection",
-       "Nosocomial infection",
-       "Opportunistic infections",
-       "Emerging infectious diseases",
-       "Mechanism of microbial pathogenicity",
-       "Nonspecific defense of host",
-       "Antigens and antibodies",
-       "Humoral and cell mediated immunity",
-       "Vaccines",
-       "Passive immunization",
-       "Immune deficiency",
-       "Human diseases caused by viruses, bacteria, and pathogenic fungi"
+       "Normal microbiota and opportunistic infections",
+       "Epidemiology: reservoirs, nosocomial and emerging infections",
+       "Mechanisms of microbial pathogenicity",
+       "Microbial diseases and host–pathogen interactions",
+       "Innate immunity and inflammation",
+       "Humoral and cell-mediated immunity",
+       "Immunological memory and vaccines",
+       "Passive immunisation",
+       "Tolerance, autoimmunity and immunodeficiency",
+       "Human bacterial, viral and fungal diseases"
       ]
      },
      {
       "name": "Control of Micro-organisms: Chemotherapy/Antibiotics",
       "topics": [
        "General characteristics of antimicrobial drugs",
-       "Antibiotics: Classification, molecular mechanism of mode of action and resistance",
+       "Antibiotics: classes, modes of action and resistance",
        "Antifungal and antiviral drugs"
       ]
      },
      {
       "name": "Microbial Genetics",
       "topics": [
-       "Types of mutation",
-       "UV and chemical mutagens",
-       "Selection of mutants",
-       "Ames test for mutagenesis",
-       "Bacterial genetic system: transformation, conjugation, transduction, recombination, plasmids, transposons",
-       "DNA repair",
-       "Regulation of gene expression: repression and induction",
-       "Operon model",
-       "Bacterial genome with special reference to E.coli",
-       "Phage λ and its life cycle",
-       "RNA",
-       "Mutation in virus genomes, virus recombination and reassortment",
-       "Basic concept of microbial genomics",
-       "Cell cycle and cell division in lower eukaryotes"
+       "Mutations and mutagens",
+       "Mutant selection and the Ames test",
+       "Transformation, conjugation and transduction",
+       "Plasmids and bacterial transposons",
+       "Operons: lac, trp and ara",
+       "The E. coli genome",
+       "Phage λ life cycle",
+       "Mutation, recombination and reassortment in viruses",
+       "Microbial genomics",
+       "Cell cycle in yeast"
       ]
      },
      {
       "name": "Microbial Ecology",
       "topics": [
        "Microbial interactions",
-       "Carbon, sulphur and nitrogen cycles",
-       "Soil microorganisms associated with vascular plants",
+       "Microbial carbon, nitrogen and sulphur cycles",
+       "Rhizosphere microbes and symbiotic nitrogen fixation",
        "Bioremediation",
        "Uncultivable microorganisms",
-       "Basic concept of metagenomics and metatranscriptomics"
+       "Omics and metagenomics"
       ]
      }
     ]
@@ -9856,58 +9699,62 @@
      {
       "name": "Animal Diversity",
       "topics": [
-       "Systematics and classification of animals, phylogenetic relationships (based on classical and molecular phylogenetic tools)"
+       "Classification of non-chordates",
+       "Classification of chordates",
+       "Phylogenetic methods: parsimony, likelihood and Bayesian"
       ]
      },
      {
       "name": "Evolution",
       "topics": [
-       "Origin and history of life on earth, theories of evolution, natural selection, adaptation, speciation"
+       "Origin and history of life on Earth",
+       "Lamarckism and Darwinism",
+       "Natural selection, fitness and adaptation",
+       "Species concepts",
+       "Speciation and extinction"
       ]
      },
      {
       "name": "Genetics",
       "topics": [
-       "Basic Principles of inheritance",
+       "Mendelian genetics",
        "Molecular basis of heredity",
-       "Sex determination and sex-linked characteristics",
-       "Cytoplasmic inheritance",
-       "Linkage",
-       "Recombination and mapping of genes in eukaryotes",
-       "Population genetics",
-       "Genetic disorders",
-       "Roles of model organisms in understanding genetic principles"
+       "Chromosomal variation and sex determination",
+       "Extrachromosomal inheritance",
+       "Linkage, recombination and chromosome mapping",
+       "Hardy–Weinberg equilibrium",
+       "Human genetic disorders",
+       "Model organisms in genetics"
       ]
      },
      {
       "name": "Biochemistry and Molecular Biology",
       "topics": [
-       "Nucleic acids, proteins, lipids and carbohydrates",
-       "Replication, transcription and translation, Krebs cycle, glycolysis, enzyme catalysis, hormones and their actions, roles of vitamins and minerals"
+       "Hormone action, vitamins and minerals in animals"
       ]
      },
      {
       "name": "Cell Biology",
       "topics": [
-       "Basic principles of cellular microscopy",
-       "Structure of cell",
-       "Cytoskeletal organization",
-       "Cellular organelles and their structure and function",
-       "Cell cycle",
-       "Cell division",
-       "Chromosomes and chromatin structure"
+       "Microscopy: light, fluorescence, confocal and electron",
+       "Eukaryotic cell structure",
+       "Cytoskeleton",
+       "Cell cycle and its control",
+       "Mitosis and meiosis",
+       "Chromosome and chromatin structure"
       ]
      },
      {
-      "name": "Gene expression in Eukaryotes",
+      "name": "Gene Expression in Eukaryotes",
       "topics": [
-       "Eukaryotic genome organization and regulation of gene expression, transposable elements"
+       "Regulation of gene expression in eukaryotes",
+       "Transposable elements"
       ]
      },
      {
       "name": "Animal Anatomy and Physiology",
       "topics": [
-       "Comparative anatomy and physiology",
+       "Comparative anatomy of vertebrates",
        "Respiratory system",
        "Muscular system",
        "Circulatory system",
@@ -9922,48 +9769,50 @@
      {
       "name": "Parasitology and Immunology",
       "topics": [
-       "Nature of parasite, host-parasite relation, protozoan and helminthic parasites, the immune system, cellular and humoral immune response"
+       "Host–parasite relationships",
+       "Protozoan parasites",
+       "Helminth parasites",
+       "Lymphoid organs and cells of the immune system",
+       "Humoral and cell-mediated immunity"
       ]
      },
      {
       "name": "Development Biology",
       "topics": [
-       "Gametogenesis",
-       "Embryonic development",
-       "Cellular differentiation",
-       "Organogenesis",
+       "Gametogenesis and fertilisation",
+       "Cleavage, gastrulation and early development",
+       "Cell differentiation and organogenesis",
        "Metamorphosis",
-       "Model organisms used in developmental biology",
+       "Model organisms in developmental biology",
        "Genetic and molecular basis of development",
-       "Stem cells"
+       "Stem cell technology"
       ]
      },
      {
       "name": "Ecology",
       "topics": [
-       "The ecosystem",
-       "Animal distribution",
-       "Ecological niche and its contribution to ecological diversity",
-       "The food chain",
-       "Population dynamics",
-       "Species diversity",
-       "Zoogeography",
-       "Biogeochemical cycles",
-       "Conservation biology",
+       "Ecosystem components and levels of organisation",
+       "Animal distribution and zoogeography",
+       "Niches and habitats",
+       "Food webs and energy flow",
+       "Exponential and logistic growth",
+       "Species richness, evenness and diversity indices",
+       "Carbon and nitrogen cycles",
+       "Global conservation initiatives: CBD, IUCN and CITES",
        "Ecotoxicology",
-       "Biodiversity hotspots in India"
+       "Endemism, hotspots and protected areas"
       ]
      },
      {
       "name": "Animal Behaviour",
       "topics": [
-       "Type of animal behaviours and their evolution",
-       "Courtship",
-       "Mating and territoriality",
-       "Instinct",
-       "Learning and memory",
-       "Social behaviour across the animal taxa",
-       "Communication",
+       "Proximate and ultimate causes of behaviour",
+       "Innate and learned behaviour",
+       "Mating systems",
+       "Sexual selection and sexual conflict",
+       "Territoriality and space use",
+       "Kin selection and Hamilton's rule",
+       "Animal communication",
        "Pheromones"
       ]
      }
@@ -9975,387 +9824,65 @@
      {
       "name": "Food Chemistry and Nutrition",
       "topics": [
-       "Food Components Characterization and quantification techniques",
-       [
-        "Structure and functional properties of mono",
-        "Carbohydrates"
-       ],
-       [
-        "Oligo",
-        "Carbohydrates"
-       ],
-       [
-        "& poly- saccharides including starch",
-        "Carbohydrates"
-       ],
-       [
-        "Cellulose",
-        "Carbohydrates"
-       ],
-       [
-        "Pectic substances and dietary fibre",
-        "Carbohydrates"
-       ],
-       [
-        "Gelatinization and retrogradation of starch",
-        "Carbohydrates"
-       ],
-       [
-        "Classification and structure of proteins in food, Protein denaturation, functional properties of proteins and starch",
-        "Proteins"
-       ],
-       [
-        "Classification and structure of lipids, rancidity, polymerization and polymorphism",
-        "Lipids"
-       ],
-       [
-        "Carotenoids, chlorophylls, anthocyanins, tannins and myoglobin",
-        "Pigments"
-       ],
-       [
-        "Curcumin, betalains",
-        "Pigments"
-       ],
-       [
-        "Terpenes, esters, aldehydes, ketones and quinines",
-        "Food Flavours"
-       ],
-       [
-        "Enzymes: specificity, simple and inhibition kinetics, coenzymes, enzymatic and non- enzymatic browning, Food enzymology",
-        "Food Flavours"
-       ],
-       [
-        "Balanced diet",
-        "Nutrition"
-       ],
-       [
-        "Essential amino acids and essential fatty acids",
-        "Nutrition"
-       ],
-       [
-        "Protein efficiency ratio",
-        "Nutrition"
-       ],
-       [
-        "Water soluble and fat soluble vitamins",
-        "Nutrition"
-       ],
-       [
-        "Role of minerals in nutrition",
-        "Nutrition"
-       ],
-       [
-        "Co-factors",
-        "Nutrition"
-       ],
-       [
-        "Anti-nutrients",
-        "Nutrition"
-       ],
-       [
-        "Nutraceuticals",
-        "Nutrition"
-       ],
-       [
-        "Nutrient deficiency diseases",
-        "Nutrition"
-       ],
-       [
-        "Food Supplements, Concept of nutrigenomics",
-        "Nutrition"
-       ],
-       [
-        "Food adulteration (types of adulterants and their detection)",
-        "Nutrition"
-       ],
-       [
-        "Changes occurring in foods during different processing",
-        "Chemical and Biochemical Changes"
-       ],
-       [
-        "Changes occur in foods and food biopolymers (carbohydrates, proteins, lipids) during different processing",
-        "Chemical and Biochemical Changes"
-       ]
+       "Carbohydrates in foods: structure and functionality",
+       "Starch gelatinisation and retrogradation",
+       "Food proteins: classification and denaturation",
+       "Food lipids: rancidity and oxidation",
+       "Food pigments and flavours",
+       "Enzymes and enzyme kinetics",
+       "Balanced diet and protein quality",
+       "Vitamins and minerals in nutrition",
+       "Anti-nutrients, nutraceuticals and functional foods",
+       "Food adulteration and its detection",
+       "Chemical changes during processing: browning reactions"
       ]
      },
      {
       "name": "Food Microbiology",
       "topics": [
-       [
-        "Morphology of bacteria, yeast, mold and actinomycetes, spores and vegetative cells, gram-staining, Resistant bacteria",
-        "Characteristics of Microorganisms"
-       ],
-       [
-        "D-value, Z-value, F-value, Growth and death kinetics, serial dilution technique",
-        "Microbial Growth"
-       ],
-       [
-        "Spoilage microorganisms in different food products including milk, fish, meat, egg, cereals and their products",
-        "Food Spoilage"
-       ],
-       [
-        "Pathogens and non-pathogens including Staphylococcus, Salmonella, Shigella, Escherichia, Bacillus, Clostridium, and Aspergillus genera, Food borne diseases",
-        "Toxins from Microbes"
-       ],
-       [
-        "Curd, yoghurt, cheese, pickles, soya-sauce, sauerkraut, idli, dosa, vinegar, alcoholic beverages, and sausage",
-        "Fermented Foods and Beverages"
-       ],
-       [
-        "Probiotic microorganisms, their benefits, prebiotics, synbiotics",
-        "Probiotic foods"
-       ]
+       "Microbial growth and thermal death kinetics: D, z and F values",
+       "Food spoilage microorganisms",
+       "Foodborne pathogens",
+       "Fermented foods",
+       "Probiotics, prebiotics and synbiotics"
       ]
      },
      {
       "name": "Food Products Technology",
       "topics": [
-       [
-        "Food Components Characterization and quantification techniques",
-        "Processing Principles"
-       ],
-       [
-        "Quality analysis of raw and processed food products",
-        "Processing Principles"
-       ],
-       [
-        "Thermal processing (blanching, pasteurization, sterilization)",
-        "Processing Principles"
-       ],
-       [
-        "Chilling",
-        "Processing Principles"
-       ],
-       [
-        "Freezing",
-        "Processing Principles"
-       ],
-       [
-        "Dehydration",
-        "Processing Principles"
-       ],
-       [
-        "Addition of preservatives and food additives",
-        "Processing Principles"
-       ],
-       [
-        "Microwave",
-        "Processing Principles"
-       ],
-       [
-        "Radiowave",
-        "Processing Principles"
-       ],
-       [
-        "And Infrared processing",
-        "Processing Principles"
-       ],
-       [
-        "Irradiation",
-        "Processing Principles"
-       ],
-       [
-        "Fermentation",
-        "Processing Principles"
-       ],
-       [
-        "Hurdle technology",
-        "Processing Principles"
-       ],
-       [
-        "Intermediate moisture foods",
-        "Processing Principles"
-       ],
-       [
-        "Ultrasonication, HPP, Pulse Electric Field, Cold plasma",
-        "Non thermal technologies"
-       ],
-       [
-        "Packaging materials and their properties, aseptic packaging Active and Intelligent packaging, controlled and modified atmosphere storage",
-        "Food packaging and storage"
-       ],
-       [
-        "Microplastics in food",
-        "Food packaging and storage"
-       ],
-       [
-        "Cereal processing and products: milling of rice",
-        "Food packaging and storage"
-       ],
-       [
-        "Wheat",
-        "Food packaging and storage"
-       ],
-       [
-        "And maize",
-        "Food packaging and storage"
-       ],
-       [
-        "Pulse processing",
-        "Food packaging and storage"
-       ],
-       [
-        "Parboiling of paddy",
-        "Food packaging and storage"
-       ],
-       [
-        "Bread",
-        "Food packaging and storage"
-       ],
-       [
-        "Biscuits",
-        "Food packaging and storage"
-       ],
-       [
-        "Extruded products and ready to eat breakfast cereals",
-        "Food packaging and storage"
-       ],
-       [
-        "Meat Analogue and Plant-based milk alternatives",
-        "Food packaging and storage"
-       ],
-       [
-        "Expelling, solvent extraction, refining and hydrogenation",
-        "Oil Processing"
-       ],
-       [
-        "Extraction",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Clarification",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Concentration and packaging of fruit juice",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Jam",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Jelly",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Marmalade",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Squash",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Candies",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Tomato sauce",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Ketchup",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "And puree",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Potato chips",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Pickles",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Tea, coffee, cocoa, spice, extraction of essential oils and oleoresins from spices",
-        "Plantation crops processing and products"
-       ],
-       [
-        "Pasteurization and sterilization, cream, butter, ghee, ice- cream, cheese and milk powder",
-        "Milk and Milk Products Processing"
-       ],
-       [
-        "Processing of frozen, canned, and dried products, ready to eat products of fish and meat",
-        "Processing of animal products"
-       ],
-       [
-        "Curing, smoking, poultry processing, animal slaughtering",
-        "Processing of animal products"
-       ],
-       [
-        "Pectin from fruit wastes, uses of by-products from rice milling",
-        "Waste Utilization"
-       ],
-       [
-        "Edible films and packaging materials from waste",
-        "Waste Utilization"
-       ],
-       [
-        "FPO, PFA, A-Mark, HACCP, food plant sanitation and cleaning in place (CIP)",
-        "Food standards and Quality Maintenance"
-       ],
-       [
-        "FSSAI, BIS, Codex Alimentarius, ISO, Food Safety and Management System (FSMS)",
-        "Food standards and Quality Maintenance"
-       ]
+       "Thermal processing: blanching, pasteurisation and sterilisation",
+       "Chilling and freezing of foods",
+       "Dehydration and intermediate moisture foods",
+       "Preservatives, additives and hurdle technology",
+       "Non-thermal and novel processing technologies",
+       "Food packaging",
+       "Cereal processing: rice, wheat and maize",
+       "Bakery and extruded products",
+       "Pulse and oilseed processing",
+       "Fruit and vegetable products",
+       "Dairy products",
+       "Meat, poultry and fish processing",
+       "Tea, coffee, cocoa and spices",
+       "Food waste utilisation",
+       "Food safety, quality standards and HACCP",
+       "Microplastics in food",
+       "Meat analogues and plant-based milk alternatives"
       ]
      },
      {
       "name": "Food Engineering",
       "topics": [
-       "Mass and energy balance",
-       [
-        "Flow rate and pressure drop relationships for Newtonian fluids flowing through pipe, Reynolds number",
-        "Momentum Transfer"
-       ],
-       [
-        "Heat transfer by conduction, convection, radiation, heat exchangers",
-        "Heat transfer"
-       ],
-       [
-        "Molecular diffusion and Fick's law, conduction and convective mass transfer, permeability through single and multilayer films",
-        "Mass Transfer"
-       ],
-       [
-        "Size reduction of solids, high pressure homogenization, filtration, centrifugation, settling, sieving, mixing & agitation of liquid",
-        "Mechanical Operations"
-       ],
-       [
-        "Thermal blanching",
-        "Thermal operations"
-       ],
-       [
-        "Pasteurization",
-        "Thermal operations"
-       ],
-       [
-        "Sterilization",
-        "Thermal operations"
-       ],
-       [
-        "Evaporation of liquid foods",
-        "Thermal operations"
-       ],
-       [
-        "Hot air drying of solids",
-        "Thermal operations"
-       ],
-       [
-        "Spray and freeze-drying",
-        "Thermal operations"
-       ],
-       [
-        "Freezing and crystallization",
-        "Thermal operations"
-       ],
-       [
-        "Psychometric, humidification and dehumidification operations",
-        "Mass Transfer Operations"
-       ]
+       "Material balances without reaction",
+       "Energy balances",
+       "Size reduction, homogenisation and mechanical separations",
+       "Heat exchangers: LMTD and NTU methods",
+       "Fick's laws",
+       "Evaporators: single and multiple effect",
+       "Drying",
+       "Spray drying and freeze drying",
+       "Food freezing and crystallisation",
+       "Humidification and dehumidification",
+       "Flow of Newtonian fluids in pipes"
       ]
      }
     ]
