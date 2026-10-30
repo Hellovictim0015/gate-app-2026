@@ -4203,494 +4203,427 @@
     "name": "Common Section",
     "subjects": [
      {
-      "name": "Common Section",
-      "topics": [
-       "This section includes various introductory topics related to geology and geophysics"
-      ]
-     },
-     {
-      "name": "Introduction to Earth and planetary systems",
+      "name": "Earth and Planetary Systems",
       "topics": [
        "Terrestrial planets and moons of the solar system",
-       "Concept of isostasy, Internal structure of Earth – elasticity, body and surface waves, propagation of body waves in the Earth’s interior",
+       "Internal structure of the Earth and seismic waves",
+       "Isostasy",
        "Heat flow within the Earth",
        "Gravitational field of the Earth",
-       "Continental and oceanic crust – composition, structure and thickness"
+       "Continental and oceanic crust"
       ]
      },
      {
       "name": "Plate Tectonics",
       "topics": [
-       "Type of plate boundaries",
+       "Types of plate boundaries",
        "Plate motions and driving mechanisms",
-       "Processes at plate boundaries - volcanism",
-       "Seismicity",
+       "Volcanism and seismicity at plate boundaries",
        "Orogenesis",
-       "Sea-floor spreading and magnetic anomalies and paleomagnetism",
-       "Formation of back-arc basins",
-       "Continental rifting, mantle plumes, hotspots",
-       "Numerical problems related to plate motions"
+       "Sea-floor spreading, magnetic anomalies and paleomagnetism",
+       "Back-arc basins",
+       "Continental rifting, mantle plumes and hotspots",
+       "Numerical problems on plate motions"
       ]
      },
      {
-      "name": "Earth surface processes",
+      "name": "Earth Surface Processes",
       "topics": [
-       "Landforms created by hillslopes, rivers, wind, glaciers, oceans, and volcanoes"
+       "Hillslope and fluvial landforms",
+       "Aeolian, glacial and coastal landforms",
+       "Volcanic landforms"
       ]
      },
      {
-      "name": "Basic structural geology",
+      "name": "Basic Structural Geology",
       "topics": [
-       "Mohr’s circle, stress, strain, and material response",
+       "Stress, strain, Mohr's circle and material response",
        "Brittle and ductile deformation",
-       "Nomenclature and classification of folds and faults"
+       "Classification of folds and faults"
       ]
      },
      {
-      "name": "Mineralogy",
+      "name": "Minerals and Rocks",
       "topics": [
-       "Silicate crystal structure, physical and chemical properties of common rock-forming minerals"
+       "Minerals and their properties",
+       "Silicate structures and rock-forming minerals",
+       "Igneous rocks: composition and formation",
+       "Sedimentary rocks: composition and formation",
+       "Metamorphic rocks: composition and formation"
       ]
      },
      {
-      "name": "Common Igneous",
+      "name": "Geological Time and Resources of India",
       "topics": [
-       "Sedimentary, and metamorphic-rocks: composition, structure, and formation processes"
+       "Relative and absolute dating; radioactive decay",
+       "Stratigraphic principles and major divisions of India",
+       "Metallic ore deposits of India",
+       "Coal and petroleum resources of India"
       ]
      },
      {
-      "name": "Stratigraphy and Geological time scale",
+      "name": "Remote Sensing, Engineering Geology and Hazards",
       "topics": [
-       "Relative and absolute time, Half-life, decay constant, radioactive equilibrium, stratigraphic principles, and major stratigraphic divisions of India",
-       "Major metallic ores, coal and petroleum resources of India"
-      ]
-     },
-     {
-      "name": "Introduction to remote sensing",
-      "topics": [
-       "Energy sources and radiation principles, atmospheric absorption, interaction of energy with Earth’s surface",
-       "Engineering properties of rocks and soils",
-       "Natural hazards (landslide, volcanic, seismogenic, coastal) and mitigation",
+       "Physical principles and spectral signatures",
+       "Geotechnical properties of rocks",
+       "Phase relationships and index properties",
+       "Natural hazards and mitigation",
        "Principles of climate change"
       ]
      },
      {
-      "name": "Elements of hydrogeology",
+      "name": "Geophysical Prospecting",
       "topics": [
-       "Principles and applications of gravity",
-       "Magnetic",
-       "Electrical",
-       "Electromagnetic",
-       "Seismic",
-       "And radiometric methods of prospecting for oil",
-       "Mineral",
-       "And groundwater"
+       "Gravity and magnetic prospecting",
+       "Electrical and electromagnetic prospecting",
+       "Seismic prospecting",
+       "Radiometric prospecting",
+       "Geophysics for oil, minerals and groundwater"
       ]
      }
     ]
    },
    {
-    "name": "Advanced topics in Geology",
+    "name": "Geology",
     "subjects": [
      {
       "name": "Geomorphology",
       "topics": [
-       "Basic geomorphic concepts, Geomorphic processes, and agents",
-       "Development and evolution of landforms in continental and oceanic settings",
-       "Landscape evolution in response to tectonics, climate, and base-level change",
+       "Geomorphic concepts, processes and agents",
+       "Landforms in continental and oceanic settings",
+       "Landscape evolution: tectonics, climate and base level",
        "Quaternary geomorphology"
       ]
      },
      {
       "name": "Structural Geology",
       "topics": [
-       "Stress and strain analysis, deformation mechanisms, primary and secondary structures",
-       "Geometry and genesis of planar and linear structures (bedding, cleavage, schistosity, lineation)",
-       "Folds, faults, joints, and unconformities",
-       "Shear zones, thrusts, and superposed folding",
-       "Geological maps-interpretation, measurements, and numerical analysis",
+       "Stress and strain analysis and deformation mechanisms",
+       "Planar and linear structures: bedding, cleavage, schistosity and lineation",
+       "Structural geology: folds, faults and joints",
+       "Unconformities",
+       "Shear zones, thrusts and superposed folding",
+       "Geological maps: interpretation and measurements",
        "Stereographic projection"
       ]
      },
      {
       "name": "Crystallography and Mineralogy",
       "topics": [
-       "Elements of crystal symmetry, form, and twinning",
+       "Crystal lattices and Miller indices",
+       "X-ray diffraction and Bragg's law",
+       "Crystal symmetry, forms and twinning",
        "Crystallographic projections",
-       "Classification of minerals, physical and optical properties of rock-forming minerals",
-       "Mineral nucleation",
-       "Mineral chemistry (major, trace, and rare earth elements), cation re-calculations"
+       "Classification and physical properties of minerals",
+       "Optical mineralogy",
+       "Mineral nucleation and growth",
+       "Mineral chemistry and cation recalculation"
       ]
      },
      {
       "name": "Geochemistry",
       "topics": [
-       "Nucleosynthesis and cosmic abundance of elements",
-       "Classification and components of meteorites",
-       "Geochemical affinities and distribution of major, minor and trace elements in crust, mantle, and core",
-       "Planetary differentiation and geochemical evolution of the earth",
-       "Radiogenic (long-lived) isotopic evolution (Rb-Sr, Sm-Nd, U-Th-Pb) of the crust and the mantle, mantle reservoirs",
-       "Stable isotope geochemistry (H, O, C), isotope fractionation",
+       "Nucleosynthesis and cosmic abundances",
+       "Meteorites",
+       "Geochemical classification and distribution of elements",
+       "Planetary differentiation",
+       "Radiogenic isotopes: Rb–Sr, Sm–Nd and U–Th–Pb",
+       "Stable isotopes and fractionation",
        "Geochemical cycles",
-       "Elements of high-temperature and low-temperature geochemical thermodynamics",
-       "Geochemical and isotopic (C-O, Sr isotopes) composition of river water, groundwater and seawater, residence time, and water-rock interaction",
-       "Principles of environmental geochemistry (pH, Salinity, TDS, BOD, COD)"
+       "Geochemistry of natural waters and residence time",
+       "Water quality and standards",
+       "Carbonate system and alkalinity"
       ]
      },
      {
       "name": "Igneous Petrology",
       "topics": [
-       "Classification and textures of common igneous rocks",
+       "Classification and textures of igneous rocks",
        "Mantle melting",
        "Magmatic differentiation",
-       "Role of major, trace, and rare earth elements in igneous petrogenesis",
-       "Magma evolution, modeling crystallization and melting processes, plate margin volcanism",
-       "Intra-plate volcanism and large igneous provinces"
+       "Trace and rare earth elements in petrogenesis",
+       "Modelling crystallisation and melting; plate-margin magmatism",
+       "Intraplate volcanism and large igneous provinces"
       ]
      },
      {
-      "name": "Thermodynamics",
+      "name": "Geological Thermodynamics",
       "topics": [
-       "Equilibrium, Gibbs free energy",
-       "Enthalpy, entropy, energy, Clapeyron Equation, Mineral stability and Phase equilibria, Schreinmakers rules",
-       "Phase rule",
-       "Phase diagrams, Activity-composition",
-       "Mineral solid solutions",
-       "Enthalpy and entropy of magma crystallization, Binary and ternary phase diagrams in igneous systems",
-       "Chemical speciation and equilibrium in natural waters",
-       "Solubility and precipitation of minerals - saturation index calculations",
-       "Eh-pH diagrams and redox equilibria"
+       "Free energy functions and criteria of equilibrium",
+       "Clausius–Clapeyron equation",
+       "Gibbs phase rule and degrees of freedom",
+       "Schreinemakers' rules and mineral phase equilibria",
+       "Activity–composition relations and solid solutions",
+       "Binary and ternary phase diagrams of igneous systems",
+       "Speciation and saturation index in natural waters",
+       "Eh–pH diagrams and redox equilibria"
       ]
      },
      {
       "name": "Sedimentology",
       "topics": [
-       "Texture, structure, sedimentary processes, physical principles related to fluid flow",
-       "Statistical analysis in sedimentology",
-       "Petrology of common sedimentary rocks",
-       "Sedimentary facies and environments, cyclicities in sedimentary succession",
+       "Sediment texture and grain-size statistics",
+       "Sedimentary structures and fluid flow",
+       "Petrology of sandstones, carbonates and mudrocks",
+       "Sedimentary facies, environments and cyclicity",
        "Provenance and basin analysis"
       ]
      },
      {
       "name": "Metamorphic Petrology",
       "topics": [
-       "Structures and textures of metamorphic rocks",
-       "Extreme metamorphism",
+       "Metamorphic structures and textures",
        "Metamorphic facies and grades",
-       "Paired metamorphic belts",
+       "Extreme metamorphism and paired metamorphic belts",
        "Mineral reactions and chemographic projections",
-       "Metamorphism of pelitic, mafic and impure carbonate rocks",
-       "Role of bulk compositions and fluids in metamorphism",
-       "Thermobarometry",
-       "Timing of metamorphism"
+       "Metamorphism of pelitic, mafic and carbonate rocks",
+       "Fluids and bulk composition in metamorphism",
+       "Thermobarometry and timing of metamorphism"
       ]
      },
      {
       "name": "Paleontology",
       "topics": [
-       "Diversity of life through time, mass extinctions- causes and effects",
-       "Taphonomy - processes of fossilization. functional morphology of invertebrates (bivalves, brachiopods, gastropods, echinoids, ammonites) and microfossils -",
-       "Statistical analysis of morphology",
+       "Diversity of life and mass extinctions",
+       "Taphonomy and fossilisation",
+       "Functional morphology of invertebrates",
+       "Microfossils",
+       "Morphometrics and statistical analysis of fossils",
        "Vertebrate paleontology",
-       "Basic concepts of paleoecology",
-       "Fossils and paleoenvironments"
+       "Paleoecology and paleoenvironments"
       ]
      },
      {
       "name": "Stratigraphy",
       "topics": [
-       "Principles of stratigraphy, concepts of correlation and their applications in Indian stratigraphy",
-       "Quantitative Lithostratigraphy, biostratigraphy, and chronostratigraphy - statistical and probabilistic approaches",
+       "Principles of stratigraphy and correlation",
+       "Lithostratigraphy, biostratigraphy and chronostratigraphy",
        "Isotope stratigraphy",
-       "Principles of sequence stratigraphy and applications",
-       "Boundary problems in Indian stratigraphy"
+       "Sequence stratigraphy",
+       "Precambrian stratigraphy of India",
+       "Phanerozoic stratigraphy of India and boundary problems"
       ]
      },
      {
       "name": "Resource Geology",
       "topics": [
-       "Ore-mineralogy",
-       "Ore forming processes - magmatic, hydrothermal, sedimentary, supergene, and metamorphogenic ores",
+       "Ore mineralogy and textures",
+       "Ore-forming processes",
        "Fluid inclusions in ore genesis",
-       "Coal and petroleum geology",
+       "Origin, migration and accumulation of petroleum",
+       "Clastic and carbonate reservoir rocks",
+       "Coal geology",
        "Marine mineral resources",
-       "Prospecting and exploration of economic mineral deposits - sampling, ore reserve estimation, geostatistics, and mining methods",
-       "Distribution of strategic, essential, and critical minerals and fossil fuel deposits in India"
+       "Sampling methods",
+       "Reserve estimation and geostatistics",
+       "Mineral exploration and mining methods",
+       "Strategic and critical minerals of India"
       ]
      },
      {
       "name": "Engineering Geology",
       "topics": [
-       "Physico-mechanical properties of rocks and soils",
        "Rock index tests",
-       "Rock failure criteria (Mohr-Coulomb, Griffith, and Hoek-Brown criteria)",
+       "Rock failure criteria",
+       "Rock mass classification: RQD, RMR and Q",
+       "In-situ stress measurement and instrumentation",
+       "Stability of slopes",
        "Shear strength of rock discontinuities",
-       "Rock mass classifications (RMR and Q Systems)",
-       "In-situ stresses",
-       "Geological factors in the construction of engineering structures including dams, tunnels, and excavation sites",
-       "Analysis of slope stability"
+       "Geology of dams, tunnels and excavations"
       ]
      },
      {
       "name": "Hydrogeology",
       "topics": [
-       "Porosity and permeability",
-       "Groundwater storage and aquifer properties",
-       "Darcy’s law",
-       "Hydraulic conductivity and groundwater flow dynamics",
-       "Groundwater exploration, well hydraulics"
+       "Groundwater occurrence and exploration",
+       "Aquifer properties and groundwater storage",
+       "Darcy's law and single-phase flow",
+       "Groundwater flow dynamics and flow nets",
+       "Well hydraulics and aquifers"
       ]
      },
      {
-      "name": "Remote Sensing",
+      "name": "Remote Sensing and GIS",
       "topics": [
-       "EM spectrum, multispectral remote sensing in visible, infrared, thermal IR and microwave regions including hyperspectral",
-       "Digital processing of satellite images",
-       "GIS – basic concepts, raster and vector mode operations",
-       "Applications of remote sensing tools and techniques in geology"
+       "Resolutions, platforms and sensors",
+       "Thermal, microwave and hyperspectral remote sensing",
+       "Visual and digital image interpretation",
+       "Supervised classification",
+       "Spatial data models and structures",
+       "Spatial interpolation, buffer and overlay",
+       "Remote sensing applications in geology"
       ]
      }
     ]
    },
    {
-    "name": "Advanced topics in Geophysics",
+    "name": "Geophysics",
     "subjects": [
      {
-      "name": "Heat flow",
+      "name": "Heat Flow",
       "topics": [
-       "Elements of conduction and convection within the mantle and the core",
-       "Half-space cooling",
-       "Calculation of simple geotherms",
-       "Geothermal gradient",
-       "Equilibrium geotherms",
+       "Conduction and convection in the mantle and core",
+       "Geothermal gradient and simple geotherms",
+       "Half-space cooling and oceanic lithosphere",
        "Thermal models in plate tectonics",
-       "Adiabat",
-       "And melting in the mantle"
+       "Adiabat and mantle melting"
       ]
      },
      {
       "name": "Geodesy",
       "topics": [
-       "Gravitational Field of the Earth",
-       "Clairaut’s theorem, size and shape of Earth",
-       "Geoid",
-       "Ellipsoid",
-       "Geodetic Reference Systems",
-       "Datum",
-       "GPS"
+       "Clairaut's theorem and the shape of the Earth",
+       "Normal gravity and the reference ellipsoid",
+       "Coordinate systems and datums: geoid, spheroid and WGS-84",
+       "GNSS principles and components",
+       "GNSS errors and corrections"
       ]
      },
      {
       "name": "Seismology and Interior of the Earth",
       "topics": [
-       "Variation of density, velocity, pressure, temperature, electrical and magnetic properties of the Earth",
-       "Conservation laws, Newton’s law of viscosity, elements of laminar and turbulent flow",
-       "Elements of elasticity theory- stress and strain tensors, Generalized Hooke’s Law",
-       "Body and Surface Waves",
-       "Rotational, dilatational, irrotational, and equivoluminal waves",
+       "Radial structure: density, velocity, pressure and temperature",
+       "Conservation laws and viscous flow in the Earth",
+       "Stress and strain tensors and generalised Hooke's law",
+       "Body and surface waves",
        "Reflection and refraction of elastic waves",
-       "Inhomogeneous and evanescent waves and bounded waves",
-       "Eikonal Equation and Ray theory",
-       "Wave propagation in elastic media, Seismic Tomography"
+       "Evanescent, inhomogeneous and guided waves",
+       "Eikonal equation and ray theory",
+       "Seismic tomography"
       ]
      },
      {
       "name": "Earthquake Seismology",
       "topics": [
-       "Earthquakes-causes and measurements, magnitude and intensity, focal mechanisms",
-       "Earthquake quantification, source characteristics, seismotectonics and seismic hazards",
-       "Digital seismographs, Earthquake statistics, quantifying earthquake source from seismological data",
-       "Uniqueness Theorem, Representation Theorems of correlation and convolution type, Reciprocity"
+       "Earthquake causes, magnitude and intensity",
+       "Focal mechanisms and seismotectonics",
+       "Seismic source parameters and hazard",
+       "Earthquake statistics and seismographs",
+       "Representation and reciprocity theorems"
       ]
      },
      {
-      "name": "Potential and Time Varying Fields",
+      "name": "Potential and Time-Varying Fields",
       "topics": [
-       "Scalar and vector potential fields",
-       "Laplace",
-       "Maxwell and Helmholtz equations for solution of different types of boundary value problems in Cartesian",
-       "Cylindrical",
-       "And spherical polar coordinates",
-       "Green’s theorem",
-       "Image theory",
-       "Integral equations in potential and time-varying field theory"
+       "Laplace's equation and boundary value problems",
+       "Method of images",
+       "Scalar and vector potentials; Coulomb and Lorentz gauges",
+       "Laplace equation and separation of variables",
+       "Green's theorem and integral equations in potential theory",
+       "Helmholtz equation in Cartesian, cylindrical and spherical coordinates"
       ]
      },
      {
-      "name": "Gravity",
+      "name": "Gravity Methods",
       "topics": [
-       "The earth as a planet",
        "Absolute and relative gravity measurements",
-       "The various corrections for gravity data reduction – free air, Bouguer and isostatic anomalies",
-       "Density estimates of rocks",
-       "Regional and residual gravity separation",
-       "Principle of equivalent stratum",
-       "Upward and downward continuation",
-       "Wavelength filtering",
-       "Gravity anomalies and their interpretation – anomalies due to geometrical and irregular shaped bodies, depth rules, calculation of mass"
+       "Gravity corrections and the Bouguer anomaly",
+       "Rock densities and their estimation",
+       "Regional–residual separation and the equivalent stratum",
+       "Upward and downward continuation and wavelength filtering",
+       "Gravity anomalies of simple bodies and depth rules"
       ]
      },
      {
       "name": "Magnetic Methods",
       "topics": [
-       "Geomagnetic field, paleomagnetism",
-       "Inclination, declination",
-       "Magnetic induction equation – convection",
-       "Diffusion",
-       "Ohm’s law for a moving conductor",
-       "Frozen flux theorem",
-       "Magnetic fields of planets in the Solar System",
-       "Geodynamo and origin of Earth’s Magnetic field",
-       "Magnetic susceptibility of rocks and measurements",
-       "Various corrections applied to magnetic data",
-       "IGRF",
-       "Poisson’s relation of gravity and magnetic potential field",
-       "Upward and downward continuation",
-       "Magnetic anomalies due to geometrical and irregular shaped bodies",
-       "Interpretation of processed magnetic anomaly data",
-       "Derivative, analytic signal and Euler Depth Solutions"
+       "Geomagnetic field elements and the IGRF",
+       "Paleomagnetism",
+       "Geodynamo and planetary magnetic fields",
+       "Magnetic susceptibility and rock magnetism",
+       "Magnetic data corrections",
+       "Poisson's relation and potential-field transforms",
+       "Magnetic anomalies of simple bodies",
+       "Derivatives, analytic signal and Euler deconvolution"
       ]
      },
      {
       "name": "Electrical Methods",
       "topics": [
-       "Conduction of electricity through rocks",
-       "Electrical conductivities of metals",
-       "Non-metals",
-       "Rock-forming minerals and different rocks",
-       "Concepts of D.C. resistivity measurement and depth of investigation",
-       "Apparent Resistivity and Apparent Chargeability",
-       "Theory of Reciprocity",
-       "Sounding and Profiling",
-       "Various electrode arrangements",
-       "Application of linear filter theory",
-       "Sounding curves over multi-layered earth",
-       "Interpretation of resistivity field data",
-       "Principles of equivalence and suppression"
+       "Electrical conductivity of rocks and minerals",
+       "DC resistivity, apparent resistivity and depth of investigation",
+       "Electrode arrays",
+       "Vertical electrical sounding and profiling",
+       "Interpretation of sounding curves; equivalence and suppression",
+       "Induced polarisation and chargeability"
       ]
      },
      {
       "name": "Electromagnetic Methods",
       "topics": [
-       "Geo-electromagnetic spectrum",
-       "Biot Savart’s Law",
-       "Maxwell’s Equation",
-       "Helmholtz Equation",
-       "Basic concept of EM induction in the earth",
-       "Skin-depth",
-       "Elliptic polarization",
-       "In-phase and quadrature components",
-       "Phasor diagrams",
-       "Response function and response parameters",
-       "Measurements in different source receiver configurations",
-       "Earth’s natural electromagnetic methods- tellurics, geomagnetic depth sounding and magnetotellurics",
-       "Electromagnetic profiling and Sounding, Time domain EM method",
-       "EM scale modelling, processing of EM data and interpretation",
-       "Ground Penetrating Radar (GPR) Methods",
-       "Effect of conducting overburden"
+       "Differential and integral forms",
+       "Propagation in media and skin depth",
+       "EM induction, in-phase and quadrature response",
+       "Frequency- and time-domain EM methods",
+       "Magnetotellurics and natural-field methods",
+       "Ground penetrating radar"
       ]
      },
      {
       "name": "Seismic Methods",
       "topics": [
-       "Elastic properties of earth materials",
-       "Reflection",
-       "Refraction",
-       "Generation",
-       "And propagation of elastic waves",
-       "Velocity – depth models",
-       "Seismic noise and noise profile analysis",
-       "Processing",
-       "And interpretation",
-       "CDP stacking charts",
-       "Binning",
-       "Filtering",
-       "Static and dynamic corrections",
-       "Digital seismic data processing",
-       "Seismic deconvolution and migration methods",
-       "Attribute analysis",
-       "Bright and dim spots",
+       "Elastic properties and seismic velocities of rocks",
+       "Seismic refraction method",
+       "Seismic reflection method and acquisition",
+       "Seismic noise and survey design",
+       "CDP stacking, binning and NMO corrections",
+       "Deconvolution and migration",
+       "Seismic attributes, bright spots and AVO",
        "Seismic stratigraphy",
-       "High-resolution seismics",
-       "VSP",
-       "AVO",
-       "Multi-component seismics",
-       "And seismic interferometry",
-       "Kirchhoff migration, Time Reversal, Time-Reversal imaging, Reverse-Time Migration",
-       "Representation theorem of cross-correlation and convolution type"
+       "VSP, multicomponent seismics and interferometry",
+       "Reverse-time migration and time-reversal imaging"
       ]
      },
      {
       "name": "Reservoir Geophysics",
       "topics": [
-       "Rock Physics and Petrophysics, Failure Criteria, stress concentration, Linear elasticity fracture mechanics, Elastic-Plastic Fracture mechanics",
-       "Griffith’s criterion, dynamic fracture mechanics",
-       "Lithology and Porosity Estimation",
-       "Saturation and Permeability Estimation",
-       "Application of borehole geophysics in groundwater, mineral, and oil exploration"
+       "Rock physics and petrophysics",
+       "Fracture mechanics and the Griffith criterion",
+       "Porosity, permeability and saturation",
+       "Borehole geophysics in groundwater, mineral and oil exploration"
       ]
      },
      {
       "name": "Geophysical Signal Processing",
       "topics": [
-       "Sampling theorem, Nyquist frequency, aliasing, Fourier series, periodic waveform, Fourier and Hilbert transform, Z-transform and wavelet transform",
-       "Power spectrum",
-       "Delta function",
-       "Auto-correlation",
-       "Cross-correlation",
-       "Convolution",
-       "Deconvolution",
-       "Principles of digital filters",
-       "Windows",
-       "Poles",
-       "And zeros",
-       "Basics of Time-frequency analysis"
+       "Sampling theorem",
+       "Fourier transform",
+       "Z-transform",
+       "DTFT and DFT",
+       "FIR and IIR filter design",
+       "Correlation of signals",
+       "Convolution and deconvolution",
+       "Power spectrum and windowing",
+       "Hilbert transform, wavelets and time–frequency analysis"
       ]
      },
      {
       "name": "Geophysical Well Logging",
       "topics": [
-       "Principles and techniques of geophysical well-logging",
-       "Resistivity",
-       "Induction",
-       "Gamma ray",
-       "Neutron",
-       "Density",
-       "Sonic",
-       "Temperature",
-       "Dip meter",
-       "Caliper",
-       "Nuclear magnetic resonance- longitudinal and transverse relaxation",
-       "CPMG sequence",
-       "Porosity characterization",
-       "Cement bond logging",
-       "Micro-logs",
-       "Quantitative evaluation of formations from well logs"
+       "Spontaneous potential log",
+       "Resistivity logs and Archie's equation",
+       "Porosity logs: density, neutron and sonic",
+       "Gamma-ray logs",
+       "LWD, imaging and NMR logging",
+       "Cement evaluation and casing inspection logs",
+       "Log interpretation and cross-plots",
+       "Induction, temperature, caliper and dipmeter logs",
+       "NMR relaxation and the CPMG sequence"
       ]
      },
      {
       "name": "Geophysical Inversion",
       "topics": [
-       "Basic concepts of forward and inverse problems, Ill-posedness of inverse problems, condition number, non-uniqueness and stability of solutions",
-       "And Lp norms",
-       "Overdetermined",
-       "Underdetermined and mixed determined inverse problems",
-       "Quasi-linear and non-linear methods including Tikhonov’s regularization method",
-       "Singular Value Decomposition",
-       "Backus-Gilbert method",
-       "Simulated annealing",
-       "Genetic algorithms",
-       "Swarm intelligence",
-       "Statistics of misfit and likelihood",
-       "Random Variables and Processes",
-       "Probability distribution functions - Gaussian",
-       "Poissonian",
-       "Log-normal",
-       "Spatial analysis, Hypothesis testing",
-       "Bayesian construction of posterior probabilities, sparsity promoting L1 optimization",
-       "Ambiguity and uncertainty in geophysical interpretation",
-       "PDE constrained optimization, Adjoint-state method"
+       "Forward and inverse problems: ill-posedness and non-uniqueness",
+       "Least squares, Lp norms and over- and under-determined problems",
+       "Tikhonov regularisation and SVD in inversion",
+       "Backus–Gilbert method",
+       "Global optimisation: simulated annealing, genetic algorithms and swarms",
+       "Bayesian inversion and uncertainty",
+       "Adjoint-state method and PDE-constrained optimisation",
+       "Normal distribution",
+       "Poisson distribution",
+       "Maximum likelihood estimation and its properties"
       ]
      }
     ]

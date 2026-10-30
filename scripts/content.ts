@@ -140,7 +140,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-*, cy-*, st-* and ar-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-*, cy-*, st-*, ar-* and gg-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics }),
@@ -635,6 +635,84 @@ const CONTENT: ContentSet[] = [
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["AR"], subject, topics })),
   ...Object.entries({ ...AR_DESIGN, ...AR_URBAN, ...AR_HISTORY, ...AR_CONSTRUCTION, ...AR_SERVICES, ...AR_PRACTICE, ...AR_POLICY, ...AR_PLANNING }).map(([subject, topics]): ContentSet => ({ branches: ["AR"], subject, topics })),
+  // GG files shared rock mechanics, petroleum, logging, geodesy, remote sensing, signals, potential theory, thermodynamics and statistics topics.
+  ...Object.entries({
+    "Minerals and Rocks": pick(MN_GEO["Mining Geology"], "Minerals and their properties"),
+    "Remote Sensing, Engineering Geology and Hazards": {
+      ...pick(GE_CORE["Remote Sensing"], "Physical principles and spectral signatures"),
+      ...pick(MN_GEO["Rock Mechanics"], "Geotechnical properties of rocks"),
+      ...pick(CE_GEO_WATER["Soil Mechanics"], "Phase relationships and index properties"),
+    },
+    "Structural Geology": pick(MN_GEO["Mining Geology"], "Structural geology: folds, faults and joints"),
+    "Crystallography and Mineralogy": {
+      ...pick(PH_SOLIDS["Solid State Physics"], "Crystal lattices and Miller indices"),
+      ...pick(MT_PHYSICAL["Materials Characterisation"], "X-ray diffraction and Bragg's law"),
+    },
+    Geochemistry: {
+      ...pick(CE_INFRA["Water Supply"], "Water quality and standards"),
+      ...pick(ES_WATER["Principles of Water Chemistry"], "Carbonate system and alkalinity"),
+    },
+    "Geological Thermodynamics": {
+      ...pick(MT_THERMO.Thermodynamics, "Free energy functions and criteria of equilibrium"),
+      ...pick(CY_DYNAMICS["Phase Equilibria"], "Clausius–Clapeyron equation"),
+      ...pick(CH_BASICS["Process Calculations"], "Gibbs phase rule and degrees of freedom"),
+    },
+    "Resource Geology": {
+      ...pick(PE_DRILLING["Petroleum Geology and Exploration"], "Origin, migration and accumulation of petroleum", "Clastic and carbonate reservoir rocks"),
+      ...pick(MN_PLANNING["Mine Planning"], "Sampling methods", "Reserve estimation and geostatistics"),
+    },
+    "Engineering Geology": {
+      ...pick(MN_GEO["Rock Mechanics"], "Rock failure criteria", "Rock mass classification: RQD, RMR and Q", "In-situ stress measurement and instrumentation"),
+      ...pick(CE_GEO_WATER["Foundation Engineering"], "Stability of slopes"),
+    },
+    Hydrogeology: {
+      ...pick(AG_WATER["Groundwater Hydrology"], "Groundwater occurrence and exploration"),
+      ...pick(PE_RESERVOIR["Flow Through Porous Media"], "Darcy's law and single-phase flow"),
+      ...pick(CE_GEO_WATER.Hydrology, "Well hydraulics and aquifers"),
+    },
+    "Remote Sensing and GIS": {
+      ...pick(GE_CORE["Remote Sensing"], "Resolutions, platforms and sensors", "Visual and digital image interpretation"),
+      ...pick(GE_IMAGE["Image Classification"], "Supervised classification"),
+      ...pick(GE_CORE.GIS, "Spatial data models and structures", "Spatial interpolation, buffer and overlay"),
+    },
+    Geodesy: {
+      ...pick(GE_CORE["Maps and Projections"], "Coordinate systems and datums: geoid, spheroid and WGS-84"),
+      ...pick(GE_CORE.GNSS, "GNSS principles and components", "GNSS errors and corrections"),
+    },
+    "Potential and Time-Varying Fields": {
+      ...pick(
+        PH_OPTICS["Electromagnetic Theory"],
+        "Laplace's equation and boundary value problems",
+        "Method of images",
+        "Scalar and vector potentials; Coulomb and Lorentz gauges",
+      ),
+      ...pick(MA_EQUATIONS["Partial Differential Equations"], "Laplace equation and separation of variables"),
+    },
+    "Electromagnetic Methods": {
+      ...pick(EC_COMMS["Maxwell's Equations"], "Differential and integral forms"),
+      ...pick(EC_COMMS["Plane Waves"], "Propagation in media and skin depth"),
+    },
+    "Reservoir Geophysics": pick(PE_DRILLING["Rock and Fluid Properties"], "Porosity, permeability and saturation"),
+    "Geophysical Signal Processing": {
+      ...pick(EE_BASICS["Signals and Systems"], "Sampling theorem", "Fourier transform", "Z-transform"),
+      ...pick(EC_BASICS["Signals and Systems"], "DTFT and DFT", "FIR and IIR filter design"),
+      ...pick(IN_CORE["Signals and Systems"], "Correlation of signals"),
+    },
+    "Geophysical Well Logging": pick(
+      PE_EVALUATION["Well Logging"],
+      "Spontaneous potential log",
+      "Resistivity logs and Archie's equation",
+      "Porosity logs: density, neutron and sonic",
+      "Gamma-ray logs",
+      "LWD, imaging and NMR logging",
+      "Cement evaluation and casing inspection logs",
+      "Log interpretation and cross-plots",
+    ),
+    "Geophysical Inversion": {
+      ...pick(ST_DISTRIBUTIONS["Standard Univariate Distributions"], "Normal distribution", "Poisson distribution"),
+      ...pick(ST_INFERENCE["Point Estimation"], "Maximum likelihood estimation and its properties"),
+    },
+  }).map(([subject, topics]): ContentSet => ({ branches: ["GG"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
