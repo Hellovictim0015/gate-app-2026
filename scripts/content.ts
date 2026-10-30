@@ -132,7 +132,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-*, cy-* and st-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-*, cy-*, st-* and ar-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics }),
@@ -553,6 +553,79 @@ const CONTENT: ContentSet[] = [
     "Testing of Hypotheses": pick(DA_BASICS["Probability and Statistics"], "Hypothesis tests: z, t and chi-squared"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["ST"], subject, topics })),
   ...Object.entries({ ...ST_FOUNDATIONS, ...ST_DISTRIBUTIONS, ...ST_PROCESSES, ...ST_INFERENCE, ...ST_METHODS }).map(([subject, topics]): ContentSet => ({ branches: ["ST"], subject, topics })),
+  // AR files shared environmental, structural, services, transportation, statistics and geo-informatics topics under its own subjects.
+  ...Object.entries({
+    "Environmental Planning and Landscape": {
+      ...pick(ES_BIO["Global Environmental Issues"], "Ecology, ecosystems and biodiversity", "Climate change and urban heat islands"),
+      ...pick(CE_INFRA["Air Pollution"], "Air pollutants and their sources", "Air pollution control and air quality index"),
+      ...pick(MN_SAFETY["Surface Environment"], "Noise pollution and control"),
+      ...pick(ES_MANAGEMENT["Sustainable Development"], "Sustainable development and the SDGs", "Carbon pricing, emission trading and ESG"),
+      ...pick(ES_AIR["Municipal Solid Wastes"], "Circular economy and life-cycle energy analysis"),
+      ...pick(ES_MANAGEMENT["Environmental Management"], "Life cycle assessment", "Environmental impact assessment"),
+    },
+    "Building Construction and Materials": pick(CE_INFRA["Construction Materials"], "Cement", "Concrete and mix design"),
+    "Structural Systems": {
+      ...pick(ME_MECHANICS["Mechanics of Materials"], "Shear force and bending moment diagrams", "Bending and shear stresses", "Euler’s theory of columns"),
+      ...pick(
+        CE_STRUCTURES["Concrete Structures"],
+        "Working stress and limit state concepts",
+        "Limit state design of beams",
+        "Design of slabs",
+        "Design of columns",
+        "Design of isolated footings",
+      ),
+      ...pick(CE_STRUCTURES["Steel Structures"], "Tension members", "Compression members and column bases"),
+      ...pick(CE_STRUCTURES["Structural Analysis"], "Three-hinged arches and cables"),
+    },
+    "Building Services": pick(ES_WATER["Wastewater Engineering"], "Wastewater recycling, sewage farming and zero liquid discharge", "Sewer and storm-water drain design"),
+    "Project Management and Professional Practice": pick(CE_INFRA["Construction Management"], "Construction equipment", "CPM and PERT", "Estimation and costing"),
+    "Planning History, Theory and Techniques": pick(ES_WATER["Wastewater Engineering"], "Population forecasting"),
+    "Infrastructure, Services and Utilities": {
+      ...pick(CE_INFRA["Water Supply"], "Water demand", "Water quality and standards", "Sedimentation and coagulation", "Filtration and disinfection", "Distribution systems"),
+      ...pick(AG_WATER["Groundwater Hydrology"], "Groundwater occurrence and exploration"),
+      ...pick(CE_GEO_WATER.Hydrology, "Well hydraulics and aquifers"),
+      ...pick(CE_INFRA["Wastewater Engineering"], "Sewerage and wastewater quantity", "Primary and secondary treatment", "Sludge treatment and effluent standards"),
+      ...pick(CE_INFRA["Municipal Solid Wastes"], "Solid waste characteristics and generation", "Collection and transportation", "Processing, recovery and landfills"),
+      ...pick(ES_AIR["Municipal Solid Wastes"], "Composting and anaerobic digestion"),
+      ...pick(ES_AIR["Solid and Hazardous Waste Management"], "Integrated solid waste management and Indian rules"),
+    },
+    "Urban Land Use and Transportation": {
+      ...pick(CE_INFRA["Transportation Planning"], "Four-step travel demand modelling"),
+      ...pick(
+        CE_INFRA["Traffic Engineering"],
+        "Traffic flow parameters and relationships",
+        "Traffic studies and peak hour factor",
+        "Signal design by Webster's method",
+        "Intersections, signs and capacity",
+      ),
+      ...pick(CE_INFRA["Transportation Infrastructure"], "Highway cross-section and classification"),
+    },
+    "Data Analysis, Remote Sensing and Geo-informatics": {
+      ...pick(CS_MATH["Probability and Statistics"], "Mean, median, mode and standard deviation"),
+      ...pick(EE_BASICS["Probability and Statistics"], "Correlation and regression"),
+      ...pick(DA_BASICS["Probability and Statistics"], "Hypothesis tests: z, t and chi-squared"),
+      ...pick(
+        GE_CORE["Remote Sensing"],
+        "Physical principles and spectral signatures",
+        "Resolutions, platforms and sensors",
+        "Remote sensing data products",
+        "Visual and digital image interpretation",
+      ),
+      ...pick(CE_INFRA.Surveying, "Photogrammetry"),
+      ...pick(GE_CORE["Aerial Photogrammetry"], "Photo scale and flying height"),
+      ...pick(
+        GE_CORE.GIS,
+        "GIS fundamentals and data sources",
+        "Spatial data models and structures",
+        "Spatial databases",
+        "Spatial interpolation, buffer and overlay",
+        "Terrain modelling and network analysis",
+      ),
+      ...pick(GE_IMAGE["Image Corrections"], "Geometric correction, registration and resampling"),
+      ...pick(CS_SYSTEMS.Databases, "ER model", "SQL"),
+      ...pick(DA_BASICS["Programming and Data Structures"], "Python programming basics"),
+    },
+  }).map(([subject, topics]): ContentSet => ({ branches: ["AR"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */

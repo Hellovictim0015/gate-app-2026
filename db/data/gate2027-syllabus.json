@@ -615,19 +615,17 @@
      {
       "name": "Design and Graphics",
       "topics": [
-       "Architectural Graphics",
+       "Architectural graphics and drawing conventions",
        "Visual composition in 2D and 3D",
-       "Form",
-       "Surface development",
-       "Anthropometrics",
-       "Ergonomics, Ratio and proportion, Scales in design, Organization of space",
-       "Plans, elevations, and sections of buildings",
-       "Circulation- horizontal and vertical",
-       "Universal design",
-       "Building bye-laws",
-       "Codes and standards, Barrier-free environment",
+       "Form and surface development",
+       "Anthropometrics and ergonomics",
+       "Ratio, proportion, scale and organisation of space",
+       "Plans, elevations and sections of buildings",
+       "Horizontal and vertical circulation",
+       "Universal design and barrier-free environments",
+       "Building bye-laws, codes and standards",
        "Engineering curves",
-       "Orthographic and Isometric projection",
+       "Orthographic and isometric projection",
        "One-point and two-point perspectives",
        "Light, shade and shadow"
       ]
@@ -635,27 +633,26 @@
      {
       "name": "Environmental Planning and Landscape",
       "topics": [
-       "Natural and man-made ecosystem",
-       "Environmental, ecological, and sustainability principles",
-       "Environmental pollution- types, causes, controls and abatement strategies",
-       "Sustainable development goals and strategies",
-       "Climate change and built environment",
+       "Ecology, ecosystems and biodiversity",
+       "Environmental and sustainability principles for the built environment",
+       "Air pollutants and their sources",
+       "Air pollution control and air quality index",
+       "Noise pollution and control",
+       "Sustainable development and the SDGs",
+       "Climate change and urban heat islands",
        "Urban ecosystem approach",
        "Ecological footprint and carrying capacity",
-       "Resource management",
-       "Life cycle analysis",
-       "Principles of circular economy",
-       "Environmental Impact Assessment",
-       "Carbon footprint",
-       "Carbon credits",
-       "Urban Heat Islands",
+       "Circular economy and life-cycle energy analysis",
+       "Life cycle assessment",
+       "Environmental impact assessment",
+       "Carbon footprint of buildings and cities",
+       "Carbon pricing, emission trading and ESG",
        "Sustainable site planning",
        "Contour and slope analysis",
        "Landscape planning and design",
        "Landscape suitability analysis",
-       "Plant characteristics and planting designs",
-       "Landscape conservation - principles and techniques",
-       "Social forestry",
+       "Plant characteristics and planting design",
+       "Landscape conservation and social forestry",
        "Historical gardens"
       ]
      },
@@ -663,35 +660,32 @@
       "name": "Urban Design and Conservation",
       "topics": [
        "Historical and modern examples of urban design",
-       "Elements of urban built environment - urban form, spaces, structure, pattern, fabric, texture, grain",
-       "Theories, principles, tools and techniques of urban design",
-       "Precincts, character, spatial qualities",
-       "Placemaking",
-       "Form-based code",
-       "Urban design interventions for sustainable development and transportation",
-       "Development controls - FAR, densities and building byelaws",
+       "Elements of the urban built environment",
+       "Theories, principles and tools of urban design",
+       "Precincts, character and placemaking",
+       "Form-based codes",
+       "Urban design for sustainable development and transportation",
+       "Development controls: FAR, density and bye-laws",
        "Urban renewal and conservation",
        "Heritage conservation",
        "Historical and contemporary public spaces"
       ]
      },
      {
-      "name": "Town Planning, Housing and Real Estate Development",
+      "name": "Town Planning, Housing and Real Estate",
       "topics": [
        "Principles and concepts of town planning",
-       "Traditional and modern planned cities in India and abroad",
+       "Planned cities in India and abroad",
        "Housing typologies",
-       "Concepts of housing need, demand, supply and shortage",
+       "Housing need, demand, supply and shortage",
        "Neighbourhood design",
        "Residential densities",
        "Affordable and incremental housing",
        "Slums, squatters and informal housing",
        "Standards for housing and community facilities",
-       "Housing for special areas and needs",
        "Real estate valuation",
-       "Real estate feasibility studies and market analysis",
-       "Real Estate locational decisions and economic analysis",
-       "Project phasing and construction phasing"
+       "Real estate feasibility and market analysis",
+       "Real estate location decisions and project phasing"
       ]
      }
     ]
@@ -702,222 +696,128 @@
      {
       "name": "History and Theory of Architecture",
       "topics": [
-       [
-        "Egyptian, Greco-Roman classical period, Byzantine, Gothic, Renaissance, Baroque-Rococo",
-        "World History of Architecture"
-       ],
-       [
-        "Recent trends in Contemporary Architecture: Art nouveau, Art Deco, Eclecticism, International styles, Postmodernism, Deconstruction in architecture",
-        "World History of Architecture"
-       ],
-       [
-        "Influence of Modern art and Design in Architecture",
-        "World History of Architecture"
-       ],
-       [
-        "Indian Architecture",
-        "World History of Architecture"
-       ],
-       [
-        "Oriental Architecture",
-        "World History of Architecture"
-       ],
-       [
-        "Works of renowned national and international architects",
-        "World History of Architecture"
-       ],
-       [
-        "Principles of art, design and Architecture",
-        "World History of Architecture"
-       ]
+       "Egyptian, Greco-Roman and Byzantine architecture",
+       "Gothic, Renaissance and Baroque architecture",
+       "Art Nouveau, Art Deco and eclecticism",
+       "Modernism, the International Style and modern art",
+       "Postmodernism, deconstructivism and contemporary trends",
+       "Indian architecture: ancient, Indo-Islamic and colonial",
+       "Oriental architecture: China, Japan and Southeast Asia",
+       "Works of renowned Indian architects",
+       "Works of renowned international architects",
+       "Principles of art, design and architecture"
       ]
      },
      {
       "name": "Climatology and Environmentally Responsive Design",
       "topics": [
-       "Climatic factors and classification",
-       "Solar architecture",
-       "Micro and macro climatic considerations in design",
-       "Thermal comfort in built environments",
-       "Passive design principles and concepts",
+       "Climatic factors and climate classification",
+       "Solar geometry and solar architecture",
+       "Micro and macro climate in design",
+       "Thermal comfort",
+       "Passive design principles",
+       "Heat transfer through the building envelope",
        "Building energy audit and management",
        "Embodied and operational energy",
-       "Building energy performance simulation and evaluation",
-       "Alternate and renewable sources of energy for buildings",
-       "Building Performance Rating systems",
-       "Kinetic architecture",
-       "Sustainable building technologies"
+       "Building energy simulation and performance evaluation",
+       "Renewable energy for buildings",
+       "Green building rating systems",
+       "Kinetic architecture and sustainable building technologies"
       ]
      },
      {
-      "name": "Building Construction, Materials, and Structural Systems",
+      "name": "Building Construction and Materials",
       "topics": [
-       [
-        "Foundation, plinth, masonry, bonds, fenestrations, arches, scaffolding, formwork, timber/RCC/Steel frame construction, roof and roof covering",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Lightweight construction",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Fire protection",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Flooring systems",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Principles of Modular Coordination",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Prefabricated construction",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Building materials characteristics & applications",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Different types of building materials for walls, floor, roof, finishes, repair and retrofitting, acoustic & insulation materials, damp prevention",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Alternative building materials",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Building structural systems",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Elastic and Limit State design",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Structural systems",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Design with steel and RCC",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Principles of Prestressing",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "High Rise and Shell structures",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Gravity and lateral load resisting systems",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Space frames",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Long span structures",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Suspension structures",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Catenary structures",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Wind load & seismic considerations in high-rise structures",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Disaster resistant structures",
-        "Building construction techniques, methods and details"
-       ],
-       [
-        "Temporary structures for rehabilitation",
-        "Building construction techniques, methods and details"
-       ]
+       "Foundations, plinth and damp prevention",
+       "Masonry and bonds",
+       "Arches, lintels and fenestration",
+       "Timber, RCC and steel frame construction",
+       "Roofs and roof coverings",
+       "Flooring systems",
+       "Formwork and scaffolding",
+       "Lightweight construction",
+       "Modular coordination and prefabricated construction",
+       "Fire protection in buildings",
+       "Building materials: properties and applications",
+       "Cement",
+       "Concrete and mix design",
+       "Finishes, acoustic and insulation materials",
+       "Alternative building materials",
+       "Repair and retrofitting"
+      ]
+     },
+     {
+      "name": "Structural Systems",
+      "topics": [
+       "Building structural systems and load paths",
+       "Shear force and bending moment diagrams",
+       "Bending and shear stresses",
+       "Euler’s theory of columns",
+       "Working stress and limit state concepts",
+       "Limit state design of beams",
+       "Design of slabs",
+       "Design of columns",
+       "Design of isolated footings",
+       "Tension members",
+       "Compression members and column bases",
+       "Principles of prestressing",
+       "Gravity and lateral load-resisting systems",
+       "High-rise structures under wind and seismic loads",
+       "Shell and folded plate structures",
+       "Space frames",
+       "Long-span structures",
+       "Three-hinged arches and cables",
+       "Suspension and tensile structures",
+       "Disaster-resistant structures and temporary shelters"
       ]
      },
      {
       "name": "Building Services",
       "topics": [
        "Natural and mechanical ventilation",
-       "HVAC design principles",
-       "Air-Conditioning systems",
-       "Water supply and distribution system",
-       "Water harvesting systems",
-       "Water treatment, recycling and reuse",
-       "Storm water drainage",
-       "Sewage and waste disposal",
-       "Sanitary fittings and fixtures",
-       "Plumbing systems",
-       "Drainage system",
-       "Principles of electrification and illumination and special lighting for buildings",
+       "HVAC design principles and air-conditioning systems",
+       "Building water supply and distribution",
+       "Rainwater harvesting in buildings",
+       "Wastewater recycling, sewage farming and zero liquid discharge",
+       "Sewer and storm-water drain design",
+       "Sanitary fittings, plumbing and drainage systems",
+       "Sewage disposal for buildings: septic tanks and soak pits",
+       "Electrification of buildings",
+       "Illumination and lighting design",
        "Acoustics in buildings",
-       "Vertical transport systems- standards and uses",
-       "Building automation systems",
-       "Firefighting Systems",
-       "Building Safety and Security systems",
-       "Building Management Systems",
-       "Services for specialised buildings like Hospitals, Indoor Sports Stadiums & High-rise buildings"
+       "Lifts and escalators",
+       "Fire detection and firefighting systems",
+       "Building automation, safety and security systems",
+       "Services for hospitals, stadiums and high-rise buildings"
       ]
      },
      {
       "name": "Computer Applications in Architecture",
       "topics": [
-       "Fundamental principles of computational methods",
-       "Logic-based understanding of pattern recognition, simulation, and data analytics",
-       "Computer applications in building design and performance analysis",
-       [
-        "3d Modelling and BIM, Rendering, Virtual Reality, Augmented Reality",
-        "Architectural visualization"
-       ],
-       [
-        "Parametric design, shape grammar and generative design",
-        "Computational design"
-       ],
-       [
-        "Visual communication",
-        "Computational design"
-       ],
-       [
-        "User Interface and User Experience Design",
-        "Computational design"
-       ],
-       [
-        "Digital design and fabrication methods: CNC mining and 3d printing",
-        "Computational design"
-       ],
-       [
-        "Artificial Intelligence for architecture",
-        "Computational design"
-       ]
+       "Computational methods, pattern recognition and simulation",
+       "Computer applications in design and performance analysis",
+       "3D modelling, BIM and rendering",
+       "Virtual and augmented reality",
+       "Parametric design, shape grammar and generative design",
+       "Visual communication and UI/UX design",
+       "Digital fabrication: CNC and 3D printing",
+       "Artificial intelligence in architecture"
       ]
      },
      {
       "name": "Project Management and Professional Practice",
       "topics": [
-       "Construction planning and equipment",
-       "Construction project management techniques e.g",
-       "PERT, CPM",
-       "Professional practice and ethics",
-       "Estimation, costing and specification",
-       "Tendering",
+       "Construction equipment",
+       "CPM and PERT",
+       "Estimation and costing",
+       "Specifications",
+       "Tendering and contracts",
        "Arbitration",
-       "Role of Council of Architecture",
-       "Architecture journali sm",
+       "Professional practice, ethics and the Council of Architecture",
+       "Building economics",
        "Industrial architecture",
-       "Human Sociology",
-       "Building Economics",
-       "Interior design"
+       "Interior design",
+       "Human sociology and architectural journalism"
       ]
      }
     ]
@@ -928,282 +828,137 @@
      {
       "name": "Planning History, Theory and Techniques",
       "topics": [
-       "Origins of the city",
-       "Pre-industrial cities",
-       "Post-industrial cities",
-       "Garden City, City Beautiful, Broadacre, Radial City, Linear City",
+       "Origins of the city: pre-industrial and post-industrial cities",
+       "Garden City, City Beautiful, Broadacre, Radial and Linear City",
        "Concepts and theories of urban planning",
        "Ekistics",
        "Urban sociology",
-       "Theories of urban geography",
-       "Regional delineation",
-       "Settlement hierarchy",
-       "Urban growth models",
+       "Urban geography and urban growth models",
+       "Regional delineation and settlement hierarchy",
        "Industrial location theories",
-       [
-        "Eco- City, Smart City",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Network Cities, Global Cities etc",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Global North and South perspectives",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Land use and land cover classification",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Types, tools, and techniques of surveys",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Sampling techniques",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Demography - definition and variables",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Techniques of population projections",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Estimation and forecasting techniques in planning",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Socio-economic analysis",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Goal formulation and scenario analysis",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Planning indicators, norms, and standards",
-        "Contemporary planning ideas and trends"
-       ],
-       [
-        "Public perception and user behaviour",
-        "Contemporary planning ideas and trends"
-       ]
+       "Contemporary ideas: eco-city, smart city and global cities",
+       "Land use and land cover classification",
+       "Surveys and sampling techniques in planning",
+       "Demography",
+       "Population forecasting",
+       "Estimation, forecasting and socio-economic analysis",
+       "Goal formulation and scenario analysis",
+       "Planning norms, standards and indicators",
+       "Public perception and user behaviour"
       ]
      },
      {
       "name": "Planning Policy and Practice",
       "topics": [
-       "Concepts, factors and trends of urbanization",
+       "Urbanisation: concepts, factors and trends",
        "International charters and mandates for planning",
-       "Constitutional and legal provision for planning",
-       "Planning as a state subject",
-       "Policies and programs for planning in India",
+       "Constitutional and legal provisions for planning",
+       "Planning policies and programmes in India",
        "Types and hierarchy of plans",
-       "Development norms, standards and guidelines such as URDPFI",
-       "Eminent domain",
+       "URDPFI guidelines and development norms",
+       "Land acquisition and eminent domain",
        "Land pooling and readjustment",
-       "Land acquisition",
        "Laws governing land",
-       "Institutions of urban governance",
-       "Composition and functions of local self-governments and statutory institutions",
+       "Urban governance and local self-government",
        "Urban reforms and good governance",
-       "Participatory planning and use of technology",
-       "Municipal information systems, land information systems, cadastral systems"
+       "Participatory planning and technology",
+       "Municipal, land and cadastral information systems"
       ]
      },
      {
       "name": "Infrastructure, Services and Utilities",
       "topics": [
-       "Water supply demand",
-       "Sources of water and intakes",
-       "Groundwater yield and recharge",
-       "Service Reservoir and Pumps",
-       "Water distribution system layout and network design",
-       "Water treatment",
-       "Water quality and testing",
-       "Water sensitive urban planning",
-       "Off-site and on-site sanitation",
-       "Decentralized sewerage system",
-       "Water carriage systems",
-       "Sewage quantity",
-       "Sewerage layout and network design",
-       "Sewer section and sewer design",
+       "Water demand",
+       "Water quality and standards",
+       "Sedimentation and coagulation",
+       "Filtration and disinfection",
+       "Distribution systems",
+       "Sources of water, intakes and service reservoirs",
+       "Groundwater occurrence and exploration",
+       "Well hydraulics and aquifers",
+       "Water-sensitive urban design",
+       "On-site and decentralised sanitation",
+       "Sewerage and wastewater quantity",
+       "Primary and secondary treatment",
+       "Sludge treatment and effluent standards",
        "Sewer appurtenances",
-       "Waste water treatment",
-       "Sewage disposal",
-       "Surface water runoff estimate, Discharge from streams and rivers",
-       "Flood protection measures",
-       "Layout and design of storm water drains",
-       "Rain water harvesting",
-       [
-        "Collection, storage, transportation and disposal",
-        "Solid waste management"
-       ],
-       [
-        "Waste composition and characteristics",
-        "Solid waste management"
-       ],
-       [
-        "Recycling and Reuse of solid waste",
-        "Solid waste management"
-       ],
-       [
-        "Processing and treatment of solid wastes",
-        "Solid waste management"
-       ],
-       [
-        "Area requirements and location choice criteria for different facilities and infrastructure",
-        "Solid waste management"
-       ],
-       [
-        "Standards, rules and Codes",
-        "Solid waste management"
-       ],
-       [
-        "Fundamentals of power transmission & distribution",
-        "Solid waste management"
-       ],
-       [
-        "Transformers, Feeders, Substation",
-        "Solid waste management"
-       ]
+       "Surface runoff, flood protection and rainwater harvesting",
+       "Solid waste characteristics and generation",
+       "Collection and transportation",
+       "Processing, recovery and landfills",
+       "Composting and anaerobic digestion",
+       "Integrated solid waste management and Indian rules",
+       "Location and area requirements for urban facilities",
+       "Power transmission and distribution",
+       "Transformers, feeders and substations"
       ]
      },
      {
       "name": "Urban Land Use and Transportation",
       "topics": [
-       "Land Use-Transport-Urban form interaction",
-       "Urban structures and land use pattern",
-       "Economics concepts of land, rent, land use and land values",
+       "Land use–transport–urban form interaction",
+       "Urban structure and land use patterns",
+       "Land economics: rent, land use and land value",
        "Land value capture",
-       "Transit Oriented Development, Urban regeneration and brown field redevelopment",
-       "Real estate pricing",
-       "Accessibility measures",
-       "Residence and employment location choice",
-       "Aggregate and disaggregate transport demand models and forecasting",
-       "Traffic and travel demand management and control in urban areas",
-       "Process and principles of traffic engineering",
-       "Design of roads, intersections, grade separators and parking areas",
-       "Hierarchy of roads and level of service",
-       "Modes of transportation",
-       "Pedestrian and non-motorized transport planning",
-       "Traffic survey methods, Traffic flow Analysis",
-       "Transport infrastructure and allied facilities planning",
+       "Transit-oriented development and brownfield redevelopment",
+       "Accessibility and location choice",
+       "Four-step travel demand modelling",
+       "Travel demand management",
+       "Traffic flow parameters and relationships",
+       "Traffic studies and peak hour factor",
+       "Signal design by Webster's method",
+       "Intersections, signs and capacity",
+       "Highway cross-section and classification",
+       "Road hierarchy and level of service",
+       "Parking design",
+       "Modes of transportation and public transport",
+       "Pedestrian and non-motorised transport planning",
        "Intelligent transportation systems"
       ]
      },
      {
       "name": "Data Analysis, Remote Sensing and Geo-informatics",
       "topics": [
-       "Types of data and sources of data for planning",
-       "Descriptive statistics",
+       "Types and sources of planning data",
+       "Mean, median, mode and standard deviation",
        "Tests of normality",
-       [
-        "Linear and multiple regression, testing of hypothesis, testing of error, ANOVA etc",
-        "Inferential statistics"
-       ],
-       [
-        "Decision Problem Structuring: Analytical Hierarchical Process, Multi-Criteria Analysis etc",
-        "Inferential statistics"
-       ],
-       [
-        "Basic concepts in satellite remote sensing, satellites, sensors, and coverage",
-        "Inferential statistics"
-       ],
-       [
-        "Principles of digital image processing",
-        "Inferential statistics"
-       ],
-       [
-        "Satellite data products and their use",
-        "Inferential statistics"
-       ],
-       [
-        "Aerial photography",
-        "Inferential statistics"
-       ],
-       [
-        "Principles of photogrammetry",
-        "Inferential statistics"
-       ],
-       [
-        "Application of remote sensing in urban and regional studies",
-        "Inferential statistics"
-       ],
-       [
-        "G.l.S applications in planning",
-        "Inferential statistics"
-       ],
-       [
-        "Georeferencing",
-        "Inferential statistics"
-       ],
-       [
-        "Storage of spatial data",
-        "Inferential statistics"
-       ],
-       [
-        "Processing tools",
-        "Inferential statistics"
-       ],
-       [
-        "2d(spatial), 3d(elevation) and 4d(temporal) data analysis and modeling",
-        "Inferential statistics"
-       ],
-       [
-        "Database management systems",
-        "Inferential statistics"
-       ],
-       [
-        "Structured query Language",
-        "Inferential statistics"
-       ],
-       [
-        "Spatial queries",
-        "Inferential statistics"
-       ],
-       [
-        "Application of Machine Learning in urban planning",
-        "Inferential statistics"
-       ],
-       [
-        "Smart city loT applications",
-        "Inferential statistics"
-       ],
-       [
-        "Python basics",
-        "Inferential statistics"
-       ],
-       [
-        "Urban Analytics",
-        "Inferential statistics"
-       ],
-       [
-        "Spatial Data Infrastructure",
-        "Inferential statistics"
-       ]
+       "Correlation and regression",
+       "Hypothesis tests: z, t and chi-squared",
+       "Analysis of variance",
+       "AHP and multi-criteria analysis",
+       "Physical principles and spectral signatures",
+       "Resolutions, platforms and sensors",
+       "Remote sensing data products",
+       "Visual and digital image interpretation",
+       "Photogrammetry",
+       "Photo scale and flying height",
+       "Remote sensing applications in urban and regional studies",
+       "GIS fundamentals and data sources",
+       "Spatial data models and structures",
+       "Spatial databases",
+       "Spatial interpolation, buffer and overlay",
+       "Terrain modelling and network analysis",
+       "Geometric correction, registration and resampling",
+       "ER model",
+       "SQL",
+       "Python programming basics",
+       "Machine learning in urban planning",
+       "Smart city IoT applications and urban analytics",
+       "Spatial data infrastructure"
       ]
      },
      {
       "name": "Project Implementation and Financing",
       "topics": [
-       "Reforms in municipal finance",
-       "Municipal tax administration",
-       "Municipal budgeting",
-       "Fiscal indicators for finance",
-       "Municipal bonds/debentures",
-       "Loans and credit rating",
-       "Recovery mechanisms and pricing of services and infrastructure",
-       "Partnership approaches and types of contracts",
-       "Financial Viability & cost-benefit analysis",
+       "Municipal finance reforms and tax administration",
+       "Municipal budgeting and fiscal indicators",
+       "Municipal bonds, loans and credit rating",
+       "User charges and pricing of services",
+       "Public–private partnerships and contract types",
+       "Financial viability and cost–benefit analysis",
        "Project implementation, monitoring and evaluation",
-       "Asset management",
-       "Operation and maintenance",
-       "Institutional organizational structures and capacity building"
+       "Asset management, operation and maintenance",
+       "Institutional structures and capacity building"
       ]
      }
     ]
