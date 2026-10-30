@@ -113,15 +113,15 @@ const CONTENT: ContentSet[] = [
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
   // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-* and bt-*. Sets stay separate because the files reuse subject names.
-  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT"], subject, topics })),
+  ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
-    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT"], subject, topics }),
+    ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics }),
   ),
   ...Object.entries(CS_HARDWARE).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN", "BM"], subject, topics })),
   ...Object.entries({ ...EC_BASICS, ...EC_COMMS }).map(([subject, topics]): ContentSet => ({ branches: ["EC", "IN", "DA", "BM"], subject, topics })),
   ...Object.entries({ ...IN_CORE, ...IN_SENSORS }).map(([subject, topics]): ContentSet => ({ branches: ["IN", "CH", "BM"], subject, topics })),
   ...Object.entries({ ...ME_MECHANICS, ...ME_FLUIDS }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "CH", "ES"], subject, topics })),
-  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT", "MN", "NM", "AG", "ES", "BM", "BT"], subject, topics })),
+  ...Object.entries({ ...CE_STRUCTURES, ...CE_GEO_WATER, ...CE_INFRA }).map(([subject, topics]): ContentSet => ({ branches: ["CE", "AE", "MT", "MN", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics })),
   { branches: ["CH"], subject: "Fluid Mechanics", topics: CE_GEO_WATER["Fluid Mechanics"] },
   ...Object.entries(ME_THERMAL).map(([subject, topics]): ContentSet => ({ branches: ["CH"], subject, topics })),
   ...Object.entries({ ...CH_BASICS, ...CH_TRANSFER, ...CH_PLANT }).map(([subject, topics]): ContentSet => ({ branches: ["CH", "AG"], subject, topics })),
@@ -383,6 +383,18 @@ const CONTENT: ContentSet[] = [
     "Computational Tools": pick(EY_EVOLUTION["Molecular Evolution and Phylogenetics"], "Phylogenetic methods: parsimony, likelihood and Bayesian"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["BT"], subject, topics })),
   ...Object.entries({ ...BT_BIOLOGY, ...BT_MOLECULAR, ...BT_PROCESS, ...BT_TOOLS }).map(([subject, topics]): ContentSet => ({ branches: ["BT"], subject, topics })),
+  // MA files shared engineering-mathematics and operations-research topics under its own subject names.
+  ...Object.entries({
+    "Linear Algebra": {
+      ...pick(EC_BASICS["Linear Algebra"], "Vector spaces, basis and linear independence"),
+      ...pick(DA_BASICS["Linear Algebra"], "Quadratic forms"),
+    },
+    "Numerical Methods": pick(CE_STRUCTURES["Numerical Methods"], "Interpolation: Newton and Lagrange polynomials", "Numerical differentiation and error analysis"),
+    "Linear Programming": {
+      ...pick(ME_INDUSTRIAL["Operations Research"], "Linear programming and the simplex method", "Transportation and assignment problems"),
+      ...pick(PI_OPS["Operations Research"], "Duality and sensitivity analysis"),
+    },
+  }).map(([subject, topics]): ContentSet => ({ branches: ["MA"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */

@@ -5369,22 +5369,17 @@
      {
       "name": "Calculus",
       "topics": [
-       "Functions of two or more variables",
-       "Continuity",
+       "Limits, continuity and differentiability",
+       "Partial and total derivatives",
        "Directional derivatives",
-       "Partial derivatives",
-       "Total derivative",
-       "Taylor’s theorem",
+       "Taylor series (one and two variables)",
        "Maxima and minima",
-       "Saddle point",
-       "Method of Lagrange’s multipliers",
-       "Double and Triple integrals, Jacobians and Change of variables, Applications to area, volume and surface area"
-      ]
-     },
-     {
-      "name": "Vector Calculus",
-      "topics": [
-       "Gradient, divergence and curl, Line integrals and Surface integrals, Green’s theorem, Stokes’ theorem, and Gauss divergence theorem"
+       "Saddle points and Lagrange multipliers",
+       "Double and triple integrals",
+       "Jacobians and change of variables",
+       "Gradient, divergence and curl; vector identities",
+       "Line, surface and volume integrals",
+       "Gauss, Stokes and Green's theorems"
       ]
      }
     ]
@@ -5395,24 +5390,16 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       "Finite dimensional vector spaces over real or complex fields",
-       "Linear transformations and their matrix representations, rank and nullity",
+       "Vector spaces, basis and linear independence",
+       "Linear transformations, rank and nullity",
        "Systems of linear equations",
-       "Characteristic polynomial",
-       "Eigenvalues and eigen-vectors",
-       "Diagonalization",
-       "Minimal polynomial",
-       "Cayley-Hamilton Theorem",
-       "Finite dimensional inner product spaces",
-       "Gram-Schmidt orthonormalization process",
-       "Symmetric",
-       "Skew-symmetric",
-       "Hermitian",
-       "Skew-Hermitian",
-       "Normal",
-       "Orthogonal and unitary matrices",
-       "Diagonalization by a unitary matrix, Jordan canonical form",
-       "Bilinear and quadratic forms"
+       "Eigenvalues and eigenvectors",
+       "Characteristic and minimal polynomials; Cayley–Hamilton theorem",
+       "Diagonalisation",
+       "Inner product spaces and the Gram–Schmidt process",
+       "Symmetric, Hermitian, normal, orthogonal and unitary matrices",
+       "Jordan canonical form",
+       "Quadratic forms"
       ]
      }
     ]
@@ -5423,14 +5410,17 @@
      {
       "name": "Real Analysis",
       "topics": [
-       "Metric spaces, Baire category theorem, connectedness, compactness, completeness",
-       "Continuity and Uniform continuity of functions",
-       "Sequences and series of functions, uniform convergence, Ascoli-Arzela theorem",
-       "Weierstrass approximation theorem",
-       "Contraction mapping principle, Power series",
-       "Differentiation of functions of several variables, Inverse and Implicit function theorems",
-       "Lebesgue measure on the real line, measurable functions",
-       "Lebesgue integral, Fatou’s lemma, monotone convergence theorem, dominated convergence theorem, L p spaces"
+       "Metric spaces: completeness, compactness and connectedness",
+       "Baire category theorem",
+       "Continuity and uniform continuity",
+       "Sequences and series of functions; uniform convergence",
+       "Ascoli–Arzelà and Weierstrass approximation theorems",
+       "Contraction mapping principle",
+       "Power series",
+       "Inverse and implicit function theorems",
+       "Lebesgue measure and measurable functions",
+       "Lebesgue integral and convergence theorems",
+       "Lᵖ spaces"
       ]
      }
     ]
@@ -5439,21 +5429,19 @@
     "name": "Complex Analysis",
     "subjects": [
      {
-      "name": "Functions of a complex variable",
+      "name": "Complex Variables",
       "topics": [
-       "Continuity, differentiability, analytic functions, harmonic functions"
-      ]
-     },
-     {
-      "name": "Complex integration",
-      "topics": [
-       "Cauchy’s integral theorem and formula",
-       "Liouville’s theorem, maximum modulus principle, Morera’s theorem",
+       "Analytic functions",
+       "Cauchy–Riemann equations",
+       "Harmonic functions",
+       "Cauchy's integral theorem and integral formula",
+       "Liouville, maximum modulus and Morera theorems",
        "Zeros and singularities",
-       "Power series, radius of convergence, Taylor’s series and Laurent’s series",
-       "Residue theorem and applications for evaluating real integrals",
-       "Rouche’s theorem, Argument principle, Schwarz lemma",
-       "Conformal mappings, Mobius transformations"
+       "Taylor and Laurent series",
+       "Residue theorem",
+       "Evaluation of real integrals by residues",
+       "Rouché's theorem, argument principle and Schwarz lemma",
+       "Conformal maps and Möbius transformations"
       ]
      }
     ]
@@ -5462,23 +5450,21 @@
     "name": "Ordinary Differential Equations",
     "subjects": [
      {
-      "name": "Ordinary Differential Equations",
+      "name": "Differential Equations",
       "topics": [
-       "First order ordinary differential equations",
-       "Existence and uniqueness theorems for initial value problems",
-       "Linear ordinary differential equations of higher order with constant coefficients",
-       "Second order linear ordinary differential equations with variable coefficients",
-       "Cauchy-Euler equation",
-       "Definition and basic properties of Laplace transforms",
-       "Applications of Lapalce transform for solving ordinary differential equations",
-       "Series solutions (power series, Frobenius method)",
-       "Legendre and Bessel functions and their orthogonal properties",
-       "Systems of linear first order ordinary differential equations",
-       "Sturm's oscillation and separation theorems",
-       "Sturm-Liouville eigenvalue problems",
-       "Planar autonomous systems of ordinary differential equations: Stability of stationary points for linear systems with constant coefficients",
-       "Linearized stability",
-       "Lyapunov functions"
+       "First order equations (linear and nonlinear)",
+       "Existence and uniqueness theorems",
+       "Higher order linear equations with constant coefficients",
+       "Second order linear equations with variable coefficients",
+       "Euler–Cauchy equation",
+       "Laplace transforms",
+       "Series solutions and the Frobenius method",
+       "Legendre and Bessel functions",
+       "Systems of linear first-order equations",
+       "Sturm comparison and separation theorems",
+       "Sturm–Liouville problems",
+       "Stability of planar autonomous systems",
+       "Linearisation and Lyapunov functions"
       ]
      }
     ]
@@ -5489,18 +5475,17 @@
      {
       "name": "Algebra",
       "topics": [
-       "Groups, subgroups, normal subgroups, quotient groups, homomorphisms, automorphisms",
-       "Cyclic groups, permutation groups, Group action, Finite Abelian groups, Sylow’s theorems and their applications",
-       "Rings",
-       "Ideals",
+       "Groups, subgroups and Lagrange's theorem",
+       "Normal subgroups, quotient groups and homomorphisms",
+       "Cyclic and permutation groups",
+       "Group actions and Sylow theorems",
+       "Finite abelian groups",
+       "Rings, ideals and quotient rings",
        "Prime and maximal ideals",
-       "Quotient rings",
-       "Unique factorization domains",
-       "Principle ideal domains",
-       "Euclidean domains",
-       "Polynomial rings",
-       "Eisenstein’s irreducibility criterion",
-       "Fields, finite fields, field extensions, algebraic extensions, algebraically closed fields"
+       "UFDs, PIDs and Euclidean domains",
+       "Polynomial rings and Eisenstein's criterion",
+       "Fields and finite fields",
+       "Field extensions and algebraic closure"
       ]
      }
     ]
@@ -5511,18 +5496,13 @@
      {
       "name": "Functional Analysis",
       "topics": [
-       "Normed linear spaces",
-       "Bounded linear operators and compact linear operators",
-       "Banach spaces",
-       "Separability",
-       "Dual spaces",
-       "Hahn-Banach theorem",
+       "Normed linear spaces and Banach spaces",
+       "Bounded and compact linear operators",
+       "Dual spaces and the Hahn–Banach theorem",
        "Open mapping and closed graph theorems",
-       "Principle of uniform boundedness",
-       "Inner-product spaces",
-       "Hilbert spaces",
-       "Orthonormal bases",
-       "Projection theorem",
+       "Uniform boundedness principle",
+       "Inner product and Hilbert spaces",
+       "Orthonormal bases and the projection theorem",
        "Riesz representation theorem",
        "Spectral theorem for compact self-adjoint operators"
       ]
@@ -5533,29 +5513,15 @@
     "name": "Numerical Analysis",
     "subjects": [
      {
-      "name": "Systems of linear equations",
+      "name": "Numerical Methods",
       "topics": [
-       "Direct methods (Gaussian elimination, LU decomposition, Cholesky factorization)",
-       "Iterative methods (Gauss-Seidel and Jacobi) and their convergence for diagonally dominant coefficient matrices"
-      ]
-     },
-     {
-      "name": "Numerical solutions of nonlinear equations",
-      "topics": [
-       "Bisection method, secant method, Newton-Raphson method, fixed point iteration"
-      ]
-     },
-     {
-      "name": "Interpolation",
-      "topics": [
-       "Lagrange and Newton forms of interpolating polynomial, Error in polynomial interpolation of a function"
-      ]
-     },
-     {
-      "name": "Numerical differentiation and error, Numerical integration",
-      "topics": [
-       "Trapezoidal and Simpson rules, Newton-Cotes integration formulas, composite rules, mathematical errors involved in numerical integration formulae",
-       "Numerical solution of initial value problems for ordinary differential equations: Methods of Euler, Runge-Kutta method of order 2"
+       "Direct methods for linear systems: Gaussian elimination, LU and Cholesky",
+       "Iterative methods for linear systems: Jacobi and Gauss–Seidel",
+       "Root finding: bisection, secant, Newton–Raphson and fixed-point methods",
+       "Interpolation: Newton and Lagrange polynomials",
+       "Numerical differentiation and error analysis",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs"
       ]
      }
     ]
@@ -5566,14 +5532,13 @@
      {
       "name": "Partial Differential Equations",
       "topics": [
-       "Method of characteristics for first order linear and quasilinear partial differential equations",
-       "Second order partial differential equations in two independent variables: classification and canonical forms",
-       "Method of separation of variables for Laplace equation in Cartesian and polar coordinates",
-       "Maximum Principle",
-       "Heat and wave equations in one space variable",
-       "Wave equation: Cauchy problem and d'Alembert formula, domains of dependence and influence, non-homogeneous wave equation",
-       "Heat equation: Cauchy problem",
-       "Laplace and Fourier transform methods"
+       "Method of characteristics",
+       "Classification and canonical forms of second-order equations",
+       "Laplace equation and separation of variables",
+       "Maximum principle",
+       "Heat equation",
+       "Wave equation and d'Alembert's formula",
+       "Transform methods for PDEs"
       ]
      }
     ]
@@ -5584,23 +5549,14 @@
      {
       "name": "Topology",
       "topics": [
-       "Basic concepts of topology",
-       "Bases",
-       "Subbases",
-       "Subspace topology",
-       "Order topology",
-       "Product topology",
-       "Quotient topology",
+       "Topological spaces, bases and subbases",
+       "Subspace, order, product and quotient topologies",
        "Metric topology",
-       "Connectedness",
-       "Path connectedness",
-       "Compactness",
-       "Sequentially compact",
-       "Limit point compact",
+       "Connectedness and path connectedness",
+       "Compactness, sequential and limit-point compactness",
        "Tychonoff theorem",
        "Countability and separation axioms",
-       "Urysohn’s Lemma",
-       "Tietze extension theorem"
+       "Urysohn's lemma and Tietze extension theorem"
       ]
      }
     ]
@@ -5611,14 +5567,14 @@
      {
       "name": "Linear Programming",
       "topics": [
-       "Linear programming models, convex sets, extreme points",
-       "Basic feasible solution, graphical method, simplex method, two phase methods, revised simplex method",
-       "Infeasible and unbounded linear programming models, alternate optima",
-       "Duality theory, weak duality and strong duality",
-       "Balanced and unbalanced transportation problems",
-       "Initial basic feasible solution of balanced transportation problems (least cost method, north-west corner rule, Vogel’s approximation method)",
-       "Optimal solution, modified distribution method",
-       "Solving assignment problems, Hungarian method"
+       "Convex sets, extreme points and the graphical method",
+       "Linear programming and the simplex method",
+       "Two-phase and revised simplex methods",
+       "Infeasibility, unboundedness and alternate optima",
+       "Duality and sensitivity analysis",
+       "Transportation and assignment problems",
+       "Initial basic feasible solutions: north-west corner, least cost and Vogel",
+       "MODI and Hungarian methods"
       ]
      }
     ]
