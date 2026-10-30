@@ -127,7 +127,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-* and cy-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-*, cy-* and st-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics }),
@@ -514,6 +514,39 @@ const CONTENT: ContentSet[] = [
     "Experimental Techniques in Organic Chemistry": pick(BT_PROCESS["Upstream and Downstream Processing"], "Chromatography"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["CY"], subject, topics })),
   ...Object.entries({ ...CY_PHYSICAL, ...CY_DYNAMICS, ...CY_INORGANIC, ...CY_STRUCTURE, ...CY_SYNTHESIS, ...CY_PERICYCLIC, ...CY_NATURAL }).map(([subject, topics]): ContentSet => ({ branches: ["CY"], subject, topics })),
+  // ST files shared calculus, matrix-theory and probability topics under its own subject names.
+  ...Object.entries({
+    Calculus: {
+      ...pick(CS_MATH.Calculus, "Limits, continuity and differentiability", "Maxima and minima"),
+      ...pick(MA_ANALYSIS["Real Analysis"], "Power series", "Continuity and uniform continuity"),
+      ...pick(ME_MATH.Calculus, "Mean value theorems and indeterminate forms", "Taylor series (one and two variables)", "Definite and improper integrals"),
+    },
+    "Functions of Several Variables": {
+      ...pick(ME_MATH.Calculus, "Partial and total derivatives", "Directional derivatives", "Double and triple integrals"),
+      ...pick(MA_ANALYSIS.Calculus, "Saddle points and Lagrange multipliers", "Jacobians and change of variables"),
+    },
+    "Matrix Theory": {
+      ...pick(EC_BASICS["Linear Algebra"], "Vector spaces, basis and linear independence"),
+      ...pick(CS_MATH["Linear Algebra"], "Matrices and determinants", "Systems of linear equations", "Eigenvalues and eigenvectors"),
+      ...pick(
+        MA_ANALYSIS["Linear Algebra"],
+        "Linear transformations, rank and nullity",
+        "Inner product spaces and the Gram–Schmidt process",
+        "Characteristic and minimal polynomials; Cayley–Hamilton theorem",
+        "Symmetric, Hermitian, normal, orthogonal and unitary matrices",
+        "Diagonalisation",
+      ),
+      ...pick(DA_BASICS["Linear Algebra"], "Quadratic forms", "Projection, orthogonal and idempotent matrices", "Singular value decomposition"),
+    },
+    Probability: {
+      ...pick(DA_BASICS["Probability and Statistics"], "Probability axioms and independence", "Cumulative distribution functions and conditional densities"),
+      ...pick(CS_MATH["Probability and Statistics"], "Conditional probability and Bayes theorem", "Random variables"),
+    },
+    "Joint Distributions": pick(DA_BASICS["Probability and Statistics"], "Conditional expectation and variance"),
+    "Convergence of Random Variables": pick(DA_BASICS["Probability and Statistics"], "Central limit theorem"),
+    "Interval Estimation": pick(DA_BASICS["Probability and Statistics"], "Confidence intervals"),
+    "Testing of Hypotheses": pick(DA_BASICS["Probability and Statistics"], "Hypothesis tests: z, t and chi-squared"),
+  }).map(([subject, topics]): ContentSet => ({ branches: ["ST"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */

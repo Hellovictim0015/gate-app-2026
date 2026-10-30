@@ -7989,38 +7989,27 @@
      {
       "name": "Calculus",
       "topics": [
-       "Finite, countable and uncountable sets",
-       "Sequences of real numbers, convergence of sequences, bounded sequences, monotonic sequences, Cauchy criterion for convergence",
-       "Series of real numbers, convergence, tests of convergence, alternating series, absolute and conditional convergence",
-       "Power series and radius of convergence",
-       "Functions of a real variable: Limit",
-       "Continuity",
-       "Monotone functions",
-       "Uniform continuity",
-       "Differentiability",
-       "Rolle’s theorem",
-       "Mean value theorems",
-       "Taylor’s theorem",
-       "L’Hospital rules",
+       "Countable and uncountable sets; supremum and infimum",
+       "Sequences: convergence, monotone and Cauchy sequences",
+       "Series: tests of convergence, absolute and conditional convergence",
+       "Power series",
+       "Limits, continuity and differentiability",
+       "Continuity and uniform continuity",
+       "Mean value theorems and indeterminate forms",
+       "Taylor series (one and two variables)",
        "Maxima and minima",
-       "Riemann integration and its properties",
-       "Improper integrals"
+       "Riemann integration and the fundamental theorem of calculus",
+       "Definite and improper integrals"
       ]
      },
      {
-      "name": "Functions of several real variables",
+      "name": "Functions of Several Variables",
       "topics": [
-       "Limit",
-       "Continuity",
-       "Partial derivatives",
+       "Partial and total derivatives",
        "Directional derivatives",
-       "Gradient",
-       "Taylor’s theorem",
-       "Total derivative",
-       "Maxima and minima",
-       "Saddle point",
-       "Method of Lagrange multipliers",
-       "Double and triple integrals and their applications"
+       "Saddle points and Lagrange multipliers",
+       "Double and triple integrals",
+       "Jacobians and change of variables"
       ]
      }
     ]
@@ -8031,31 +8020,19 @@
      {
       "name": "Matrix Theory",
       "topics": [
-       "Subspaces of ℝ𝑛 and ℂ𝑛",
-       "Span",
-       "Linear independence",
-       "Basis and dimension",
-       "Row space and column space of a matrix",
-       "Rank and nullity",
-       "Row reduced echelon form",
-       "Trace and determinant",
-       "Inverse of a matrix",
+       "Vector spaces, basis and linear independence",
+       "Linear transformations, rank and nullity",
+       "Matrices and determinants",
        "Systems of linear equations",
-       "Inner products in ℝ𝑛 and ℂ𝑛, Gram-Schmidt orthonormalization",
-       "Eigen values and eigen vectors",
-       "Characteristic polynomial",
-       "Cayley-Hamilton theorem",
-       "Symmetric",
-       "Skew-symmetric",
-       "Hermitian",
-       "Skew-Hermitian",
-       "Orthogonal",
-       "Unitary matrices and their eigen values",
-       "Change of basis matrix",
-       "Equivalence and similarity",
-       "Diagonalizability",
-       "Positive definite and positive semi-definite matrices and their properties",
+       "Inner product spaces and the Gram–Schmidt process",
+       "Eigenvalues and eigenvectors",
+       "Characteristic and minimal polynomials; Cayley–Hamilton theorem",
+       "Symmetric, Hermitian, normal, orthogonal and unitary matrices",
+       "Change of basis, equivalence and similarity",
+       "Diagonalisation",
+       "Positive definite and positive semi-definite matrices",
        "Quadratic forms",
+       "Projection, orthogonal and idempotent matrices",
        "Singular value decomposition"
       ]
      }
@@ -8067,20 +8044,16 @@
      {
       "name": "Probability",
       "topics": [
-       "Axiomatic definition of probability, properties of probability function, conditional probability, Bayes’ theorem, independence of events",
-       "Random variables and their distributions",
-       "Cumulative distribution function",
-       "Probability mass function",
-       "Probability density function and their properties",
-       "Expectation",
-       "Variance",
-       "Properties of expectation and variance",
-       "Moments and moment generating function",
-       "Probability generating function",
-       "Quantiles",
-       "Distribution of functions of a random variable",
-       "Chebyshev",
-       "Markov and Jensen inequalities"
+       "Probability axioms and independence",
+       "Conditional probability and Bayes theorem",
+       "Random variables",
+       "Cumulative distribution functions and conditional densities",
+       "Expectation, variance and their properties",
+       "Moments and moment generating functions",
+       "Probability generating functions",
+       "Quantiles of a distribution",
+       "Distributions of functions of a random variable",
+       "Markov, Chebyshev and Jensen inequalities"
       ]
      }
     ]
@@ -8091,21 +8064,16 @@
      {
       "name": "Standard Univariate Distributions",
       "topics": [
-       "Bernoulli",
-       "Binomial",
-       "Geometric",
-       "Negative binomial",
-       "Hypergeometric",
-       "Discrete uniform",
-       "Poisson",
-       "Continuous uniform",
-       "Exponential",
-       "Double exponential",
-       "Gamma",
-       "Beta distributions of first and second kinds",
-       "Weibull",
-       "Normal",
-       "Cauchy"
+       "Bernoulli and binomial distributions",
+       "Geometric and negative binomial distributions",
+       "Hypergeometric and discrete uniform distributions",
+       "Poisson distribution",
+       "Continuous uniform and exponential distributions",
+       "Gamma distribution",
+       "Beta distributions of the first and second kinds",
+       "Weibull distribution",
+       "Normal distribution",
+       "Double exponential (Laplace) and Cauchy distributions"
       ]
      }
     ]
@@ -8116,19 +8084,17 @@
      {
       "name": "Joint Distributions",
       "topics": [
-       "Jointly distributed random variables and their distribution functions",
-       "Probability mass function",
-       "Probability density function and their properties",
+       "Joint distribution, mass and density functions",
        "Marginal and conditional distributions",
-       "Conditional expectation and moments",
-       "Product moments",
-       "Simple correlation coefficient",
-       "Joint moment generating function",
+       "Conditional expectation and variance",
+       "Product moments, covariance and correlation coefficient",
+       "Joint moment generating functions",
        "Independence of random variables",
-       "Functions of random vector and their distributions",
-       "Distributions of order statistics",
-       "Joint and marginal distributions of order statistics",
-       "Multinomial distribution, bivariate normal distribution, sampling distributions: central chi-square, central 𝑡, and central 𝐹 distributions"
+       "Functions of random vectors and their distributions",
+       "Order statistics and their distributions",
+       "Multinomial distribution",
+       "Bivariate normal distribution",
+       "Sampling distributions: chi-square, t and F"
       ]
      }
     ]
@@ -8139,14 +8105,12 @@
      {
       "name": "Convergence of Random Variables",
       "topics": [
-       "Convergence in distribution",
-       "Convergence in probability",
-       "Convergence almost surely",
-       "Convergence in 𝑟 − 𝑡ℎ mean and their inter-relations",
-       "Slutsky’s lemma",
-       "Borel-Cantelli lemma",
+       "Modes of convergence: distribution, probability, almost sure and rth mean",
+       "Relations among the modes of convergence",
+       "Slutsky's lemma and the continuous mapping theorem",
+       "Borel–Cantelli lemmas",
        "Weak and strong laws of large numbers",
-       "Central limit theorem for i.i.d. random variables"
+       "Central limit theorem"
       ]
      }
     ]
@@ -8157,15 +8121,13 @@
      {
       "name": "Stochastic Processes",
       "topics": [
-       "Markov chains with finite and countable state space",
+       "Markov chains and transition probabilities",
        "Classification of states",
-       "Limiting behaviour of n-step transition probabilities",
-       "Stationary distribution",
+       "Limiting behaviour and stationary distributions",
        "Poisson process",
-       "Birth-and-death process",
-       "Pure-birth process",
-       "Pure-death process",
-       "Brownian motion and its basic properties"
+       "Birth-and-death processes",
+       "Pure-birth and pure-death processes",
+       "Brownian motion"
       ]
      }
     ]
@@ -8174,29 +8136,25 @@
     "name": "Estimation",
     "subjects": [
      {
-      "name": "Estimation",
+      "name": "Point Estimation",
       "topics": [
-       "Sufficiency",
+       "Sufficiency and the factorisation theorem",
        "Minimal sufficiency",
-       "Factorization theorem",
-       "Completeness",
-       "Completeness of exponential families",
-       "Ancillary statistic",
-       "Basu’s theorem and its applications",
+       "Completeness and exponential families",
+       "Ancillary statistics and Basu's theorem",
        "Unbiased estimation",
-       "Uniformly minimum variance unbiased estimation",
-       "Rao-Blackwell theorem",
-       "Lehmann-Scheffe theorem",
-       "Cramer-Rao inequality",
+       "Rao–Blackwell and Lehmann–Scheffé theorems; UMVUE",
+       "Cramér–Rao inequality and Fisher information",
        "Consistent estimators",
-       "Method of moments estimators",
-       "Method of maximum likelihood estimators and their properties"
+       "Method of moments",
+       "Maximum likelihood estimation and its properties"
       ]
      },
      {
-      "name": "Interval estimation",
+      "name": "Interval Estimation",
       "topics": [
-       "Pivotal quantities and confidence intervals based on them, coverage probability"
+       "Pivotal quantities and coverage probability",
+       "Confidence intervals"
       ]
      }
     ]
@@ -8207,15 +8165,13 @@
      {
       "name": "Testing of Hypotheses",
       "topics": [
-       "Neyman-Pearson lemma",
-       "Most powerful tests",
-       "Monotone likelihood ratio (MLR) property",
-       "Uniformly most powerful tests",
-       "Uniformly most powerful tests for families having MLR property",
-       "Uniformly most powerful unbiased tests",
-       "Uniformly most powerful unbiased tests for exponential families",
+       "Hypotheses, errors, size and power",
+       "Neyman–Pearson lemma and most powerful tests",
+       "Monotone likelihood ratio and UMP tests",
+       "Unbiased tests and UMPU tests for exponential families",
        "Likelihood ratio tests",
-       "Large sample tests"
+       "Large-sample tests",
+       "Hypothesis tests: z, t and chi-squared"
       ]
      }
     ]
@@ -8226,16 +8182,15 @@
      {
       "name": "Non-parametric Statistics",
       "topics": [
-       "Empirical distribution function and its properties",
-       "Goodness of fit tests",
-       "Chi-square test",
-       "Kolmogorov-Smirnov test",
-       "Run tests",
+       "Empirical distribution function",
+       "Chi-square goodness-of-fit and contingency tests",
+       "Kolmogorov–Smirnov test",
+       "Run test",
        "Sign test",
-       "Wilcoxon signed rank test",
-       "Mann-Whitney U-test",
-       "Kruskal-Wallis test",
-       "Rank correlation coefficients of Spearman and Kendall"
+       "Wilcoxon signed-rank test",
+       "Mann–Whitney U test",
+       "Kruskal–Wallis test",
+       "Spearman and Kendall rank correlation"
       ]
      }
     ]
@@ -8244,14 +8199,14 @@
     "name": "Multivariate Analysis",
     "subjects": [
      {
-      "name": "Multivariate normal distribution",
+      "name": "Multivariate Analysis",
       "topics": [
-       "Properties",
-       "Conditional and marginal distributions",
-       "Maximum likelihood estimation of mean vector and dispersion matrix",
-       "Hotelling’s 𝑇2 test",
-       "Wishart distribution and its basic properties",
-       "Multiple and partial correlation coefficients and their basic properties"
+       "Multivariate normal distribution and its properties",
+       "Marginal and conditional multivariate normal distributions",
+       "MLE of the mean vector and dispersion matrix",
+       "Wishart distribution",
+       "Hotelling's T² test",
+       "Multiple and partial correlation coefficients"
       ]
      }
     ]
@@ -8262,12 +8217,12 @@
      {
       "name": "Regression Analysis",
       "topics": [
-       "Simple and multiple linear regression",
-       "𝑅2 and adjusted 𝑅2 and their applications",
-       "Distributions of quadratic forms of random vectors: Fisher-Cochran theorem",
-       "Gauss-Markov theorem",
-       "Tests for regression coefficients",
-       "Confidence intervals"
+       "Simple linear regression",
+       "Multiple linear regression and least squares",
+       "R² and adjusted R²",
+       "Gauss–Markov theorem",
+       "Quadratic forms and the Fisher–Cochran theorem",
+       "Tests and confidence intervals for regression coefficients"
       ]
      }
     ]
