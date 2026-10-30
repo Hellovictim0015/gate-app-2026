@@ -7923,163 +7923,86 @@
      {
       "name": "Linear Algebra",
       "topics": [
-       [
-        "Determinant, inverse and rank of a matrix",
-        "Algebra of real matrices"
-       ],
-       [
-        "System of linear equations (conditions for unique solution, no solution and infinite number of solutions)",
-        "Algebra of real matrices"
-       ],
-       [
-        "Eigenvalues and eigen vectors of matrices",
-        "Algebra of real matrices"
-       ],
-       [
-        "Properties of eigenvalues and eigen vectors of symmetric matrices, diagonalization of matrices",
-        "Algebra of real matrices"
-       ],
-       [
-        "Cayley-Hamilton Theorem",
-        "Algebra of real matrices"
-       ]
+       "Matrix algebra",
+       "Systems of linear equations",
+       "Eigenvalues and eigenvectors",
+       "Characteristic and minimal polynomials; Cayley–Hamilton theorem",
+       "Diagonalisation"
       ]
      },
      {
       "name": "Calculus",
       "topics": [
-       [
-        "Limit, indeterminate forms and L'Hospital's rule",
-        "Functions of Single Variable"
-       ],
-       [
-        "Continuity and differentiability",
-        "Functions of Single Variable"
-       ],
-       [
-        "Mean value theorems",
-        "Functions of Single Variable"
-       ],
-       [
-        "Maxima and minima",
-        "Functions of Single Variable"
-       ],
-       [
-        "Taylor's theorem",
-        "Functions of Single Variable"
-       ],
-       [
-        "Fundamental theorem and mean value theorem of integral calculus",
-        "Functions of Single Variable"
-       ],
-       [
-        "Evaluation of definite and improper integrals",
-        "Functions of Single Variable"
-       ],
-       [
-        "Applications of definite integrals to evaluate areas and volumes (rotation of a curve about an axis)",
-        "Functions of Single Variable"
-       ],
-       [
-        "Limit, continuity and partial derivatives",
-        "Functions of Two Variables"
-       ],
-       [
-        "Directional derivative",
-        "Functions of Two Variables"
-       ],
-       [
-        "Total derivative",
-        "Functions of Two Variables"
-       ],
-       [
-        "Maxima, minima and saddle points",
-        "Functions of Two Variables"
-       ],
-       [
-        "Method of Lagrange multipliers",
-        "Functions of Two Variables"
-       ],
-       [
-        "Double integrals and their applications",
-        "Functions of Two Variables"
-       ],
-       [
-        "Convergence of sequences and series",
-        "Sequences and Series"
-       ],
-       [
-        "Tests of convergence of series with non-negative terms (Cauchy Condensation Test, Ratio, Root and integral tests)",
-        "Sequences and Series"
-       ],
-       [
-        "Power series",
-        "Sequences and Series"
-       ],
-       [
-        "Taylor's series",
-        "Sequences and Series"
-       ]
+       "Limits, continuity and differentiability",
+       "Mean value theorems and indeterminate forms",
+       "Taylor series (one and two variables)",
+       "Maxima and minima",
+       "Definite and improper integrals",
+       "Areas and volumes by integration",
+       "Partial and total derivatives",
+       "Directional derivatives",
+       "Saddle points and Lagrange multipliers",
+       "Double and triple integrals",
+       "Sequences, series and convergence tests",
+       "Power series"
       ]
      },
      {
       "name": "Vector Calculus",
       "topics": [
-       "Gradient, divergence and curl",
-       "Line integrals and Green's theorem"
+       "Gradient, divergence and curl; vector identities",
+       "Line, surface and volume integrals",
+       "Gauss, Stokes and Green's theorems"
       ]
      },
      {
-      "name": "Complex variables",
+      "name": "Complex Variables",
       "topics": [
-       "Complex numbers, Argand plane and polar representation of complex numbers",
-       "De Moivre’s theorem",
-       "Definition and examples of Analytic functions",
-       "Cauchy-Riemann equations"
+       "Complex numbers and polar form",
+       "Analytic functions",
+       "Cauchy–Riemann equations"
       ]
      },
      {
       "name": "Ordinary Differential Equations",
       "topics": [
        "First order equations (linear and nonlinear)",
-       "Second order linear differential equations with constant coefficients",
-       "Cauchy-Euler equation",
-       "Second order linear differential equations with variable coefficients",
-       "Wronskian",
-       "Method of variation of parameters",
-       "Eigen value problem for second order equations with constant coefficients",
-       "Power series solutions for ordinary points"
+       "Higher order linear equations with constant coefficients",
+       "Euler–Cauchy equation",
+       "Second order linear equations with variable coefficients",
+       "Series solutions and the Frobenius method",
+       "Sturm–Liouville problems",
+       "Wronskian and variation of parameters"
       ]
      },
      {
       "name": "Partial Differential Equations",
       "topics": [
-       "Classification of second order linear partial differential equations",
-       "One dimensional heat and wave equations",
-       "Two dimensional Laplace equation",
-       "Method of separation of variables",
-       "Fourier series method"
+       "Classification and canonical forms of second-order equations",
+       "Heat equation",
+       "Wave equation and d'Alembert's formula",
+       "Laplace equation and separation of variables",
+       "Fourier series"
       ]
      },
      {
       "name": "Probability and Statistics",
       "topics": [
-       "Axioms of probability",
-       "Conditional probability",
-       "Total probability theorem, Bayes' Theorem",
-       "Mean, variance and standard deviation of random variables",
-       "Binomial, Poisson and Normal distributions",
-       "Correlation and linear regression"
+       "Probability axioms and independence",
+       "Conditional probability and Bayes theorem",
+       "Random variables",
+       "Binomial, Poisson and normal distributions",
+       "Correlation and regression"
       ]
      },
      {
       "name": "Numerical Methods",
       "topics": [
-       "Solution of systems of linear equations using LU decomposition, Gauss elimination method",
-       "Lagrange and Newton's interpolations",
-       "Solution of polynomial and transcendental equations by Bisection method and Newton-Raphson method",
-       "Numerical integration by trapezoidal rule and Simpson's 1/3 rd and 3/8 th rules",
-       "Numerical solutions of first order differential equations by Euler's method"
+       "Direct methods for linear systems: Gaussian elimination, LU and Cholesky",
+       "Interpolation: Newton and Lagrange polynomials",
+       "Root finding: bisection, secant, Newton–Raphson and fixed-point methods",
+       "Trapezoidal and Simpson's rules",
+       "Single and multi-step methods for ODEs"
       ]
      }
     ]
@@ -8088,73 +8011,27 @@
     "name": "Fluid Mechanics",
     "subjects": [
      {
-      "name": "Classification of Flows",
+      "name": "Fluid Mechanics",
       "topics": [
-       "Concept of a fluid",
-       "Viscous versus inviscid flows",
-       "Concept of viscosity",
-       "Newtonian versus non-Newtonian fluid",
-       "Incompressible versus compressible flows",
-       "Internal versus external flows",
-       "Steady versus unsteady flows",
-       "Laminar versus turbulent flows"
-      ]
-     },
-     {
-      "name": "Hydrostatics",
-      "topics": [
-       "Buoyancy, Manometry, Forces on submerged bodies and their stability"
-      ]
-     },
-     {
-      "name": "Kinematics of Fluid Motion",
-      "topics": [
-       "Eulerian and Lagrangian descriptions of fluid motion, Concept of local, Convective and material derivatives, Streamline, Streakline, and Pathline"
-      ]
-     },
-     {
-      "name": "Integral Analysis for a Control Volume",
-      "topics": [
-       "Reynolds Transport Theorem (RTT) for conservation of mass and linear momentum"
-      ]
-     },
-     {
-      "name": "Differential Analysis",
-      "topics": [
-       "Differential equations of mass and momentum for incompressible flows",
-       "Euler equation",
-       "Bernoulli equation and its application for venturi meter",
-       "Pitot-static tube",
-       "And Orifice meter",
-       "Navier-Stokes equation and its exact solutions for Couette flow and Poiseuille flow",
-       "Concept of fluid rotation, Vorticity, Stream function, and Circulation"
-      ]
-     },
-     {
-      "name": "Dimensional Analysis",
-      "topics": [
-       "Concept of similarity, Buckingham Pi theorem and its applications",
-       "Dimensionless groups and their physical significance - Reynolds number, Froude number, and Mach number"
-      ]
-     },
-     {
-      "name": "Internal Flows",
-      "topics": [
-       "Fully developed pipe flow - Friction factor, Darcy-Weisbach relation and Moody’s chart, Major and minor losses",
-       "Concept of flow development"
-      ]
-     },
-     {
-      "name": "Potential Flows",
-      "topics": [
-       "Velocity potential function, Uniform flow, Source, Sink, and Vortex"
-      ]
-     },
-     {
-      "name": "External Flows",
-      "topics": [
-       "Concept of Prandtl boundary layer, Boundary layer thickness, Displacement thickness and momentum thickness",
-       "Qualitative idea of boundary layer separation, Streamlined and bluff bodies, Drag and lift forces"
+       "Classification of fluids and flows",
+       "Fluid properties",
+       "Non-Newtonian fluids",
+       "Fluid statics, forces on submerged bodies, stability of floating bodies",
+       "Fluid acceleration",
+       "Control-volume analysis of mass, momentum and energy",
+       "Differential equations of continuity and momentum",
+       "Bernoulli's equation",
+       "Flow measurement in pipes and channels",
+       "Vorticity, stream function and circulation",
+       "Viscous flow of incompressible fluids",
+       "Dimensional analysis",
+       "Hydraulic similitude",
+       "Flow through pipes and head losses in pipes, bends and fittings",
+       "Elementary turbulent flow",
+       "Velocity potential",
+       "Elementary potential flows: uniform flow, source, sink and vortex",
+       "Boundary layer",
+       "Lift and drag on immersed bodies"
       ]
      }
     ]
@@ -8163,493 +8040,99 @@
     "name": "Materials Science",
     "subjects": [
      {
-      "name": "Classification and Structure of Materials",
+      "name": "Structure of Materials",
       "topics": [
-       [
-        "Metals, ceramics, polymers and composites",
-        "Classification of Materials"
-       ],
-       [
-        "Definitions of crystal, lattice and motif: Crystal=Lattice+Motif",
-        "Fundamentals of crystallography"
-       ],
-       [
-        "Distinction between atoms and lattice points",
-        "Fundamentals of crystallography"
-       ],
-       [
-        "Symmetry operations: Translations (required symmetry of crystals/lattices)",
-        "Fundamentals of crystallography"
-       ],
-       [
-        "Symmetry based definitions of 7 crystal systems",
-        "Fundamentals of crystallography"
-       ],
-       [
-        "Unit cells: primitive and non-primitive cells",
-        "Fundamentals of crystallography"
-       ],
-       [
-        "Fourteen Bravais lattices and their classification into crystal systems",
-        "Fundamentals of crystallography"
-       ],
-       [
-        "Miller and Miller-Bravais indices of crystallographic planes and directions",
-        "Fundamentals of crystallography"
-       ],
-       [
-        "Cubic close-packed (CCP), Hexagonal close-packed (HCP) and body-centred cubic (BCC) structures",
-        "Close-packed crystal structures of elements"
-       ],
-       [
-        "Stacking sequence of planes",
-        "Close-packed crystal structures of elements"
-       ],
-       [
-        "Tetrahedral and octahedral voids",
-        "Close-packed crystal structures of elements"
-       ],
-       [
-        "Diamond and Graphite in terms of lattice and motif",
-        "Crystalline and other ordered structures of carbon"
-       ],
-       [
-        "Graphene and fullerene",
-        "Crystalline and other ordered structures of carbon"
-       ],
-       [
-        "Carbon nanotubes",
-        "Crystalline and other ordered structures of carbon"
-       ],
-       [
-        "NaCl, CsCl, ZnS (Zinc blend and Wurtzite), Perovskite, Spinels",
-        "Crystalline structure of compounds"
-       ],
-       [
-        "Pauling’s rule for structure of ionic compounds",
-        "Crystalline structure of compounds"
-       ],
-       [
-        "Crystalline and glassy silica",
-        "Structure of amorphous materials"
-       ],
-       [
-        "Fused silica and soda-lime glass",
-        "Structure of amorphous materials"
-       ],
-       [
-        "Interstitial and substitutional",
-        "Solid solutions"
-       ],
-       [
-        "Hume-Rothery rules",
-        "Solid solutions"
-       ],
-       [
-        "Monomers and polymers",
-        "Structure of polymers"
-       ],
-       [
-        "Addition and condensation polymers",
-        "Structure of polymers"
-       ],
-       [
-        "Bonding in polymers",
-        "Structure of polymers"
-       ],
-       [
-        "C-C chain",
-        "Structure of polymers"
-       ],
-       [
-        "Degree of polymerization",
-        "Structure of polymers"
-       ],
-       [
-        "Chain configuration vs. chain conformations",
-        "Structure of polymers"
-       ],
-       [
-        "Atactic, isotactic and syndiotactic configurations",
-        "Structure of polymers"
-       ],
-       [
-        "Crystalline, semi-crystalline and amorphous polymers",
-        "Structure of polymers"
-       ],
-       [
-        "Copolymers: alternating, block and random",
-        "Structure of polymers"
-       ],
-       [
-        "Examples of common polymers: Polyethylene (PE), Polypropylene (PP), Polyvinylchloride (PVC), Polyetraflouroethylene (PTFE), Polystyrene (PS)",
-        "Structure of polymers"
-       ],
-       [
-        "Crosslinking",
-        "Structure of polymers"
-       ],
-       [
-        "Natural and vulcanised rubber",
-        "Structure of polymers"
-       ],
-       [
-        "Vacancies, interstitials, substitutional atoms, Frenkel and Schottky defects",
-        "Zero-dimensional or point defects"
-       ],
-       [
-        "Equilibrium concentration of point defects",
-        "Zero-dimensional or point defects"
-       ],
-       [
-        "Dislocations: edge, screw and mixed",
-        "One-dimensional or line defects"
-       ],
-       [
-        "Burgers vector and Burgers circuit",
-        "One-dimensional or line defects"
-       ],
-       [
-        "Burgers vectors of stable dislocations in simple cubic, body-centred cubic and face-centred cubic lattices",
-        "One-dimensional or line defects"
-       ],
-       [
-        "Dislocations meeting at a node",
-        "One-dimensional or line defects"
-       ],
-       [
-        "Line energy of a dislocation",
-        "One-dimensional or line defects"
-       ],
-       [
-        "Dislocation motion: glide and climb",
-        "One-dimensional or line defects"
-       ],
-       [
-        "Free surfaces, Grain boundaries, twin boundaries, stacking faults, phase boundary",
-        "Two-dimensional or surface defects"
-       ],
-       [
-        "Surface energy of a free surface in terms of a simple bond breaking model",
-        "Two-dimensional or surface defects"
-       ]
+       "Classification of materials and chemical bonding",
+       "Structures of metals, ionic and covalent solids",
+       "Crystal symmetry, forms and twinning",
+       "Crystal lattices and Miller indices",
+       "Close-packed structures, stacking and interstitial voids",
+       "Carbon structures: diamond, graphite, graphene, fullerenes and nanotubes",
+       "Radius ratio and ceramic crystal structures",
+       "Defects in ceramics: Schottky, Frenkel and non-stoichiometry",
+       "Structure of glasses and amorphous materials",
+       "Solid solutions and Hume-Rothery rules",
+       "Molecular weight and degree of polymerisation",
+       "Thermoplastics, thermosets and copolymers",
+       "Crystallinity of polymers",
+       "Point defects and their equilibrium concentration",
+       "Interfaces: coherent, semi-coherent and incoherent",
+       "Edge, screw and mixed dislocations",
+       "Stress fields and energy of dislocations"
       ]
      },
      {
       "name": "Thermodynamics, Kinetics and Phase Transformations",
       "topics": [
-       "Extensive and intensive thermodynamic properties",
-       "Laws of thermodynamics",
-       "Phase equilibria",
-       "Phase rule",
-       "Phase diagrams - unary pressure-temperature diagrams",
-       "Binary temperature-composition diagrams",
-       "Construction of temperature composition diagrams from free energies",
-       "Common tangent construction in free energy-composition diagrams",
-       "Invariant reactions",
-       "Reaction kinetics",
-       "Rate constants",
-       "Order of reactions",
-       "Arrhenius law",
-       "Fick’s laws",
-       "Steady state and non-steady state solutions of diffusion equations",
-       "Diffusion distance and diffusion time",
-       "Applications of solutions of diffusion equations",
-       "Atomistic mechanisms of diffusion",
-       "Fast diffusion paths",
-       "Solidification of pure metals and alloys, homogeneous and heterogeneous nucleation, nucleation rate, growth, partitioning during binary solidification",
-       "Diffusional solid-state phase transformations (precipitation and eutectoid)",
-       "Overall transformation kinetics (TTT and CCT)",
-       "Martensitic/displacive transformation",
-       "Glass transition"
+       "Gibbs phase rule and degrees of freedom",
+       "Free energy–composition diagrams",
+       "Binary phase diagrams and the lever rule",
+       "Eutectic and peritectic solidification",
+       "Kinetics of homogeneous reactions",
+       "Atomic mechanisms and temperature dependence of diffusion",
+       "Fick's second law and carburising",
+       "Driving force and homogeneous nucleation",
+       "Heterogeneous nucleation",
+       "Growth kinetics and the Avrami equation",
+       "Precipitation and coarsening",
+       "Eutectoid and martensitic transformations",
+       "Glass transition in ceramics and polymers",
+       "TTT and CCT diagrams"
       ]
      },
      {
-      "name": "Properties and Applications of Materials",
+      "name": "Properties of Materials",
       "topics": [
-       [
-        "Elastic and plastic deformation",
-        "Mechanical properties"
-       ],
-       [
-        "Atomic bonding and elasticity",
-        "Mechanical properties"
-       ],
-       [
-        "Shear strength of perfect crystals",
-        "Mechanical properties"
-       ],
-       [
-        "Plastic deformation by slip and dislocation motion",
-        "Mechanical properties"
-       ],
-       [
-        "Strengthening mechanisms: strain hardening, solid solution hardening, precipitation hardening, grain size refinement",
-        "Mechanical properties"
-       ],
-       [
-        "Grifith theory of fracture",
-        "Mechanical properties"
-       ],
-       [
-        "Fatigue: cyclic loading, S-N curve, crack initiation and propagation",
-        "Mechanical properties"
-       ],
-       [
-        "Creep in crystalline materials: stages and mechanisms of creep",
-        "Mechanical properties"
-       ],
-       [
-        "Composites: particle and fibre reinforced composites",
-        "Mechanical properties"
-       ],
-       [
-        "Elastic modulus (rule of mixtures)",
-        "Mechanical properties"
-       ],
-       [
-        "Drude model and classical description of electrical conductivity",
-        "Electronic Properties"
-       ],
-       [
-        "Drawbacks of classical theory",
-        "Electronic Properties"
-       ],
-       [
-        "Quantum mechanical description including concept of Fermi energy",
-        "Electronic Properties"
-       ],
-       [
-        "Fermi surface and density of states",
-        "Electronic Properties"
-       ],
-       [
-        "Band Theory to explain insulators",
-        "Electronic Properties"
-       ],
-       [
-        "Conductors",
-        "Electronic Properties"
-       ],
-       [
-        "And semiconductors via allowed and forbidden energy bands",
-        "Electronic Properties"
-       ],
-       [
-        "Effective mass concept",
-        "Electronic Properties"
-       ],
-       [
-        "Intrinsic and extrinsic semiconductors",
-        "Electronic Properties"
-       ],
-       [
-        "Temperature dependence of conductivity",
-        "Electronic Properties"
-       ],
-       [
-        "Carrier concentration and mobility",
-        "Electronic Properties"
-       ],
-       [
-        "Drift vs. diffusion current",
-        "Electronic Properties"
-       ],
-       [
-        "Hall Effect for a simple metal or semiconductor",
-        "Electronic Properties"
-       ],
-       [
-        "Dielectric behavior, piezo- and ferro-electric behavior",
-        "Electronic Properties"
-       ],
-       [
-        "Origin of magnetism in materials",
-        "Magnetic Properties"
-       ],
-       [
-        "Types of Magnetism: Diamagnetism",
-        "Magnetic Properties"
-       ],
-       [
-        "Paramagnetism",
-        "Magnetic Properties"
-       ],
-       [
-        "Ferromagnetism",
-        "Magnetic Properties"
-       ],
-       [
-        "Ferrimagnetism and Antiferromagnetism",
-        "Magnetic Properties"
-       ],
-       [
-        "Magnetic Domains & Hysteresis",
-        "Magnetic Properties"
-       ],
-       [
-        "Hard and soft magnetic materials",
-        "Magnetic Properties"
-       ],
-       [
-        "Specific heat",
-        "Thermal Properties"
-       ],
-       [
-        "Classical Dulong–Petit Law",
-        "Thermal Properties"
-       ],
-       [
-        "Wiedemann-Franz Law",
-        "Thermal Properties"
-       ],
-       [
-        "Thermal conductivity of metals and insulators (role of electrons and phonons)",
-        "Thermal Properties"
-       ],
-       [
-        "Einstein and Debye model",
-        "Thermal Properties"
-       ],
-       [
-        "Heat conduction",
-        "Thermal Properties"
-       ],
-       [
-        "Thermal diffusivity",
-        "Thermal Properties"
-       ],
-       [
-        "Thermal expansion",
-        "Thermal Properties"
-       ],
-       [
-        "And thermoelectricity",
-        "Thermal Properties"
-       ],
-       [
-        "Refractive index, absorption and transmission of electromagnetic radiation",
-        "Optical Properties"
-       ]
+       "Engineering and true stress-strain diagrams",
+       "Plastic deformation by slip and twinning",
+       "Work hardening",
+       "Grain-boundary strengthening: Hall–Petch",
+       "Solid-solution strengthening",
+       "Precipitation and dispersion strengthening",
+       "Griffith theory",
+       "Fatigue strength and the S-N diagram",
+       "Creep mechanisms and deformation maps",
+       "Isostrain and isostress loading",
+       "Free electron theory",
+       "Energy bands in solids",
+       "Hall effect",
+       "Dielectric properties and ferroelectricity",
+       "Intrinsic and extrinsic semiconductors",
+       "Drift, diffusion, mobility and resistivity",
+       "Diamagnetism and paramagnetism",
+       "Ferromagnetism, antiferromagnetism and ferrimagnetism",
+       "B–H curve and magnetic materials",
+       "Heat capacity of solids: Einstein and Debye models",
+       "Thermal conductivity, expansion and thermoelectricity",
+       "Optical properties of materials"
       ]
      },
      {
-      "name": "Characterization and Measurements of Properties",
+      "name": "Characterisation of Materials",
       "topics": [
-       [
-        "Bragg’s Law, structure factor, indexing of cubic diffraction patterns",
-        "X-ray diffraction"
-       ],
-       [
-        "Spectroscopic techniques: UV-Vis, IR and Raman",
-        "X-ray diffraction"
-       ],
-       [
-        "Band-gap measurement",
-        "X-ray diffraction"
-       ],
-       [
-        "Microscopy (optical, scanning and transmission electron microscopy): wavelength range, resolution, depth of field",
-        "X-ray diffraction"
-       ],
-       [
-        "Composition analysis using energy dispersive spectroscopy",
-        "X-ray diffraction"
-       ],
-       [
-        "Engineering and true stress-strain curves, parameters, such as, yield stress, ultimate tensile stress, elongation, area under the curve",
-        "Tensile test"
-       ],
-       [
-        "Hardness: Brinell, Rockwell and Vickers",
-        "Tensile test"
-       ],
-       [
-        "Electrical conductivity, carrier mobility and concentrations",
-        "Tensile test"
-       ],
-       [
-        "Thermogravimetry and calorimetry",
-        "Thermal analysis techniques"
-       ]
+       "X-ray diffraction and Bragg's law",
+       "Optical and electron microscopy",
+       "Spectroscopic techniques and band-gap measurement",
+       "Mechanical properties of materials, toughness, hardness, impact strength",
+       "Thermal analysis: thermogravimetry and calorimetry"
       ]
      },
      {
       "name": "Processing of Materials",
       "topics": [
-       [
-        "TTT and CCT diagram: coarse and fine pearlite, martensite and bainite",
-        "Heat Treatment of steels"
-       ],
-       [
-        "Annealing, normalizing, quenching, tempering",
-        "Heat Treatment of steels"
-       ],
-       [
-        "Precipitation hardening: Solutionising, quenching and ageing",
-        "Heat treatment of aluminium alloys"
-       ],
-       [
-        "Hardness vs. aging time and its dependence on aging temperature",
-        "Heat treatment of aluminium alloys"
-       ],
-       [
-        "Production of metallurgical and semiconductor grade",
-        "Silicon processing"
-       ],
-       [
-        "Zone refining",
-        "Silicon processing"
-       ],
-       [
-        "Single crystal growth",
-        "Silicon processing"
-       ],
-       [
-        "Silicon oxidation",
-        "Silicon processing"
-       ],
-       [
-        "Doping",
-        "Silicon processing"
-       ],
-       [
-        "Photolithographic process Preparation of powders",
-        "Silicon processing"
-       ],
-       [
-        "Sintering",
-        "Silicon processing"
-       ]
+       "Annealing, normalising, hardening and tempering",
+       "Heat treatment of cast irons and aluminium alloys",
+       "Fundamentals of powder metallurgy and its applications",
+       "Silicon processing: purification, crystal growth, oxidation, doping and lithography"
       ]
      },
      {
       "name": "Degradation of Materials",
       "topics": [
-       [
-        "Standard electrode potential, galvanic series, Nernst equation, polarization and passivation",
-        "Electrochemical basis of corrosion of metals"
-       ],
-       [
-        "Forms of corrosion",
-        "Electrochemical basis of corrosion of metals"
-       ],
-       [
-        "Corrosion prevention",
-        "Electrochemical basis of corrosion of metals"
-       ],
-       [
-        "Swelling and dissolution",
-        "Polymer degradation"
-       ],
-       [
-        "Bond rupture: radiation, chemical and thermal effects",
-        "Polymer degradation"
-       ],
-       [
-        "Weathering",
-        "Polymer degradation"
-       ]
+       "Electrode potentials and electrochemical cells",
+       "Forms of corrosion",
+       "Corrosion prevention",
+       "Polymer degradation: swelling, bond rupture and weathering"
       ]
      }
     ]
@@ -8660,44 +8143,42 @@
      {
       "name": "Mechanics of Rigid Bodies",
       "topics": [
-       "Equivalent forces and moments",
-       "Equilibrium equations",
-       "Analysis of determinate trusses and frames",
-       "Sliding and sticking friction",
-       "The principle of minimum potential energy and its relation to stable equilibrium",
-       "Particle kinematics and dynamics",
-       "Dynamics of inter-connected and/or constrained rigid bodies under planar motion",
-       "Systems that conserve energy and/or momentum"
+       "Equivalent force systems and moments",
+       "Free-body diagrams and equilibrium",
+       "Plane trusses and frames",
+       "Friction and its applications including rolling resistance, belt-pulley, brakes, clutches, screw jack, wedge, vehicles, etc",
+       "Virtual work",
+       "Minimum potential energy and stability of equilibrium",
+       "Kinematics and dynamics of rigid bodies in plane motion",
+       "Impulse and momentum (linear and angular) and energy formulations"
       ]
      },
      {
       "name": "Mechanics of Deformable Bodies",
       "topics": [
-       "Definition of stress and strain",
-       "Transformation of stresses and strains",
-       "Principal Stresses",
+       "Stress and strain, elastic constants and their relationships",
+       "Stress and strain components transformations in 2D",
        "Mohr’s circle for plane stress and plane strain",
-       "Elastic Constants",
-       "Generalized Hooke’s Law",
-       "Thermal Stresses",
-       "Theories of Failure - von Mises, Tresca and maximum principal stress theories",
-       "Axial force, shear force, and bending moment diagrams",
-       "Axial, shear, and bending stresses",
+       "Three-dimensional Hooke's law, plane stress and plane strain",
+       "Failure theories",
+       "Thermal stresses",
+       "Shear force and bending moment diagrams",
+       "Bending and shear stresses",
+       "Deflection of beams",
        "Combined stresses",
-       "Deflection (for symmetric bending)",
-       "Systems with up to one degree of static indeterminacy (i.e., up to one support or internal force not determinable from static equilibrium alone)",
-       "Energy methods (Castigliano’s theorems)",
-       "Torsion of circular shaft",
-       "Euler Buckling",
+       "Statically indeterminate members",
+       "Energy methods",
+       "Torsion of circular shafts",
+       "Euler’s theory of columns",
        "Thin-walled pressure vessels"
       ]
      },
      {
       "name": "Vibrations",
       "topics": [
-       "Free and forced vibration of single-degree-of-freedom systems",
-       "Effect of damping",
-       "Base excitation"
+       "Free and forced vibration (single and two degrees of freedom)",
+       "Damping estimation and effects",
+       "Vibration isolation and transmissibility"
       ]
      }
     ]
@@ -8706,76 +8187,26 @@
     "name": "Thermodynamics",
     "subjects": [
      {
-      "name": "Basic Concepts",
+      "name": "Thermodynamics",
       "topics": [
-       "Continuum, microscopic and macroscopic approaches",
-       "Thermodynamic systems (closed and open)",
-       "Thermodynamic properties, state and equilibrium",
-       "State postulate for simple compressible substances, paths and processes on property diagrams",
-       "Concepts of heat and work, different modes of work",
-       "Zeroth law of thermodynamics, concept of temperature"
-      ]
-     },
-     {
-      "name": "Properties of Pure Substances",
-      "topics": [
-       "Thermodynamic properties of pure substances in solid, liquid and vapor phases",
-       "P-v-T behaviour of simple compressible substances, Concept of triple point and critical point",
-       "Ideal and real gases, ideal gas equation of state and van der Waals equation of state"
-      ]
-     },
-     {
-      "name": "First Law of Thermodynamics",
-      "topics": [
-       "Concept of energy and various forms of energy",
-       "Internal energy, enthalpy",
-       "Specific heats",
-       "First law applied to elementary processes, closed systems and control volumes, steady flow energy equation applied to simple engineering devices"
-      ]
-     },
-     {
-      "name": "Second Law of Thermodynamics",
-      "topics": [
-       "Limitations of the first law of thermodynamics, concepts of heat engines and heat pumps/refrigerators, thermal efficiency, coefficient of performance",
-       "Kelvin-Planck and Clausius statements and their equivalence",
-       "Reversible and irreversible processes",
-       "Carnot cycle and Carnot principles/theorems",
-       "Thermodynamic temperature scale"
-      ]
-     },
-     {
-      "name": "Entropy",
-      "topics": [
-       "Clausius inequality and concept of entropy, causes of irreversibility",
-       "Entropy generation, the principle of increase of entropy, T-s diagrams",
-       "Isentropic process and isentropic efficiency",
-       "Second law analysis of system and control volume",
-       "Second law efficiency",
-       "Concept of third law of thermodynamics"
-      ]
-     },
-     {
-      "name": "Thermodynamic Relations",
-      "topics": [
-       "T-ds relations, Helmholtz and Gibbs functions, Gibbs relations, Maxwell relations, Joule-Thomson coefficient and inversion curve",
-       "Coefficient of volume expansion, adiabatic and isothermal compressibilities",
-       "Clapeyron and Clapeyron-Clausius equations"
-      ]
-     },
-     {
-      "name": "Thermodynamic Cycles",
-      "topics": [
-       "Carnot vapor cycle, ideal Rankine cycle",
-       "Simple vapor-compression refrigeration cycle",
-       "Air-standard cycles - Otto, Diesel, and Brayton cycles"
-      ]
-     },
-     {
-      "name": "Mixtures of Ideal Gases",
-      "topics": [
-       "Dalton’s and Amagat’s laws, properties of ideal gas mixtures, air-water vapor mixtures and simple thermodynamic processes",
-       "Specific and relative humidities",
-       "Dew point, dry bulb and wet bulb temperatures, adiabatic saturation temperature, Simple psychrometric processes"
+       "Thermodynamic systems and processes",
+       "Properties of pure substances",
+       "Ideal and real gases",
+       "Zeroth and first laws",
+       "Analysis of closed and open systems",
+       "Second law and entropy",
+       "Carnot cycle and the thermodynamic temperature scale",
+       "Availability and irreversibility",
+       "Thermodynamic relations",
+       "Clausius–Clapeyron equation",
+       "Third law and absolute entropy",
+       "Vapour power cycles",
+       "Gas power cycles",
+       "Air-standard Otto, Diesel and dual cycles",
+       "Vapour and gas refrigeration and heat pump cycles",
+       "Ideal gas mixtures: Dalton's and Amagat's laws",
+       "Properties of moist air",
+       "Psychrometric chart and basic psychrometric processes"
       ]
      }
     ]
@@ -8786,212 +8217,70 @@
      {
       "name": "Polymer Chemistry",
       "topics": [
-       "Monomers",
-       "Degree of polymerization",
-       "Classification of polymers",
-       "Polymerization reactions: addition and condensation, their kinetics",
-       "Metallocene polymers and other newer methods of polymerization",
-       "Copolymerization",
-       "Monomer reactivity ratios and its significance",
-       "Kinetics",
-       "Different copolymers",
-       "Random, alternating, azeotropic copolymerization",
-       "Block and graft copolymers",
-       "Techniques for polymerization-bulk, solution, suspension, emulsion"
+       "Thermoplastics, thermosets and copolymers",
+       "Chain-growth (addition) polymerisation and kinetics",
+       "Step-growth (condensation) polymerisation and the Carothers equation",
+       "Coordination and metallocene polymerisation",
+       "Copolymerisation and monomer reactivity ratios",
+       "Polymerisation techniques: bulk, solution, suspension and emulsion"
       ]
      },
      {
-      "name": "Polymer Characterization",
+      "name": "Polymer Characterisation",
       "topics": [
-       "Solubility and swelling",
-       "Concept of molecular weight distribution and its significance",
-       "Concept of average molecular weight",
-       "Determination of number average, weight average, viscosity average and Z-average molecular weights",
-       "Glass transition",
-       "Melting transition",
-       "Amorphous and crystalline states of polymers",
-       "Orientation in polymers and polymer crystallinity",
-       "Factors affecting crystallinity",
-       "Analysis of polymers using IR, XRD, thermal (DSC, DMTA, TGA)",
-       "Microscopic (optical and electronic) techniques",
-       "GPC",
-       "Mooney viscosity",
-       "Morphology and microstructure (SEM,TEM, AFM)"
+       "Molecular weight averages and distribution",
+       "Molecular weight determination: GPC and viscometry",
+       "Glass transition and melting",
+       "Crystallinity of polymers",
+       "Solubility, swelling and solubility parameters",
+       "Thermal and spectroscopic analysis of polymers",
+       "Polymer morphology and microscopy"
       ]
      },
      {
-      "name": "Synthesis, Manufacturing and Properties",
+      "name": "Polymer Materials",
       "topics": [
-       [
-        "PE, PP, PS, PVC",
-        "Commodity and general-purpose thermoplastics"
-       ],
-       [
-        "Polyesters",
-        "Commodity and general-purpose thermoplastics"
-       ],
-       [
-        "Acrylic",
-        "Commodity and general-purpose thermoplastics"
-       ],
-       [
-        "PU polymers",
-        "Commodity and general-purpose thermoplastics"
-       ],
-       [
-        "Engineering",
-        "Commodity and general-purpose thermoplastics"
-       ],
-       [
-        "Nylon, PC, PBT, Polyphenylene oxide, ABS, Fluoropolymers",
-        "Plastics"
-       ],
-       [
-        "Thermosetting polymers: Polyurethane, PF, MF, UF, Epoxy, Unsaturated polyester, Alkyds",
-        "Plastics"
-       ],
-       [
-        "Natural and synthetic rubbers: recovery of NR hydrocarbon from latex",
-        "Plastics"
-       ],
-       [
-        "SBR",
-        "Plastics"
-       ],
-       [
-        "Nitrile",
-        "Plastics"
-       ],
-       [
-        "CSM",
-        "Plastics"
-       ],
-       [
-        "EPDM",
-        "Plastics"
-       ],
-       [
-        "IIR",
-        "Plastics"
-       ],
-       [
-        "Silicone",
-        "Plastics"
-       ],
-       [
-        "TPE",
-        "Plastics"
-       ],
-       [
-        "Specialty plastics: PEK, PEEK, Polyphenylene sulfide, Polysulfone, Polyethersulfone, etc",
-        "Plastics"
-       ],
-       [
-        "Bio-compostable polymers such as PCL, PLA, PBAT, PHA/PHB, natural and biodegradable polymers such as cellulose, starch, alginate",
-        "Plastics"
-       ]
+       "Commodity thermoplastics: PE, PP, PS and PVC",
+       "Engineering and speciality plastics",
+       "Thermosetting resins",
+       "Natural and synthetic rubbers",
+       "Biodegradable and bio-based polymers",
+       "Polymer blends: miscibility and morphology",
+       "Reinforcements and matrices"
       ]
      },
      {
-      "name": "Polymer Blends and Composites",
+      "name": "Compounding and Rheology",
       "topics": [
-       "Polymer blends and composites, their significance",
-       "Choice of polymers for blending, blend miscibility: miscible and immiscible blends",
-       "Thermodynamics",
-       "Phase morphology",
-       "Polymer alloys",
-       "Polymer eutectics",
-       "Plastic-plastic, rubber-plastic and rubber-rubber blends",
-       "FRP, particulate, long and short fibre reinforced composites",
-       "Polymer reinforcement, reinforcing fibres – natural and synthetic"
-      ]
-     },
-     {
-      "name": "Additives, Compounding and Formulations",
-      "topics": [
-       "Polymer compounding-need and significance",
-       "Different compounding ingredients for rubber and plastics (crosslinkers, antioxidants, heat stabilizers, UV stabilizers, lubricants, processing aids, impac",
-       "PVC stabilizers and plasticizers) and their function",
-       "Use of carbon black",
-       "Polymer mixing equipment",
-       "Vulcanization and kinetics"
-      ]
-     },
-     {
-      "name": "Polymer Rheology",
-      "topics": [
-       "Flow of Newtonian and non-Newtonian fluids",
-       "Different flow equations",
-       "Dependence of shear modulus on temperature",
-       "Molecular/segmental deformations at different zones and transitions",
-       "Measurements of rheological parameters by capillary",
-       "Parallel plate",
-       "Cone-plate rheometer. viscoelasticity",
-       "Creep and stress relaxation",
-       "Oscillatory or dynamic testing",
-       "Mechanical models",
-       "Control of rheological characteristics through compounding",
-       "Rubber curing in parallel plate viscometer",
-       "ODR and MDR"
+       "Compounding ingredients, plasticisers and stabilisers",
+       "Vulcanisation and carbon black reinforcement",
+       "Non-Newtonian fluids",
+       "Viscoelasticity: creep, stress relaxation and mechanical models",
+       "Rheometry: capillary, cone-plate and oscillatory tests",
+       "Temperature dependence of modulus and time–temperature superposition",
+       "Cure characterisation: ODR and MDR"
       ]
      },
      {
       "name": "Polymer Processing",
       "topics": [
-       "Spin coating",
-       "Electrospinning",
-       "Solution and melt spinning",
-       "Film casting",
-       "Compression molding",
-       "Transfer molding",
-       "Injection molding",
-       "Blow molding",
-       "Reaction injection molding",
-       "Filament winding",
-       "SMC",
-       "BMC",
-       "DMC",
        "Extrusion",
-       "Pultrusion",
-       "Calendaring",
-       "Rotational molding",
-       "Thermoforming",
-       "Powder coating",
-       "Rubber processing in two-roll mill, internal mixer, twin screw extruder"
+       "Injection, compression and transfer moulding",
+       "Blow moulding, thermoforming and rotational moulding",
+       "Composite processing: filament winding, pultrusion and SMC/BMC",
+       "Fibre spinning, film casting, calendering and coating",
+       "Rubber processing: two-roll mills and internal mixers"
       ]
      },
      {
-      "name": "Polymer Testing",
+      "name": "Polymer Testing and Sustainability",
       "topics": [
-       "Mechanical-static and dynamic, tensile, flexural, compressive, abrasion, endurance, fatigue, hardness, tear, resilience, impact, toughness",
-       "Conductivity-thermal and electrical",
-       "Dielectric constant",
-       "Dissipation factor",
-       "Power factor",
-       "Electric resistance",
-       "Surface resistivity",
-       "Volume resistivity",
-       "Swelling",
-       "Ageing resistance",
-       "Environmental stress cracking resistance",
-       "Limiting oxygen index",
-       "Heat deflection temperature – Vicat softening temperature",
-       "Ductile to brittle transition",
-       "Glass transition temperature",
-       "Coefficient of thermal expansion",
-       "Shrinkage",
-       "Flammability",
-       "Optical Properties - Refractive Index, Luminous Transmittance and Haze, Melt flow index"
-      ]
-     },
-     {
-      "name": "Polymer Recycling, Waste Management and Sustainability",
-      "topics": [
-       "Polymer waste and its impact on environment",
-       "Sources, identification and separation techniques",
-       "Recycling classification: mechanical and chemical recycling, recycling of thermoplastics, thermosets and rubbers, applications of recycled materials",
-       "Life cycle assessment of polymer products (case studies like PET bottles, packaging bags)",
-       "Recycling, segregation and disposal strategies of biodegradable and bio-compostable polymers, microplastics"
+       "Mechanical testing of polymers",
+       "Thermal and flammability testing: HDT, Vicat and LOI",
+       "Electrical and optical testing of polymers",
+       "Environmental stress cracking and ageing",
+       "Polymer waste and recycling",
+       "Life cycle assessment"
       ]
      }
     ]
@@ -9002,387 +8291,62 @@
      {
       "name": "Food Chemistry and Nutrition",
       "topics": [
-       "Food Components Characterization and quantification techniques",
-       [
-        "Structure and functional properties of mono",
-        "Carbohydrates"
-       ],
-       [
-        "Oligo",
-        "Carbohydrates"
-       ],
-       [
-        "& poly- saccharides including starch",
-        "Carbohydrates"
-       ],
-       [
-        "Cellulose",
-        "Carbohydrates"
-       ],
-       [
-        "Pectic substances and dietary fibre",
-        "Carbohydrates"
-       ],
-       [
-        "Gelatinization and retrogradation of starch",
-        "Carbohydrates"
-       ],
-       [
-        "Classification and structure of proteins in food, Protein denaturation, functional properties of proteins and starch",
-        "Proteins"
-       ],
-       [
-        "Classification and structure of lipids, rancidity, polymerization and polymorphism",
-        "Lipids"
-       ],
-       [
-        "Carotenoids, chlorophylls, anthocyanins, tannins and myoglobin",
-        "Pigments"
-       ],
-       [
-        "Curcumin, betalains",
-        "Pigments"
-       ],
-       [
-        "Terpenes, esters, aldehydes, ketones and quinines",
-        "Food Flavours"
-       ],
-       [
-        "Enzymes: specificity, simple and inhibition kinetics, coenzymes, enzymatic and non- enzymatic browning, Food enzymology",
-        "Food Flavours"
-       ],
-       [
-        "Balanced diet",
-        "Nutrition"
-       ],
-       [
-        "Essential amino acids and essential fatty acids",
-        "Nutrition"
-       ],
-       [
-        "Protein efficiency ratio",
-        "Nutrition"
-       ],
-       [
-        "Water soluble and fat soluble vitamins",
-        "Nutrition"
-       ],
-       [
-        "Role of minerals in nutrition",
-        "Nutrition"
-       ],
-       [
-        "Co-factors",
-        "Nutrition"
-       ],
-       [
-        "Anti-nutrients",
-        "Nutrition"
-       ],
-       [
-        "Nutraceuticals",
-        "Nutrition"
-       ],
-       [
-        "Nutrient deficiency diseases",
-        "Nutrition"
-       ],
-       [
-        "Food Supplements, Concept of nutrigenomics",
-        "Nutrition"
-       ],
-       [
-        "Food adulteration (types of adulterants and their detection)",
-        "Nutrition"
-       ],
-       [
-        "Changes occurring in foods during different processing",
-        "Chemical and Biochemical Changes"
-       ],
-       [
-        "Changes occur in foods and food biopolymers (carbohydrates, proteins, lipids) during different processing",
-        "Chemical and Biochemical Changes"
-       ]
+       "Carbohydrates in foods: structure and functionality",
+       "Starch gelatinisation and retrogradation",
+       "Food proteins: classification and denaturation",
+       "Food lipids: rancidity and oxidation",
+       "Food pigments and flavours",
+       "Enzymes and enzyme kinetics",
+       "Balanced diet and protein quality",
+       "Vitamins and minerals in nutrition",
+       "Anti-nutrients, nutraceuticals and functional foods",
+       "Food adulteration and its detection",
+       "Chemical changes during processing: browning reactions"
       ]
      },
      {
       "name": "Food Microbiology",
       "topics": [
-       [
-        "Morphology of bacteria, yeast, mold and actinomycetes, spores and vegetative cells, gram-staining, Resistant bacteria",
-        "Characteristics of Microorganisms"
-       ],
-       [
-        "D-value, Z-value, F-value, Growth and death kinetics, serial dilution technique",
-        "Microbial Growth"
-       ],
-       [
-        "Spoilage microorganisms in different food products including milk, fish, meat, egg, cereals and their products",
-        "Food Spoilage"
-       ],
-       [
-        "Pathogens and non-pathogens including Staphylococcus, Salmonella, Shigella, Escherichia, Bacillus, Clostridium, and Aspergillus genera, Food borne diseases",
-        "Toxins from Microbes"
-       ],
-       [
-        "Curd, yoghurt, cheese, pickles, soya-sauce, sauerkraut, idli, dosa, vinegar, alcoholic beverages, and sausage",
-        "Fermented Foods and Beverages"
-       ],
-       [
-        "Probiotic microorganisms, their benefits, prebiotics, synbiotics",
-        "Probiotic foods"
-       ]
+       "Microbial growth and thermal death kinetics: D, z and F values",
+       "Food spoilage microorganisms",
+       "Foodborne pathogens",
+       "Fermented foods",
+       "Probiotics, prebiotics and synbiotics"
       ]
      },
      {
       "name": "Food Products Technology",
       "topics": [
-       [
-        "Food Components Characterization and quantification techniques",
-        "Processing Principles"
-       ],
-       [
-        "Quality analysis of raw and processed food products",
-        "Processing Principles"
-       ],
-       [
-        "Thermal processing (blanching, pasteurization, sterilization)",
-        "Processing Principles"
-       ],
-       [
-        "Chilling",
-        "Processing Principles"
-       ],
-       [
-        "Freezing",
-        "Processing Principles"
-       ],
-       [
-        "Dehydration",
-        "Processing Principles"
-       ],
-       [
-        "Addition of preservatives and food additives",
-        "Processing Principles"
-       ],
-       [
-        "Microwave",
-        "Processing Principles"
-       ],
-       [
-        "Radiowave",
-        "Processing Principles"
-       ],
-       [
-        "And Infrared processing",
-        "Processing Principles"
-       ],
-       [
-        "Irradiation",
-        "Processing Principles"
-       ],
-       [
-        "Fermentation",
-        "Processing Principles"
-       ],
-       [
-        "Hurdle technology",
-        "Processing Principles"
-       ],
-       [
-        "Intermediate moisture foods",
-        "Processing Principles"
-       ],
-       [
-        "Ultrasonication, HPP, Pulse Electric Field, Cold plasma",
-        "Non thermal technologies"
-       ],
-       [
-        "Packaging materials and their properties, aseptic packaging Active and Intelligent packaging, controlled and modified atmosphere storage",
-        "Food packaging and storage"
-       ],
-       [
-        "Microplastics in food",
-        "Food packaging and storage"
-       ],
-       [
-        "Cereal processing and products: milling of rice",
-        "Food packaging and storage"
-       ],
-       [
-        "Wheat",
-        "Food packaging and storage"
-       ],
-       [
-        "And maize",
-        "Food packaging and storage"
-       ],
-       [
-        "Pulse processing",
-        "Food packaging and storage"
-       ],
-       [
-        "Parboiling of paddy",
-        "Food packaging and storage"
-       ],
-       [
-        "Bread",
-        "Food packaging and storage"
-       ],
-       [
-        "Biscuits",
-        "Food packaging and storage"
-       ],
-       [
-        "Extruded products and ready to eat breakfast cereals",
-        "Food packaging and storage"
-       ],
-       [
-        "Meat Analogue and Plant-based milk alternatives",
-        "Food packaging and storage"
-       ],
-       [
-        "Expelling, solvent extraction, refining and hydrogenation",
-        "Oil Processing"
-       ],
-       [
-        "Extraction",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Clarification",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Concentration and packaging of fruit juice",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Jam",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Jelly",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Marmalade",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Squash",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Candies",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Tomato sauce",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Ketchup",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "And puree",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Potato chips",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Pickles",
-        "Fruits and Vegetables Processing"
-       ],
-       [
-        "Tea, coffee, cocoa, spice, extraction of essential oils and oleoresins from spices",
-        "Plantation crops processing and products"
-       ],
-       [
-        "Pasteurization and sterilization, cream, butter, ghee, ice- cream, cheese and milk powder",
-        "Milk and Milk Products Processing"
-       ],
-       [
-        "Processing of frozen, canned, and dried products, ready to eat products of fish and meat",
-        "Processing of animal products"
-       ],
-       [
-        "Curing, smoking, poultry processing, animal slaughtering",
-        "Processing of animal products"
-       ],
-       [
-        "Pectin from fruit wastes, uses of by-products from rice milling",
-        "Waste Utilization"
-       ],
-       [
-        "Edible films and packaging materials from waste",
-        "Waste Utilization"
-       ],
-       [
-        "FPO, PFA, A-Mark, HACCP, food plant sanitation and cleaning in place (CIP)",
-        "Food standards and Quality Maintenance"
-       ],
-       [
-        "FSSAI, BIS, Codex Alimentarius, ISO, Food Safety and Management System (FSMS)",
-        "Food standards and Quality Maintenance"
-       ]
+       "Thermal processing: blanching, pasteurisation and sterilisation",
+       "Chilling and freezing of foods",
+       "Dehydration and intermediate moisture foods",
+       "Preservatives, additives and hurdle technology",
+       "Non-thermal and novel processing technologies",
+       "Food packaging",
+       "Cereal processing: rice, wheat and maize",
+       "Bakery and extruded products",
+       "Pulse and oilseed processing",
+       "Fruit and vegetable products",
+       "Dairy products",
+       "Meat, poultry and fish processing",
+       "Tea, coffee, cocoa and spices",
+       "Food waste utilisation",
+       "Food safety, quality standards and HACCP"
       ]
      },
      {
       "name": "Food Engineering",
       "topics": [
-       "Mass and energy balance",
-       [
-        "Flow rate and pressure drop relationships for Newtonian fluids flowing through pipe, Reynolds number",
-        "Momentum Transfer"
-       ],
-       [
-        "Heat transfer by conduction, convection, radiation, heat exchangers",
-        "Heat transfer"
-       ],
-       [
-        "Molecular diffusion and Fick's law, conduction and convective mass transfer, permeability through single and multilayer films",
-        "Mass Transfer"
-       ],
-       [
-        "Size reduction of solids, high pressure homogenization, filtration, centrifugation, settling, sieving, mixing & agitation of liquid",
-        "Mechanical Operations"
-       ],
-       [
-        "Thermal blanching",
-        "Thermal operations"
-       ],
-       [
-        "Pasteurization",
-        "Thermal operations"
-       ],
-       [
-        "Sterilization",
-        "Thermal operations"
-       ],
-       [
-        "Evaporation of liquid foods",
-        "Thermal operations"
-       ],
-       [
-        "Hot air drying of solids",
-        "Thermal operations"
-       ],
-       [
-        "Spray and freeze-drying",
-        "Thermal operations"
-       ],
-       [
-        "Freezing and crystallization",
-        "Thermal operations"
-       ],
-       [
-        "Psychometric, humidification and dehumidification operations",
-        "Mass Transfer Operations"
-       ]
+       "Material balances without reaction",
+       "Energy balances",
+       "Size reduction, homogenisation and mechanical separations",
+       "Heat exchangers: LMTD and NTU methods",
+       "Fick's laws",
+       "Evaporators: single and multiple effect",
+       "Drying",
+       "Spray drying and freeze drying",
+       "Food freezing and crystallisation",
+       "Humidification and dehumidification"
       ]
      }
     ]
@@ -9393,43 +8357,35 @@
      {
       "name": "Atmospheric Science",
       "topics": [
-       "Vertical Structure and Composition of the Atmosphere",
-       "Blackbody Radiation and Radiation Balance",
-       "Modes of Heat Transfer in the Atmosphere",
-       "Greenhouse Effect",
-       "Cloud Types",
-       "Laws of Thermodynamics",
-       "Gas Laws",
-       "Hydrostatic Equation",
-       "Clausius Clapeyron Equation",
-       "Adiabatic Processes, Humidity in the Atmosphere, Atmospheric Stability",
-       "Global Radiation Budget, Role of Greenhouse Gases",
-       "Navier-Stokes and Continuity Equations",
-       "Compressible and Incompressible Fluids",
-       "Pressure Gradient, Centripetal, Centrifugal and Coriolis Forces",
-       "Geostrophic, Gradient and Cyclostrophic Balances",
-       "Circulations and Vorticity, General Circulation of the Atmosphere",
-       "Broad Features of Indian Monsoons",
-       "Fundamentals of Tropical Cyclones"
+       "Structure and composition of the atmosphere",
+       "Radiation laws and the radiation balance",
+       "Greenhouse gases, radiative forcing and GWP",
+       "Atmospheric thermodynamics: gas laws and hydrostatic balance",
+       "Adiabatic processes, lapse rates and stability",
+       "Humidity and the Clausius–Clapeyron equation in the atmosphere",
+       "Clouds and precipitation",
+       "Equations of motion and forces in a rotating frame",
+       "Geostrophic, gradient and cyclostrophic balance",
+       "Vorticity and circulation in the atmosphere",
+       "General circulation of the atmosphere",
+       "Indian monsoon",
+       "Tropical cyclones"
       ]
      },
      {
       "name": "Ocean Sciences",
       "topics": [
-       "Vertical Profiles of Temperature and Salinity",
-       "Stability and Double Diffusion",
-       "Equation of State, Equations for Conservation of Mass, Momentum, Heat and Salt",
-       "Inertial Currents",
-       "Geostrophic Motion",
-       "Air-Sea Surface Fluxes",
-       "Wind-driven Circulation, Ekman and Sverdrup Transports",
-       "Storm Surges, Tides, Tsunamis and Wind Waves",
-       "Eddies and Gyres",
-       "Thermohaline Circulation",
-       "Chemical Properties of Seawater, Major and Minor Elements, Ocean Acidification, Biogeochemical Cycling of Nutrients",
-       "Biological Pump",
-       "Primary and Secondary Biological Productivity",
-       "Marine Ecology"
+       "Temperature, salinity and density of seawater",
+       "Ocean stability, double diffusion and the equation of state",
+       "Inertial and geostrophic currents",
+       "Wind-driven circulation: Ekman and Sverdrup transport",
+       "Gyres and eddies",
+       "Thermohaline circulation",
+       "Air–sea fluxes",
+       "Waves, tides, storm surges and tsunamis",
+       "Chemical oceanography",
+       "Biological pump and ocean productivity",
+       "Marine ecology"
       ]
      }
     ]
@@ -9438,197 +8394,36 @@
     "name": "Energy Science",
     "subjects": [
      {
-      "name": "Energy Resources and Conversion Technologies",
+      "name": "Energy Resources and Conversion",
       "topics": [
-       [
-        "R/P ratio, estimation of reserves, unconventional fossil resources (coal bed methane, shale gas, gas hydrates, frozen methane), peak oil theory",
-        "Fossil energy resources"
-       ],
-       [
-        "Energy-mass relation, nuclear reaction conservation laws, binding energy and Q-values, radioactive decay, fission and fusion",
-        "Nuclear energy resources"
-       ],
-       [
-        "Solar radiation distribution and measurement",
-        "Solar thermal systems"
-       ],
-       [
-        "Solar geometry",
-        "Solar thermal systems"
-       ],
-       [
-        "Optical efficiency",
-        "Solar thermal systems"
-       ],
-       [
-        "Thermal efficiency",
-        "Solar thermal systems"
-       ],
-       [
-        "Energy conversation for solar thermal collectors",
-        "Solar thermal systems"
-       ],
-       [
-        "Flat plate collectors",
-        "Solar thermal systems"
-       ],
-       [
-        "Evacuated tube collectors",
-        "Solar thermal systems"
-       ],
-       [
-        "Solar air heaters",
-        "Solar thermal systems"
-       ],
-       [
-        "Concentrating collectors",
-        "Solar thermal systems"
-       ],
-       [
-        "I-V characteristics",
-        "Solar photovoltaic (PV) systems"
-       ],
-       [
-        "Efficiency",
-        "Solar photovoltaic (PV) systems"
-       ],
-       [
-        "Fill factor",
-        "Solar photovoltaic (PV) systems"
-       ],
-       [
-        "Series and parallel connections",
-        "Solar photovoltaic (PV) systems"
-       ],
-       [
-        "Sizing of PV systems (load factor, days of autonomy, battery size, inverter size, PV array size)",
-        "Solar photovoltaic (PV) systems"
-       ],
-       [
-        "Maximum power point tracking",
-        "Solar photovoltaic (PV) systems"
-       ],
-       [
-        "Biomass resources, biomass composition, characterisation, conversion methods (pyrolysis, gasification, steam reforming), biofuels",
-        "Biomass"
-       ],
-       [
-        "Wind resource analysis",
-        "Wind energy conversion systems"
-       ],
-       [
-        "Types and characteristics of wind turbines",
-        "Wind energy conversion systems"
-       ],
-       [
-        "Betz limit",
-        "Wind energy conversion systems"
-       ],
-       [
-        "Wind turbine motor design considerations",
-        "Wind energy conversion systems"
-       ],
-       [
-        "Blade profile",
-        "Wind energy conversion systems"
-       ],
-       [
-        "Wind energy generators",
-        "Wind energy conversion systems"
-       ],
-       [
-        "Hydro resources, hydro power plants, turbines (Pelton, Kaplan, Francis), small hydro systems",
-        "Hydropower"
-       ]
+       "Energy resources, reserves and the R/P ratio",
+       "Nuclear energy: fission, fusion and reactors",
+       "Solar radiation and its measurement",
+       "Solar geometry and solar architecture",
+       "Solar thermal collectors",
+       "Solar photovoltaics: I–V characteristics, fill factor and efficiency",
+       "PV system sizing and maximum power point tracking",
+       "Biomass energy conversion",
+       "Wind energy: resources, Betz limit and turbines",
+       "Hydropower resources and plants",
+       "Pelton wheel",
+       "Francis and Kaplan turbines"
       ]
      },
      {
-      "name": "Energy Storage, Economics, Environment, and Efficiency",
+      "name": "Energy Storage, Economics, Environment and Efficiency",
       "topics": [
-       [
-        "Batteries (capacity, C-rate, state of charge, state of health, depth of discharge, energy and power densities)",
-        "Energy storage systems"
-       ],
-       [
-        "Conservation of energy and mass for thermal energy storage, pumped hydro storage, and compressed air storage",
-        "Energy storage systems"
-       ],
-       [
-        "Charging, discharging, and roundtrip efficiency",
-        "Energy storage systems"
-       ],
-       [
-        "Simple Payback Period",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Time Value of Money",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Discount rate",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Present Worth Factor",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Capital Recovery Factor",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Life Cycle Costing",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Internal Rate of Return",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Net Present Value",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Annual Worth",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Cost of Saved Energy",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Levelized Cost of Energy",
-        "Economic analysis of energy systems"
-       ],
-       [
-        "Air pollution (SOx, NOx, CO, particulates), greenhouse gas emissions and their sources, emission factors and inventories",
-        "Environmental impacts of energy use"
-       ],
-       [
-        "Energy auditing (methodology, analysis of past trends plants data)",
-        "Energy management"
-       ],
-       [
-        "Electrical systems (demand side management, power factor correction)",
-        "Energy management"
-       ],
-       [
-        "Motor efficiency testing",
-        "Energy management"
-       ],
-       [
-        "Energy efficient motors",
-        "Energy management"
-       ],
-       [
-        "Lighting (lighting levels, efficient options, fixtures, daylighting, timers)",
-        "Energy management"
-       ],
-       [
-        "Thermal and mechanical systems (insulation, compressors, pumps, boiler, heating and cooling systems)",
-        "Energy management"
-       ]
+       "Batteries: capacity, C-rate, state of charge and state of health",
+       "Thermal energy storage and round-trip efficiency",
+       "Time value of money: payback, present worth and capital recovery",
+       "NPV, IRR, life-cycle cost and levelised cost of energy",
+       "Air pollutants and their sources",
+       "Climate change and urban heat islands",
+       "Energy auditing methodology",
+       "Power factor correction",
+       "Energy-efficient motors and demand-side management",
+       "Illumination and lighting design",
+       "Efficiency of thermal and mechanical systems"
       ]
      }
     ]
@@ -9639,194 +8434,72 @@
      {
       "name": "Textile Fibres",
       "topics": [
-       "Classification of textile fibres",
-       "Essential requirements of fibre forming polymers",
-       "Gross and fine structures of natural fibres like cotton, wool, silk",
-       "Introduction to bast fibres",
-       "Properties and uses of natural and man-made fibres including carbon, aramid and ultra-high molecular weight polyethylene fibres",
-       "Physical and chemical methods of fibre and blend identification and blend analysis",
-       "Molecular architecture, amorphous and crystalline phases, glass transition, plasticization, crystallization, melting, factors affecting Tg and Tm",
-       "Polymerization of nylon-6, nylon-66, poly (ethylene terephthalate), polyacrylonitrile and polypropylene",
-       "Melt spinning processes for PET, polyamide and polypropylene",
-       "Preparation of spinning dope",
-       "Principles of wet spinning, dry spinning, dry-jet-wet spinning and gel spinning",
-       "Spinning of acrylic, viscose and other regenerated cellulosic fibres such as polynosic and lyocell",
-       "Post spinning operations such as drawing, heat setting, tow-to-top conversion",
-       "Spin finish composition and applications",
-       "Different texturing methods",
-       "Methods of investigating fibre structure such as density",
-       "X-ray diffraction",
-       "Birefringence",
-       "Optical and electron microscopy such as SEM and TEM",
-       "I.R. spectroscopy",
-       "Thermal methods such as DSC",
-       "DMA",
-       "TMA and TGA",
-       "Structure and morphology of man-made fibres",
-       "Mechanical properties of fibres",
-       "Moisture sorption of fibres",
-       "Fibre structure-property correlation"
+       "Classification of textile fibres and fibre-forming polymers",
+       "Natural fibres: cotton, wool, silk and bast fibres",
+       "Synthesis of fibre-forming polymers: nylon, PET, PP and acrylic",
+       "Melt spinning",
+       "Wet, dry and dry-jet-wet spinning",
+       "Drawing, heat setting and texturing",
+       "Methods of investigating fibre structure",
+       "Mechanical properties and moisture sorption of fibres",
+       "Identification of fibres and blends"
       ]
      },
      {
-      "name": "Yarn Manufacture, Yarn Structure and Properties",
+      "name": "Yarn Manufacture, Structure and Properties",
       "topics": [
-       "Principles of ginning",
-       "Principles of opening, cleaning and blending",
-       "Working principles of modern blowroom machines",
-       "Fundamentals of carding",
-       "Conventional vs. modern carding machine",
-       "Card setting",
-       "Card clothing",
-       "Periodic mass variation in card sliver",
-       "Card autoleveller",
-       "Principles of roller drawing",
-       "Roller arrangements in drafting systems",
-       "Periodic mass variation in drawn sliver",
-       "Drawframe autoleveller",
-       "Principles of cotton combing",
-       "Combing cycle and mechanisms",
-       "Recent developments in combing machine",
-       "Principles of drafting, twisting, and bobbin building in roving formation",
-       "Modern developments in roving machine",
-       "Principles of drafting, twisting and cop building in ring spinning",
-       "Causes of end breakages",
-       "Modern developments in ring spinning machine",
-       "Working principles of ring doubler and two-for-one twister",
-       "Relationship between single yarn twist and folded yarn twist",
-       "Principles of compact, rotor, air-jet, air-vortex, friction, core, wrap and twist-less spinning processes",
-       "Influence of fibre geometry, fibre configuration and fibre orientation in yarn",
-       "Fibre packing density of yarn",
-       "Yarn diameter",
-       "Yarn twist and its relation to yarn strength",
-       "Helical arrangement of fibres in yarns",
-       "Yarn contraction",
-       "Fibre migration in yarns",
-       "Stress-strain relation in yarn",
-       "Mass irregularity of yarn",
-       "Structure-property relationship in ring, compact, rotor, air-jet and friction spun yarns"
+       "Ginning, opening, cleaning and blowroom",
+       "Carding",
+       "Drawing and autolevelling",
+       "Combing",
+       "Roving (speed frame)",
+       "Ring spinning",
+       "Doubling and twisting",
+       "Rotor, air-jet, compact and friction spinning",
+       "Yarn structure: packing density, diameter and fibre migration",
+       "Yarn twist, strength and irregularity"
       ]
      },
      {
       "name": "Fabric Manufacture, Structure and Properties",
       "topics": [
-       "Principles of winding processes",
-       "Classification of winding methods",
-       "Patterning mechanism",
-       "Yarn clearers and tensioners",
-       "Different systems of yarn splicing",
-       "Warping objectives and classification",
-       "Different types of warping creels",
-       "Features of beam and sectional warping machines",
-       "Different sizing systems",
-       "Sizing of spun and filament yarns",
-       "Drawing-in process",
-       "Principles of pirn winding",
-       "Primary and secondary motions of loom",
-       "Shedding motion",
-       "Positive and negative shedding mechanisms",
-       "Type of sheds",
-       "Tappet, dobby and jacquard shedding",
-       "Weft insertion",
-       "Mechanics of weft insertion with shuttle",
-       "Shuttle picking and checking",
-       "Beat-up",
-       "Kinematics of sley",
-       "Loom timing diagram",
-       "Cam designing",
-       "Effect of sley setting and cam profile on fabric formation",
-       "Take- up and Let-off motions",
-       "Warp and weft stop motions",
-       "Warp protection",
-       "Weft replenishment",
-       "Principles of weft insertion systems of shuttle-less weaving machines such as projectile, rapier, water-jet and air-jet",
-       "Principles of functioning of multiphase and circular looms",
-       "Types of selvedges",
-       "Basic woven fabric constructions and their derivatives, such as crepe, cord, terry, gauze, leno, double cloth and other constructions",
-       "Drawing and lifting plans",
-       "Fundamentals of weft knitting",
-       "Classification of weft knitting technologies",
-       "Weft knitted constructions such as plain, rib, interlock, purl and others",
-       "Different knit stitches such as loop, tuck, float and others",
-       "Principle of warp knitting",
-       "Classification of warp knitting technologies",
-       "Swinging and shogging motion of guide bar",
-       "Basic warp knit constructions such as pillar, tricot, atlas, inlay nets and others",
-       "Fibre preparation processes for nonwovens",
-       "Web formation and bonding processes",
-       "Spun-bonding and melt-blowing technologies",
-       "Applications of nonwoven fabrics",
-       "Principles of braiding",
-       "Type of braids",
-       "Maypole braiding technology",
-       "Peirce’s equations for plain woven fabric geometry",
-       "Thickness, cover and maximum set of woven fabrics",
-       "Geometry of plain weft knitted loop",
-       "Munden’s constants and tightness factor for plain weft knitted fabrics",
-       "Geometry of tubular braids"
+       "Winding and yarn clearing",
+       "Warping and sizing",
+       "Shedding mechanisms",
+       "Weft insertion, beat-up and loom timing",
+       "Take-up, let-off and auxiliary loom motions",
+       "Shuttleless weaving",
+       "Woven fabric structures and designs",
+       "Weft knitting",
+       "Warp knitting",
+       "Nonwovens",
+       "Braiding",
+       "Woven fabric geometry: Peirce's model and cover",
+       "Knitted loop geometry and tightness factor"
       ]
      },
      {
       "name": "Textile Testing",
       "topics": [
-       "Sampling techniques for fibres, yarns and fabrics",
-       "Sample size and sampling errors",
-       "Moisture in textiles",
-       "Fibre length, fineness, crimp, maturity and trash content",
-       "Tensile testing of fibres",
-       "High volume fibre testing",
-       "Linear density of sliver, roving and yarn",
-       "Twist and hairiness of yarn",
-       "Tensile testing of yarns",
-       "Evenness testing",
-       "Fault measurement and analysis of yarns",
-       "Fabric thickness, compressibility, stiffness, shear, drape, crease recovery, tear strength, bursting strength, pilling and abrasion resistance",
-       "Tensile testing of fabrics",
-       "Objective evaluation of low stress mechanical characteristics",
-       "Air permeability",
-       "Wetting and wicking",
-       "Water-vapour transmission through fabrics",
-       "Thermal resistance of fabrics"
+       "Sampling and moisture in textiles",
+       "Fibre testing: length, fineness, maturity and HVI",
+       "Yarn testing: count, twist, hairiness, evenness and tensile properties",
+       "Fabric mechanical and low-stress properties",
+       "Comfort properties: air permeability, wicking, water-vapour and thermal resistance"
       ]
      },
      {
       "name": "Chemical Processing",
       "topics": [
-       "Impurities in natural fibre",
-       "Singeing",
-       "Chemistry and practice of preparatory processes for cotton",
-       "Preparatory processing of wool and silk",
-       "Mercerization of cotton",
-       "Preparatory processes for manmade fibres and their blends",
-       "Optical brightening agent",
-       "Classification of dyes",
-       "Dyeing of cotton, wool, silk, polyester, nylon and acrylic with appropriate classes of dyes",
-       "Dyeing of polyester/cotton and polyester/wool blends",
-       "Dyeing machines",
-       "Dyeing processes and machines for cotton knitted fabrics",
-       "Dye-fibre interaction",
-       "Introduction to thermodynamics and kinetics of dyeing",
-       "Brief idea about the relation between colour and chemical constitution",
-       "Beer-Lambert’s law",
-       "Kubelka-Munk theory and its application in colour measurement",
-       "Methods for determination of wash, light and rubbing fastness",
-       "Methods of printing such as roller printing and screen printing",
-       "Preparation of printing paste",
-       "Various types of thickeners",
-       "Printing auxiliaries",
-       "Direct styles of printing of (i) cotton with reactive dyes, (ii) wool, silk, nylon with acid and metal complex dyes, (iii) polyester with disperse dyes",
-       "Resist and discharge printing of cotton, silk and polyester",
-       "Pigment printing",
-       "Transfer printing of polyester",
-       "Inkjet printing",
-       "Printing faults",
-       "Mechanical finishing of cotton",
-       "Stiff, soft, wrinkle resistant, water repellent, flame retardant and enzyme (bio-polishing) finishing of cotton",
-       "Milling, decatizing and shrink resistant finishing of wool",
-       "Antistatic and soil release finishing",
-       "Heat setting of synthetic fabrics",
-       "Minimum application techniques",
-       "Pollution control and treatment of effluents"
+       "Preparatory processes: singeing, desizing, scouring, bleaching and mercerisation",
+       "Classification of dyes and dye–fibre interaction",
+       "Dyeing of natural and synthetic fibres and blends",
+       "Thermodynamics and kinetics of dyeing",
+       "Colour measurement: Beer–Lambert and Kubelka–Munk",
+       "Colour fastness testing",
+       "Printing methods and styles",
+       "Finishing of textiles",
+       "Textile effluent treatment"
       ]
      }
     ]

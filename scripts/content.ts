@@ -148,7 +148,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-*, cy-*, st-*, ar-* and gg-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-*, cy-*, st-*, ar-*, gg-* and xe-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics }),
@@ -722,6 +722,152 @@ const CONTENT: ContentSet[] = [
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["GG"], subject, topics })),
   ...Object.entries({ ...GG_EARTH, ...GG_SURFACE, ...GG_MINERALS, ...GG_PETROLOGY, ...GG_RESOURCES, ...GG_INTERIOR, ...GG_FIELDS, ...GG_SEISMIC }).map(([subject, topics]): ContentSet => ({ branches: ["GG"], subject, topics })),
+  // XE files shared mathematics, fluids, materials, solid mechanics, thermodynamics, unit operations, energy and environment topics.
+  ...Object.entries({
+    "Linear Algebra": {
+      ...pick(ME_MATH["Linear Algebra"], "Matrix algebra"),
+      ...pick(CS_MATH["Linear Algebra"], "Systems of linear equations", "Eigenvalues and eigenvectors"),
+      ...pick(MA_ANALYSIS["Linear Algebra"], "Characteristic and minimal polynomials; Cayley–Hamilton theorem", "Diagonalisation"),
+    },
+    "Calculus": {
+      ...pick(CS_MATH["Calculus"], "Limits, continuity and differentiability", "Maxima and minima"),
+      ...pick(ME_MATH["Calculus"], "Mean value theorems and indeterminate forms", "Taylor series (one and two variables)", "Definite and improper integrals", "Partial and total derivatives", "Directional derivatives", "Double and triple integrals"),
+      ...pick(MA_ANALYSIS["Calculus"], "Saddle points and Lagrange multipliers"),
+      ...pick(EC_BASICS["Complex Variables"], "Sequences, series and convergence tests"),
+      ...pick(MA_ANALYSIS["Real Analysis"], "Power series"),
+    },
+    "Vector Calculus": {
+      ...pick(ME_MATH["Calculus"], "Gradient, divergence and curl; vector identities", "Line, surface and volume integrals", "Gauss, Stokes and Green's theorems"),
+    },
+    "Complex Variables": {
+      ...pick(CH_BASICS["Complex Variables"], "Complex numbers and polar form"),
+      ...pick(ME_MATH["Complex Variables"], "Analytic functions", "Cauchy–Riemann equations"),
+    },
+    "Ordinary Differential Equations": {
+      ...pick(ME_MATH["Differential Equations"], "First order equations (linear and nonlinear)", "Higher order linear equations with constant coefficients", "Euler–Cauchy equation"),
+      ...pick(MA_EQUATIONS["Differential Equations"], "Second order linear equations with variable coefficients", "Series solutions and the Frobenius method", "Sturm–Liouville problems"),
+    },
+    "Partial Differential Equations": {
+      ...pick(MA_EQUATIONS["Partial Differential Equations"], "Classification and canonical forms of second-order equations", "Heat equation", "Wave equation and d'Alembert's formula", "Laplace equation and separation of variables"),
+      ...pick(ME_MATH["Calculus"], "Fourier series"),
+    },
+    "Probability and Statistics": {
+      ...pick(DA_BASICS["Probability and Statistics"], "Probability axioms and independence"),
+      ...pick(CS_MATH["Probability and Statistics"], "Conditional probability and Bayes theorem", "Random variables"),
+      ...pick(ME_MATH["Probability and Statistics"], "Binomial, Poisson and normal distributions"),
+      ...pick(EE_BASICS["Probability and Statistics"], "Correlation and regression"),
+    },
+    "Numerical Methods": {
+      ...pick(MA_TOPOLOGY["Numerical Methods"], "Direct methods for linear systems: Gaussian elimination, LU and Cholesky", "Root finding: bisection, secant, Newton–Raphson and fixed-point methods"),
+      ...pick(CE_STRUCTURES["Numerical Methods"], "Interpolation: Newton and Lagrange polynomials"),
+      ...pick(ME_MATH["Numerical Methods"], "Trapezoidal and Simpson's rules", "Single and multi-step methods for ODEs"),
+    },
+    "Fluid Mechanics": {
+      ...pick(ME_FLUIDS["Fluid Mechanics"], "Fluid properties", "Fluid statics, forces on submerged bodies, stability of floating bodies", "Fluid acceleration", "Control-volume analysis of mass, momentum and energy", "Differential equations of continuity and momentum", "Bernoulli's equation", "Viscous flow of incompressible fluids", "Dimensional analysis", "Flow through pipes and head losses in pipes, bends and fittings", "Elementary turbulent flow", "Velocity potential", "Boundary layer"),
+      ...pick(CH_BASICS["Fluid Mechanics"], "Non-Newtonian fluids"),
+      ...pick(CE_GEO_WATER["Hydraulics"], "Flow measurement in pipes and channels", "Hydraulic similitude"),
+      ...pick(CE_GEO_WATER["Fluid Mechanics"], "Lift and drag on immersed bodies"),
+    },
+    "Structure of Materials": {
+      ...pick(MT_PROCESSING["Bonding and Structure"], "Classification of materials and chemical bonding", "Structures of metals, ionic and covalent solids"),
+      ...pick(GG_MINERALS["Crystallography and Mineralogy"], "Crystal symmetry, forms and twinning"),
+      ...pick(PH_SOLIDS["Solid State Physics"], "Crystal lattices and Miller indices"),
+      ...pick(MT_PROCESSING["Ceramics"], "Radius ratio and ceramic crystal structures", "Defects in ceramics: Schottky, Frenkel and non-stoichiometry"),
+      ...pick(MT_PROCESSING["Polymers"], "Molecular weight and degree of polymerisation", "Thermoplastics, thermosets and copolymers", "Crystallinity of polymers"),
+      ...pick(MT_PHYSICAL["Crystal Structure and Defects"], "Point defects and their equilibrium concentration", "Interfaces: coherent, semi-coherent and incoherent"),
+      ...pick(MT_MECHANICAL["Dislocation Theory"], "Edge, screw and mixed dislocations", "Stress fields and energy of dislocations"),
+    },
+    "Thermodynamics, Kinetics and Phase Transformations": {
+      ...pick(CH_BASICS["Process Calculations"], "Gibbs phase rule and degrees of freedom"),
+      ...pick(MT_THERMO["Solution Thermodynamics"], "Free energy–composition diagrams", "Binary phase diagrams and the lever rule"),
+      ...pick(MT_PHYSICAL["Phase Transformations"], "Eutectic and peritectic solidification", "Driving force and homogeneous nucleation", "Heterogeneous nucleation", "Growth kinetics and the Avrami equation", "Precipitation and coarsening", "Eutectoid and martensitic transformations", "Glass transition in ceramics and polymers"),
+      ...pick(CH_TRANSFER["Chemical Reaction Engineering"], "Kinetics of homogeneous reactions"),
+      ...pick(MT_PHYSICAL["Diffusion in Solids"], "Atomic mechanisms and temperature dependence of diffusion", "Fick's second law and carburising"),
+      ...pick(MT_PHYSICAL["Heat Treatment"], "TTT and CCT diagrams"),
+    },
+    "Properties of Materials": {
+      ...pick(ME_MANUFACTURING["Engineering Materials"], "Engineering and true stress-strain diagrams"),
+      ...pick(MT_MECHANICAL["Mechanics of Materials"], "Plastic deformation by slip and twinning"),
+      ...pick(MT_MECHANICAL["Strengthening Mechanisms"], "Work hardening", "Grain-boundary strengthening: Hall–Petch", "Solid-solution strengthening", "Precipitation and dispersion strengthening"),
+      ...pick(MT_MECHANICAL["Fracture"], "Griffith theory"),
+      ...pick(ME_DESIGN["Machine Design"], "Fatigue strength and the S-N diagram"),
+      ...pick(MT_MECHANICAL["High Temperature Deformation"], "Creep mechanisms and deformation maps"),
+      ...pick(MT_PROCESSING["Composites"], "Isostrain and isostress loading"),
+      ...pick(PH_SOLIDS["Solid State Physics"], "Free electron theory", "Hall effect", "Dielectric properties and ferroelectricity", "Diamagnetism and paramagnetism", "Ferromagnetism, antiferromagnetism and ferrimagnetism", "Heat capacity of solids: Einstein and Debye models"),
+      ...pick(EC_BASICS["Semiconductor Physics"], "Energy bands in solids", "Intrinsic and extrinsic semiconductors", "Drift, diffusion, mobility and resistivity"),
+      ...pick(IN_CORE["Electromagnetic Fields"], "B–H curve and magnetic materials"),
+    },
+    "Characterisation of Materials": {
+      ...pick(MT_PHYSICAL["Materials Characterisation"], "X-ray diffraction and Bragg's law", "Optical and electron microscopy"),
+      ...pick(ME_MECHANICS["Mechanics of Materials"], "Mechanical properties of materials, toughness, hardness, impact strength"),
+    },
+    "Processing of Materials": {
+      ...pick(MT_PHYSICAL["Heat Treatment"], "Annealing, normalising, hardening and tempering", "Heat treatment of cast irons and aluminium alloys"),
+      ...pick(ME_MANUFACTURING["Casting, Forming and Joining Processes"], "Fundamentals of powder metallurgy and its applications"),
+    },
+    "Degradation of Materials": {
+      ...pick(MT_THERMO["Electrochemistry"], "Electrode potentials and electrochemical cells"),
+      ...pick(MT_PHYSICAL["Corrosion"], "Forms of corrosion", "Corrosion prevention"),
+    },
+    "Mechanics of Rigid Bodies": {
+      ...pick(ME_MECHANICS["Engineering Mechanics"], "Free-body diagrams and equilibrium", "Plane trusses and frames", "Friction and its applications including rolling resistance, belt-pulley, brakes, clutches, screw jack, wedge, vehicles, etc", "Virtual work", "Kinematics and dynamics of rigid bodies in plane motion", "Impulse and momentum (linear and angular) and energy formulations"),
+    },
+    "Mechanics of Deformable Bodies": {
+      ...pick(ME_MECHANICS["Mechanics of Materials"], "Stress and strain, elastic constants and their relationships", "Stress and strain components transformations in 2D", "Mohr’s circle for plane stress and plane strain", "Thermal stresses", "Shear force and bending moment diagrams", "Bending and shear stresses", "Deflection of beams", "Energy methods", "Torsion of circular shafts", "Euler’s theory of columns", "Thin-walled pressure vessels"),
+      ...pick(AE_CORE["Mechanics of Materials"], "Three-dimensional Hooke's law, plane stress and plane strain"),
+      ...pick(ME_DESIGN["Machine Design"], "Failure theories"),
+      ...pick(CE_STRUCTURES["Mechanics of Materials"], "Combined stresses"),
+    },
+    "Vibrations": {
+      ...pick(ME_DESIGN["Vibrations"], "Free and forced vibration (single and two degrees of freedom)", "Damping estimation and effects", "Vibration isolation and transmissibility"),
+    },
+    "Thermodynamics": {
+      ...pick(ME_THERMAL["Thermodynamics"], "Thermodynamic systems and processes", "Properties of pure substances", "Ideal and real gases", "Zeroth and first laws", "Analysis of closed and open systems", "Second law and entropy", "Availability and irreversibility", "Thermodynamic relations"),
+      ...pick(CY_DYNAMICS["Phase Equilibria"], "Clausius–Clapeyron equation"),
+      ...pick(CY_PHYSICAL["Chemical Thermodynamics"], "Third law and absolute entropy"),
+      ...pick(ME_THERMAL["Power Engineering"], "Vapour power cycles", "Gas power cycles"),
+      ...pick(ME_THERMAL["I.C. Engines"], "Air-standard Otto, Diesel and dual cycles"),
+      ...pick(ME_THERMAL["Refrigeration and Air-conditioning"], "Vapour and gas refrigeration and heat pump cycles", "Properties of moist air", "Psychrometric chart and basic psychrometric processes"),
+    },
+    "Polymer Chemistry": {
+      ...pick(MT_PROCESSING["Polymers"], "Thermoplastics, thermosets and copolymers"),
+    },
+    "Polymer Characterisation": {
+      ...pick(MT_PROCESSING["Polymers"], "Crystallinity of polymers"),
+    },
+    "Polymer Materials": {
+      ...pick(MT_PROCESSING["Composites"], "Reinforcements and matrices"),
+    },
+    "Compounding and Rheology": {
+      ...pick(CH_BASICS["Fluid Mechanics"], "Non-Newtonian fluids"),
+    },
+    "Polymer Testing and Sustainability": {
+      ...pick(ES_MANAGEMENT["Environmental Management"], "Life cycle assessment"),
+    },
+    "Food Chemistry and Nutrition": {
+      ...pick(ES_BIO["Microbial Metabolism"], "Enzymes and enzyme kinetics"),
+    },
+    "Food Engineering": {
+      ...pick(CH_BASICS["Process Calculations"], "Material balances without reaction", "Energy balances"),
+      ...pick(ME_FLUIDS["Heat Transfer"], "Heat exchangers: LMTD and NTU methods"),
+      ...pick(CH_TRANSFER["Mass Transfer Fundamentals"], "Fick's laws"),
+      ...pick(CH_TRANSFER["Heat Transfer Equipment"], "Evaporators: single and multiple effect"),
+      ...pick(CH_TRANSFER["Mass Transfer Operations"], "Drying", "Humidification and dehumidification"),
+    },
+    "Atmospheric Science": {
+      ...pick(ES_BIO["Global Environmental Issues"], "Greenhouse gases, radiative forcing and GWP"),
+    },
+    "Energy Resources and Conversion": {
+      ...pick(AR_HISTORY["Climatology and Environmentally Responsive Design"], "Solar geometry and solar architecture"),
+      ...pick(ME_THERMAL["Turbomachinery"], "Pelton wheel", "Francis and Kaplan turbines"),
+    },
+    "Energy Storage, Economics, Environment and Efficiency": {
+      ...pick(CE_INFRA["Air Pollution"], "Air pollutants and their sources"),
+      ...pick(ES_BIO["Global Environmental Issues"], "Climate change and urban heat islands"),
+      ...pick(EE_POWER["Power System Analysis"], "Power factor correction"),
+      ...pick(AR_SERVICES["Building Services"], "Illumination and lighting design"),
+    },
+  }).map(([subject, topics]): ContentSet => ({ branches: ["XE"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
