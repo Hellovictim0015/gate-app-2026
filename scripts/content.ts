@@ -118,6 +118,7 @@ import { XE_FOOD_PRODUCTS } from "./content/xe-food-products";
 import { XE_ATMOSPHERE } from "./content/xe-atmosphere";
 import { XE_ENERGY } from "./content/xe-energy";
 import { XE_TEXTILE_YARN } from "./content/xe-textile-yarn";
+import { XE_TEXTILE_FABRIC } from "./content/xe-textile-fabric";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -876,7 +877,7 @@ const CONTENT: ContentSet[] = [
       ...pick(AR_SERVICES["Building Services"], "Illumination and lighting design"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XE"], subject, topics })),
-  ...Object.entries({ ...XE_CORE, ...XE_POLYMERS, ...XE_PROCESSING, ...XE_FOOD, ...XE_FOOD_PRODUCTS, ...XE_ATMOSPHERE, ...XE_ENERGY, ...XE_TEXTILE_YARN }).map(([subject, topics]): ContentSet => ({ branches: ["XE"], subject, topics })),
+  ...Object.entries({ ...XE_CORE, ...XE_POLYMERS, ...XE_PROCESSING, ...XE_FOOD, ...XE_FOOD_PRODUCTS, ...XE_ATMOSPHERE, ...XE_ENERGY, ...XE_TEXTILE_YARN, ...XE_TEXTILE_FABRIC }).map(([subject, topics]): ContentSet => ({ branches: ["XE"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
