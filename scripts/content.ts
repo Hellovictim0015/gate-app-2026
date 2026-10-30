@@ -28,6 +28,7 @@ import { CS_HARDWARE } from "./content/cs-hardware";
 import { CS_MATH } from "./content/cs-math";
 import { CS_PROGRAMMING } from "./content/cs-programming";
 import { CS_SYSTEMS } from "./content/cs-systems";
+import { CY_PHYSICAL } from "./content/cy-physical";
 import { DA_BASICS } from "./content/da-basics";
 import { DA_ML } from "./content/da-ml";
 import { EC_BASICS } from "./content/ec-basics";
@@ -120,7 +121,7 @@ const CONTENT: ContentSet[] = [
   // ME's fluid mechanics (CE also mechanics, CH also heat transfer and thermodynamics); CH shares EE's and IN's
   // control and instrumentation topics and CE's drag topic; PI, AE and MT share ME's core (AE and MT also CE's numerical
   // methods; MT also CH's thermodynamics, kinetics and mass transfer). Only matching topic names are filled. Topics of their own are in ee-*, ec-*, ce-*, in-*,
-  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-* and ph-*. Sets stay separate because the files reuse subject names.
+  // ch-*, da-*, pi-*, ae-*, mt-*, pe-*, mn-*, ge-*, nm-*, ag-*, es-*, ey-*, bm-*, bt-*, ma-*, ph-* and cy-*. Sets stay separate because the files reuse subject names.
   ...Object.entries(ME_MATH).map(([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics })),
   ...Object.entries({ ...EE_BASICS, ...EE_POWER, ...EE_CONTROL, ...EE_ELECTRONICS }).map(
     ([subject, topics]): ContentSet => ({ branches: ["EE", "EC", "CE", "IN", "CH", "DA", "PI", "AE", "MT", "PE", "MN", "GE", "NM", "AG", "ES", "BM", "BT", "MA"], subject, topics }),
@@ -506,6 +507,7 @@ const CONTENT: ContentSet[] = [
     },
     "Experimental Techniques in Organic Chemistry": pick(BT_PROCESS["Upstream and Downstream Processing"], "Chromatography"),
   }).map(([subject, topics]): ContentSet => ({ branches: ["CY"], subject, topics })),
+  ...Object.entries({ ...CY_PHYSICAL }).map(([subject, topics]): ContentSet => ({ branches: ["CY"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
