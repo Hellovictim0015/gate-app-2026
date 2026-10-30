@@ -139,6 +139,7 @@ import { XL_CHEMISTRY } from "./content/xl-chemistry";
 import { XL_BIOCHEM } from "./content/xl-biochem";
 import { XL_PLANT_PHYSIOLOGY } from "./content/xl-plant-physiology";
 import { XL_APPLIED_BOTANY } from "./content/xl-applied-botany";
+import { XL_MICRO_BASICS } from "./content/xl-micro-basics";
 import type { TopicContent } from "./content/types";
 import { GA_TOPICS } from "./ga-topics";
 import { connect, newId } from "./script-db";
@@ -1082,7 +1083,7 @@ const CONTENT: ContentSet[] = [
       ...pick(CH_TRANSFER["Mass Transfer Operations"], "Drying", "Humidification and dehumidification"),
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["XL"], subject, topics })),
-  ...Object.entries({ ...XL_CHEMISTRY, ...XL_BIOCHEM, ...XL_PLANT_PHYSIOLOGY, ...XL_APPLIED_BOTANY }).map(([subject, topics]): ContentSet => ({ branches: ["XL"], subject, topics })),
+  ...Object.entries({ ...XL_CHEMISTRY, ...XL_BIOCHEM, ...XL_PLANT_PHYSIOLOGY, ...XL_APPLIED_BOTANY, ...XL_MICRO_BASICS }).map(([subject, topics]): ContentSet => ({ branches: ["XL"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */
