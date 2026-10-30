@@ -400,6 +400,50 @@ const CONTENT: ContentSet[] = [
     },
   }).map(([subject, topics]): ContentSet => ({ branches: ["MA"], subject, topics })),
   ...Object.entries({ ...MA_ANALYSIS, ...MA_EQUATIONS, ...MA_ALGEBRA, ...MA_TOPOLOGY }).map(([subject, topics]): ContentSet => ({ branches: ["MA"], subject, topics })),
+  // PH files shared mathematics, thermodynamics, electromagnetics, materials and electronics topics under its own subjects.
+  ...Object.entries({
+    "Measurements and Error Analysis": {
+      ...pick(EE_CONTROL["Electrical and Electronic Measurements"], "Error analysis"),
+      ...pick(IN_CORE["Analog Electronics"], "Interference, shielding and grounding"),
+    },
+    "Mathematical Physics": {
+      ...pick(MA_ANALYSIS["Linear Algebra"], "Inner product spaces and the Gram–Schmidt process", "Diagonalisation"),
+      ...pick(CS_MATH["Linear Algebra"], "Eigenvalues and eigenvectors"),
+      ...pick(ME_MATH["Differential Equations"], "First order equations (linear and nonlinear)", "Higher order linear equations with constant coefficients"),
+      ...pick(ME_MATH["Complex Variables"], "Cauchy–Riemann equations", "Cauchy's integral theorem and integral formula"),
+      ...pick(EE_BASICS["Complex Variables"], "Residue theorem"),
+      ...pick(MA_EQUATIONS["Complex Variables"], "Zeros and singularities"),
+      ...pick(ME_MATH.Calculus, "Fourier series"),
+      ...pick(EE_BASICS["Signals and Systems"], "Fourier transform"),
+    },
+    "Thermodynamics and Statistical Mechanics": pick(ME_THERMAL.Thermodynamics, "Zeroth and first laws", "Second law and entropy", "Thermodynamic relations"),
+    "Electromagnetic Theory": {
+      ...pick(
+        EE_BASICS["Electromagnetic Fields"],
+        "Coulomb's law, field intensity and flux density",
+        "Gauss's law and divergence",
+        "Dielectrics and capacitance",
+        "Biot–Savart's law, Ampere's law and curl",
+        "Faraday's law and Lorentz force",
+      ),
+      ...pick(IN_CORE["Electromagnetic Fields"], "B–H curve and magnetic materials"),
+      ...pick(EC_COMMS["Maxwell's Equations"], "Differential and integral forms", "Boundary conditions", "Wave equation and Poynting vector"),
+      ...pick(EC_COMMS["Plane Waves"], "Propagation in media and skin depth", "Reflection and refraction", "Polarization"),
+    },
+    "Optical Physics": pick(EC_COMMS["Plane Waves"], "Phase and group velocity"),
+    "Solid State Physics": {
+      ...pick(MT_PHYSICAL["Materials Characterisation"], "X-ray diffraction and Bragg's law"),
+      ...pick(MT_PROCESSING["Bonding and Structure"], "Classification of materials and chemical bonding"),
+      ...pick(EC_BASICS["Semiconductor Physics"], "Energy bands in solids", "Intrinsic and extrinsic semiconductors", "Drift, diffusion, mobility and resistivity"),
+    },
+    Electronics: {
+      ...pick(EC_BASICS["Semiconductor Devices"], "P-N junction", "BJT", "MOSFET and scaling"),
+      ...pick(EE_ELECTRONICS["Analog Electronics"], "Feedback amplifiers and oscillators", "Operational amplifiers", "Active filters: Sallen–Key and Butterworth", "VCOs and timers"),
+      ...pick(IN_CORE["Analog Electronics"], "Comparators and multivibrators"),
+      ...pick(CS_HARDWARE["Digital Logic"], "Boolean algebra", "Combinational circuits", "Sequential circuits"),
+      ...pick(EE_ELECTRONICS["Digital Electronics"], "A/D and D/A converters"),
+    },
+  }).map(([subject, topics]): ContentSet => ({ branches: ["PH"], subject, topics })),
 ];
 
 /** Validates everything up front with the admin's own rules, so a bad item never reaches the database. */

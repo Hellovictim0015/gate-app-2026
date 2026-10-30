@@ -7133,12 +7133,13 @@
      {
       "name": "Measurements and Error Analysis",
       "topics": [
-       "Units and dimensions, dimensional analysis",
-       "Least count, significant figures",
-       "Methods of measurement and error analysis for physical quantities associated with various measurements",
-       "2-probe and 4-probe methods for resistance measurement",
-       "Grounding for electrical circuits, Ground loops",
-       "Design of DC power supply, Signal processing through lock-in amplifiers"
+       "Units, dimensions and dimensional analysis",
+       "Least count and significant figures",
+       "Error analysis",
+       "Two-probe and four-probe resistance measurement",
+       "Interference, shielding and grounding",
+       "DC power supply design",
+       "Lock-in amplifiers"
       ]
      }
     ]
@@ -7147,14 +7148,20 @@
     "name": "Mathematical Physics",
     "subjects": [
      {
-      "name": "Linear vector spaces",
+      "name": "Mathematical Physics",
       "topics": [
-       "Basis, orthogonality and completeness",
-       "Matrices: similarity transformations, diagonalization, eigenvalues and eigen vectors",
-       "Linear differential equations: simple applications of first and second order linear differential equations and solutions",
-       "Complex analysis: Cauchy-Riemann conditions, Cauchy's theorem, singularities, residue theorem and applications",
-       "Fourier analysis",
-       "Tensors: tensor transformations, covariant and contravariant tensors"
+       "Inner product spaces and the Gram–Schmidt process",
+       "Eigenvalues and eigenvectors",
+       "Diagonalisation",
+       "First order equations (linear and nonlinear)",
+       "Higher order linear equations with constant coefficients",
+       "Cauchy–Riemann equations",
+       "Cauchy's integral theorem and integral formula",
+       "Residue theorem",
+       "Zeros and singularities",
+       "Fourier series",
+       "Fourier transform",
+       "Tensors: covariant and contravariant components"
       ]
      }
     ]
@@ -7165,14 +7172,16 @@
      {
       "name": "Classical Mechanics",
       "topics": [
-       "D'Alembert's principle, Euler-Lagrange equation, Hamilton's principle, calculus of variations",
-       "Symmetry and conservation laws",
-       "Central force motion: Kepler problem",
-       "Small oscillations: coupled oscillations and normal modes",
-       "Rigid body dynamics: inertia tensor, orthogonal transformations, Euler angles, torque free motion of a symmetric top",
-       "Hamiltonian and Hamilton's equations of motion",
-       "Canonical transformations: Poisson bracket",
-       "Special theory of relativity: Lorentz transformations, relativistic kinematics, mass-energy equivalence"
+       "D'Alembert's principle and Lagrange's equations",
+       "Hamilton's principle and the calculus of variations",
+       "Symmetries and conservation laws",
+       "Central forces and the Kepler problem",
+       "Small oscillations and normal modes",
+       "Rigid body dynamics and Euler angles",
+       "Hamilton's equations",
+       "Canonical transformations and Poisson brackets",
+       "Special relativity: Lorentz transformations",
+       "Relativistic kinematics and mass–energy equivalence"
       ]
      }
     ]
@@ -7183,39 +7192,45 @@
      {
       "name": "Thermodynamics and Statistical Mechanics",
       "topics": [
-       "Laws of thermodynamics",
-       "Macrostates and microstates",
-       "Phase space",
-       "Ensembles",
-       "Partition function, free energy, calculation of thermodynamic quantities",
-       "Classical and quantum statistics",
+       "Zeroth and first laws",
+       "Second law and entropy",
+       "Thermodynamic relations",
+       "Microstates, macrostates and phase space",
+       "Microcanonical, canonical and grand canonical ensembles",
+       "Partition function and thermodynamic quantities",
+       "Maxwell–Boltzmann, Fermi–Dirac and Bose–Einstein statistics",
        "Degenerate Fermi gas",
-       "Black body radiation and Planck's distribution law",
-       "Bose-Einstein condensation",
-       "First and second order phase transitions, phase equilibria, critical phenomena"
+       "Black-body radiation and Planck's law",
+       "Bose–Einstein condensation",
+       "Phase transitions and critical phenomena"
       ]
      }
     ]
    },
    {
-    "name": "Electromagnetic theory",
+    "name": "Electromagnetic Theory",
     "subjects": [
      {
-      "name": "Electromagnetic theory",
+      "name": "Electromagnetic Theory",
       "topics": [
-       "Solutions of electrostatic and magnetostatic problems including boundary value problems",
+       "Coulomb's law, field intensity and flux density",
+       "Gauss's law and divergence",
+       "Laplace's equation and boundary value problems",
        "Method of images",
-       "Separation of variables",
-       "Dielectrics and conductors",
-       "Magnetic materials",
+       "Dielectrics and capacitance",
        "Multipole expansion",
-       "Maxwell's equations",
-       "Scalar and vector potentials",
-       "Coulomb and Lorentz gauges",
-       "Electromagnetic waves in free space, non-conducting and conducting media",
-       "Reflection and transmission at normal and oblique incidences",
-       "Polarization of electromagnetic waves",
-       "Poynting vector, Poynting theorem, energy and momentum of electromagnetic waves"
+       "Biot–Savart's law, Ampere's law and curl",
+       "B–H curve and magnetic materials",
+       "Faraday's law and Lorentz force",
+       "Differential and integral forms",
+       "Boundary conditions",
+       "Scalar and vector potentials; Coulomb and Lorentz gauges",
+       "Propagation in media and skin depth",
+       "Reflection and refraction",
+       "Oblique incidence, Fresnel equations and Brewster's angle",
+       "Polarization",
+       "Wave equation and Poynting vector",
+       "Momentum and radiation pressure of electromagnetic waves"
       ]
      }
     ]
@@ -7224,21 +7239,20 @@
     "name": "Optical Physics",
     "subjects": [
      {
-      "name": "Wave equation",
+      "name": "Optical Physics",
       "topics": [
-       "Plane and spherical waves, superposition of waves, standing waves, phase and group velocities",
-       "Interference: spatial and temporal coherence",
-       "Dielectric films",
-       "Newton’s ring",
-       "Multiple-beam interference",
+       "Plane and spherical waves, superposition and standing waves",
+       "Phase and group velocity",
+       "Coherence and two-beam interference",
+       "Thin films and Newton's rings",
        "Michelson interferometer",
-       "Fabry-Perot interferometer and etalon",
-       "Diffraction: Fresnel and Fraunhofer diffraction",
-       "Rectangular and circular aperture",
-       "Rayleigh criterion of resolution",
-       "Diffraction from double slit and many slits. dispersion by a grating",
-       "Polarization: Jones vectors and matrices for linear, circular and elliptical polarization, birefringence, ray-transfer matrix for mirrors and lenses",
-       "Lasers: Einstein coefficients, population inversion, two and three level laser systems"
+       "Multiple-beam interference and the Fabry–Perot etalon",
+       "Fresnel and Fraunhofer diffraction",
+       "Single slit, circular aperture and Rayleigh criterion",
+       "Double slit, multiple slits and diffraction gratings",
+       "Jones calculus and birefringence",
+       "Ray-transfer matrices",
+       "Einstein coefficients and laser action"
       ]
      }
     ]
@@ -7249,23 +7263,21 @@
      {
       "name": "Quantum Mechanics",
       "topics": [
-       "Basic ideas of quantum mechanics",
+       "Wave–particle duality and the wavefunction",
        "Uncertainty principle",
-       "Linear vectors and operators in Hilbert space",
-       "Time independent Schrodinger equation",
-       "One dimensional potentials: step potential",
-       "Finite rectangular well",
-       "Tunnelling from a potential barrier",
-       "Particle in 1",
-       "3-dimensional box",
-       "Particle in single and double delta function potentials",
-       "3 dimensional harmonic oscillator: concept of degeneracy",
-       "Central potentials",
-       "Hydrogen-like atoms",
-       "Orbital and spin angular momenta",
+       "Operators and the Hilbert-space formalism",
+       "Time-independent Schrödinger equation",
+       "Step potential and tunnelling",
+       "Finite square well",
+       "Particle in a box (one and three dimensions)",
+       "Delta-function potentials",
+       "Harmonic oscillator and degeneracy",
+       "Central potentials and the hydrogen atom",
+       "Orbital and spin angular momentum",
        "Addition of angular momenta",
-       "Variational method, time independent perturbation theory",
-       "Elementary scattering theory, Born approximation"
+       "Variational method",
+       "Time-independent perturbation theory",
+       "Scattering and the Born approximation"
       ]
      }
     ]
@@ -7276,15 +7288,16 @@
      {
       "name": "Atomic and Molecular Physics",
       "topics": [
-       "Spectra of one-and many-electron atoms",
-       "Spin-orbit interaction: L-S and j-j coupling schemes",
-       "Fine and hyperfine structures",
-       "Zeeman, Paschen-Back and Stark effects",
-       "Electric dipole transitions and selection rules",
+       "Spectra of one- and many-electron atoms",
+       "L–S and j–j coupling",
+       "Fine and hyperfine structure",
+       "Zeeman, Paschen–Back and Stark effects",
+       "Electric dipole selection rules",
        "Rotational and vibrational spectra of diatomic molecules",
-       "Electronic transitions in diatomic molecules, Franck-Condon principle",
-       "Raman effect and basics of Raman spectroscopy",
-       "NMR, ESR, X-ray and Mossbauer spectroscopies"
+       "Electronic spectra and the Franck–Condon principle",
+       "Raman spectroscopy",
+       "NMR and ESR spectroscopy",
+       "X-ray and Mössbauer spectroscopy"
       ]
      }
     ]
@@ -7295,21 +7308,22 @@
      {
       "name": "Solid State Physics",
       "topics": [
-       "Elements of crystallography",
-       "Diffraction methods for structure determination",
-       "Bonding in solids",
-       "Lattice vibrations and thermal properties of solids",
+       "Crystal lattices and Miller indices",
+       "X-ray diffraction and Bragg's law",
+       "Classification of materials and chemical bonding",
+       "Lattice vibrations and phonons",
+       "Heat capacity of solids: Einstein and Debye models",
        "Free electron theory",
-       "Band theory of solids: nearly free electron model",
-       "Metals, semiconductors and insulators",
-       "Conductivity, electron and hole statistics in intrinsic and extrinsic semiconductors, mobility and effective mass",
-       "Metal-semiconductor junctions",
-       "Ohmic and rectifying contacts",
-       "Dielectric properties of solids",
-       "Polarizability, ferroelectricity",
-       "Magnetic properties of solids",
-       "Dia, para, ferro, antiferro and ferri magnetism, ferromagnetic domains",
-       "Superconductivity: type-I and type II superconductors, Meissner effect, London equation, BCS theory, flux quantization"
+       "Nearly free electron model and band gaps",
+       "Energy bands in solids",
+       "Intrinsic and extrinsic semiconductors",
+       "Drift, diffusion, mobility and resistivity",
+       "Hall effect",
+       "Metal–semiconductor junctions",
+       "Dielectric properties and ferroelectricity",
+       "Diamagnetism and paramagnetism",
+       "Ferromagnetism, antiferromagnetism and ferrimagnetism",
+       "Superconductivity"
       ]
      }
     ]
@@ -7320,19 +7334,20 @@
      {
       "name": "Nuclear and Particle Physics",
       "topics": [
-       "Nuclear binding energy, electric and magnetic moments",
+       "Nuclear size, binding energy and moments",
        "Semi-empirical mass formula",
-       "Nuclear models",
-       "Liquid drop model, nuclear shell model",
-       "Nuclear force and two nucleon problem",
-       "Alpha decay, beta-decay, electromagnetic transitions in nuclei",
-       "Rutherford scattering, nuclear reactions, conservation laws",
+       "Nuclear shell model",
+       "Nuclear force and the deuteron",
+       "Alpha decay",
+       "Beta decay and gamma transitions",
+       "Rutherford scattering",
+       "Nuclear reactions and Q-value",
        "Fission and fusion",
-       "Particle accelerators and detectors",
-       "Elementary particles",
-       "Photons, baryons, mesons and leptons",
+       "Particle accelerators",
+       "Radiation detectors",
+       "Classification of elementary particles",
        "Quark model",
-       "Conservation laws, isospin symmetry, charge conjugation, parity and time-reversal invariance"
+       "Conservation laws and discrete symmetries"
       ]
      }
     ]
@@ -7343,11 +7358,19 @@
      {
       "name": "Electronics",
       "topics": [
-       "P-n diodes, bipolar junction transistors, field effect transistors",
-       "Negative and positive feedback circuits",
-       "Oscillators, operational amplifiers and their applications, active filters",
-       "Wave form generators: sine wave, square wave and triangular wave",
-       "Basics of digital logic circuits, combinational and sequential circuits, flip-flops, timers, counters, registers, A/D and D/A conversion"
+       "P-N junction",
+       "BJT",
+       "MOSFET and scaling",
+       "Feedback amplifiers and oscillators",
+       "Operational amplifiers",
+       "Active filters: Sallen–Key and Butterworth",
+       "Comparators and multivibrators",
+       "VCOs and timers",
+       "Waveform generators",
+       "Boolean algebra",
+       "Combinational circuits",
+       "Sequential circuits",
+       "A/D and D/A converters"
       ]
      }
     ]
