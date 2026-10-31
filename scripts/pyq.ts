@@ -4,8 +4,9 @@
  *
  * Each JSON names its branch, year, shift and source PDF (relative to PYQ_DIR, default ../gatepyq) and lists
  * the questions. A figure is [page, x0, y0, x1, y1] in PDF points; scripts/pyq-crop.py renders it with
- * PYQ_PYTHON (default "python", needs PyMuPDF). Answers aren't in the PDFs, so questions arrive without
- * them and the paper stays a draft (it can't be published until every answer is filled in).
+ * PYQ_PYTHON (default "python", needs PyMuPDF). Where the PDF carries the official key, a question has an
+ * `answer`: "B" or "A,C" for MCQ/MSQ, [min, max] for NAT. Without it the question arrives unanswered and the
+ * paper stays a draft (it can't be published until every answer is filled in).
  * Re-running replaces the paper's questions; a published paper or one with attempts is left alone.
  */
 import { spawnSync } from "node:child_process";
@@ -23,6 +24,7 @@ interface PyqQuestion {
   fig?: Fig;
   options?: string[];
   optionFigs?: (Fig | null)[];
+  answer?: string | [min: number, max: number];
 }
 interface PyqPaper {
   branch: string;
@@ -51,9 +53,18 @@ function check(p: PyqPaper) {
     const opts = q.options ?? [];
     if (q.type === "NAT") {
       if (opts.length || q.optionFigs) throw new Error(`${at}: NAT has no options`);
+      if (q.answer !== undefined && !(Array.isArray(q.answer) && q.answer.length === 2 && q.answer[0] <= q.answer[1])) {
+        throw new Error(`${at}: NAT answer must be [min, max]`);
+      }
     } else {
       if (opts.length !== 4) throw new Error(`${at}: needs 4 options`);
       if (opts.some((o, i) => !o.trim() && !q.optionFigs?.[i])) throw new Error(`${at}: an option has no text or figure`);
+      if (q.answer !== undefined) {
+        const keys = typeof q.answer === "string" ? q.answer.split(",") : [];
+        if (!keys.length || keys.some((k) => !"ABCD".includes(k) || k.length !== 1) || (q.type === "MCQ" && keys.length !== 1)) {
+          throw new Error(`${at}: bad answer ${JSON.stringify(q.answer)}`);
+        }
+      }
     }
   }
 }
@@ -159,7 +170,9 @@ async function main() {
             imageUrl: q.fig ? urls.get(`q${q.n}`)! : null,
             options: JSON.stringify((q.options ?? []).map((o) => o.trim())),
             optionImages: optionImages && JSON.stringify(optionImages),
-            correctOptions: "[]",
+            correctOptions: JSON.stringify(typeof q.answer === "string" ? q.answer.split(",") : []),
+            natMin: Array.isArray(q.answer) ? q.answer[0] : null,
+            natMax: Array.isArray(q.answer) ? q.answer[1] : null,
           },
         ]);
       }
@@ -174,7 +187,8 @@ async function main() {
       old.flatMap((q) => [q.imageUrl, ...(q.optionImages ?? [])]).filter((u): u is string => !!u),
       new Set(urls.values()),
     );
-    console.log(`✓ ${label}: ${p.questions.length} questions, ${urls.size} figures (no answers yet)`);
+    const answered = p.questions.filter((q) => q.answer !== undefined).length;
+    console.log(`✓ ${label}: ${p.questions.length} questions, ${urls.size} figures, ${answered} answers`);
   }
   await pool.end();
 }
