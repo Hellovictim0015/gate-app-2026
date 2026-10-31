@@ -145,7 +145,7 @@ The paper with all its questions, **without answers**.
   "questions": [
     { "id": "cm…", "number": 1, "section": "GA", "type": "MCQ", "marks": 1, "negativeMarks": 0.3333,
       "text": "Select the word that is closest in meaning to “candid”.", "imageUrl": null,
-      "options": [ { "key": "A", "text": "Frank" }, { "key": "B", "text": "Secretive" } ],
+      "options": [ { "key": "A", "text": "Frank", "imageUrl": null }, { "key": "B", "text": "Secretive", "imageUrl": null } ],
       "isBookmarked": false }
   ]
 }
@@ -154,6 +154,7 @@ The paper with all its questions, **without answers**.
 - `section`: `GA` (General Aptitude, Q1–10) or `CORE` (the branch subject, Q11–65).
 - `type`: `MCQ` (one correct option), `MSQ` (one or more), `NAT` (numeric answer, `options` is empty).
 - `imageUrl` may be a relative path such as `/uploads/abc.png`; prefix it with the server origin.
+- Each option has `key`, `text` and `imageUrl`. An option can be a figure (e.g. four graphs to choose from): then `imageUrl` is set and `text` may be empty, so show the image whenever it is present. Practice MCQ options always have `imageUrl: null`.
 
 The app has two ways to use a paper:
 
@@ -345,7 +346,7 @@ Each user has one running practice record per topic. Answering a question again 
   "items": [
     { "id": "cm…", "order": 7, "position": 7, "difficulty": "MEDIUM",
       "text": "A shirt's price is first increased by 10% and then decreased by 10%…", "imageUrl": null,
-      "options": [ { "key": "A", "text": "No change" }, { "key": "B", "text": "1% decrease" } ],
+      "options": [ { "key": "A", "text": "No change", "imageUrl": null }, { "key": "B", "text": "1% decrease", "imageUrl": null } ],
       "isBookmarked": false,
       "answer": null }
   ]

@@ -50,13 +50,20 @@ function optNum(v: unknown): number | undefined | null {
   return Number.isFinite(n) ? n : NaN;
 }
 
-/** options: ["a","b"] or option_a … option_f columns. */
+/** option_images: ["url", null] or option_a_image … option_f_image columns (PYQ options that are figures). */
+function readOptionImages(d: RawRow): (string | null)[] {
+  if (Array.isArray(d.option_images)) return d.option_images.map((v) => text(v) || null);
+  return OPTION_KEYS.map((k) => text(d[`option_${k.toLowerCase()}_image`]) || null);
+}
+
+/** options: ["a","b"] or option_a … option_f columns. An option with only a figure counts, with empty text. */
 function readOptions(d: RawRow): string[] {
   if (Array.isArray(d.options)) return d.options.map(text);
+  const images = readOptionImages(d);
   const out: string[] = [];
-  for (const k of OPTION_KEYS) {
+  for (const [i, k] of OPTION_KEYS.entries()) {
     const v = text(d[`option_${k.toLowerCase()}`]);
-    if (v) out.push(v);
+    if (v || images[i]) out.push(v);
     else break; // options must be contiguous from A
   }
   return out;
@@ -76,6 +83,7 @@ const COLUMN_FOR: Record<string, string> = {
   correctOption: "correct",
   correctOptions: "correct",
   imageUrl: "image_url",
+  optionImages: "option_images",
   natMin: "nat_min",
   natMax: "nat_max",
   negativeMarks: "negative_marks",
@@ -118,6 +126,7 @@ export function validateQuestions(rows: { row: number; data: RawRow }[], totalQu
       text: text(d.text),
       imageUrl: optText(d.image_url),
       options: readOptions(d),
+      optionImages: readOptionImages(d).slice(0, readOptions(d).length),
       correctOptions: readKeys(d.correct),
       natMin: optNum(d.nat_min) ?? natAnswer ?? null,
       natMax: optNum(d.nat_max) ?? natAnswer ?? null,

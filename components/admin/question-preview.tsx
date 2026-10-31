@@ -24,6 +24,7 @@ export function QuestionCard({
   text,
   imageUrl,
   options,
+  optionImages,
   correct,
   nat,
   explanation,
@@ -33,6 +34,8 @@ export function QuestionCard({
   text: string;
   imageUrl?: string | null;
   options: string[];
+  /** Figure per option (aligned with `options`); PYQ options can be diagrams. */
+  optionImages?: (string | null)[];
   correct: string[];
   nat?: { min: number | null | undefined; max: number | null | undefined } | null;
   explanation?: string | null;
@@ -70,16 +73,23 @@ export function QuestionCard({
           {options.map((o, i) => {
             const key = OPTION_KEYS[i];
             const isCorrect = reveal && correct.includes(key);
+            const figure = optionImages?.[i];
             return (
               <div
                 key={i}
                 className={cx(
-                  "flex min-h-[52px] items-center gap-3 rounded-xl px-3.5 py-3",
+                  "flex min-h-[52px] items-start gap-3 rounded-xl px-3.5 py-3",
                   isCorrect ? "border-2 border-ok bg-ok-bg" : "border border-line bg-surface",
                 )}
               >
                 <span className={cx("font-mono text-[13px] font-bold", isCorrect ? "text-ok-ink" : "text-muted")}>({key})</span>
-                <span className="text-sm text-ink">{o || <span className="text-muted">Option {key}</span>}</span>
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  {(o || !figure) && <span className="text-sm text-ink">{o || <span className="text-muted">Option {key}</span>}</span>}
+                  {figure && (
+                    // eslint-disable-next-line @next/next/no-img-element -- preview of arbitrary uploaded URL
+                    <img src={figure} alt={`Option ${key}`} className="max-h-40 w-full rounded-lg border border-line bg-surface object-contain" />
+                  )}
+                </div>
               </div>
             );
           })}

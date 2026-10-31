@@ -7,6 +7,7 @@ import type { PracticeMcqInput, QuestionInput } from "@/lib/validation/content";
 export const questionColumns = (q: QuestionInput) => ({
   ...q,
   options: json(q.options),
+  optionImages: q.optionImages ? json(q.optionImages) : null,
   correctOptions: json(q.correctOptions),
 });
 

@@ -18,7 +18,9 @@ export const questionInput = z
     negativeMarks: z.number().min(0).max(2).optional(),
     text: trimmed.min(1, "Question text is required"),
     imageUrl: optionalText,
-    options: z.array(trimmed.min(1, "Option text cannot be empty")).max(OPTION_KEYS.length).default([]),
+    // An option may be text, a figure, or both; optionImages[i] belongs to options[i].
+    options: z.array(trimmed).max(OPTION_KEYS.length).default([]),
+    optionImages: z.array(optionalText).max(OPTION_KEYS.length).nullish(),
     correctOptions: z.array(optionKey).default([]),
     natMin: optionalNumber,
     natMax: optionalNumber,
@@ -34,6 +36,11 @@ export const questionInput = z
       return;
     }
     if (q.options.length < 2) issue("options", "Give at least 2 options");
+    const images = q.optionImages ?? [];
+    if (images.length > q.options.length) issue("optionImages", "There are more option figures than options");
+    q.options.forEach((o, i) => {
+      if (!o && !images[i]) ctx.addIssue({ code: "custom", path: ["options", i], message: "Option needs text or a figure" });
+    });
     if (q.type === "MCQ" && q.correctOptions.length !== 1) issue("correctOptions", "MCQ has exactly 1 correct option");
     if (q.type === "MSQ" && q.correctOptions.length < 1) issue("correctOptions", "MSQ needs at least 1 correct option");
     const valid = OPTION_KEYS.slice(0, q.options.length) as readonly string[];
@@ -43,6 +50,9 @@ export const questionInput = z
     ...q,
     // GATE: MCQ loses 1/3 of its marks when wrong; MSQ and NAT have no negative marking.
     negativeMarks: q.type === "MCQ" ? (q.negativeMarks ?? q.marks / 3) : 0,
+    // One entry per option, or null when no option has a figure.
+    optionImages:
+      q.type !== "NAT" && q.optionImages?.some(Boolean) ? q.options.map((_, i) => q.optionImages?.[i] ?? null) : null,
     correctOptions: q.type === "NAT" ? [] : [...new Set(q.correctOptions)].sort(),
     natMin: q.type === "NAT" ? (q.natMin ?? null) : null,
     natMax: q.type === "NAT" ? (q.natMax ?? null) : null,

@@ -123,6 +123,7 @@ async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["para
                     {q.text}
                   </Link>
                   {q.imageUrl && <span className="text-xs text-muted">· has image</span>}
+                  {q.optionImages?.some(Boolean) && <span className="ml-1 text-xs text-muted">· figure options</span>}
                   {!q.solution && <span className="ml-1 text-xs font-semibold text-warn-ink">· no solution</span>}
                 </td>
                 <td className="whitespace-nowrap">

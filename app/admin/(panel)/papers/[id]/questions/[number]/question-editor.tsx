@@ -6,7 +6,7 @@ import type { ActionState } from "@/lib/admin/action-state";
 import { saveQuestion } from "@/lib/admin/actions/questions";
 import { OPTION_KEYS } from "@/lib/scoring";
 import { FormMessage } from "@/components/admin/forms";
-import { ImageUpload } from "@/components/admin/image-upload";
+import { ImageUpload, InlineImageUpload } from "@/components/admin/image-upload";
 import { PhoneFrame, QuestionCard } from "@/components/admin/question-preview";
 import { Card, Field, btn, cx, inputCls, textareaCls } from "@/components/admin/ui";
 
@@ -22,6 +22,7 @@ type Initial = {
   text: string;
   imageUrl: string | null;
   options: string[];
+  optionImages: (string | null)[] | null;
   correctOptions: string[];
   natMin: number | null;
   natMax: number | null;
@@ -65,6 +66,10 @@ export function QuestionEditor({
   const [text, setText] = useState(initial?.text ?? "");
   const [imageUrl, setImageUrl] = useState<string | null>(initial?.imageUrl ?? null);
   const [options, setOptions] = useState<string[]>(initial?.options.length ? initial.options : ["", "", "", ""]);
+  // Kept the same length as `options`; null where an option has no figure.
+  const [optionImages, setOptionImages] = useState<(string | null)[]>(() =>
+    (initial?.options.length ? initial.options : ["", "", "", ""]).map((_, i) => initial?.optionImages?.[i] ?? null),
+  );
   const [correct, setCorrect] = useState<string[]>(initial?.correctOptions ?? []);
   const [natMin, setNatMin] = useState(initial?.natMin?.toString() ?? "");
   const [natMax, setNatMax] = useState(initial?.natMax?.toString() ?? "");
@@ -96,6 +101,7 @@ export function QuestionEditor({
       text,
       imageUrl,
       options: type === "NAT" ? [] : options,
+      optionImages: type === "NAT" ? null : optionImages,
       correctOptions: type === "NAT" ? [] : correct,
       natMin: type === "NAT" ? toNum(natMin) : null,
       // An empty "to" means an exact answer.
@@ -161,7 +167,7 @@ export function QuestionEditor({
         ) : (
           <div className="mt-4">
             <p className="mb-1.5 text-xs font-bold text-ink-2">
-              Options · tick the correct {type === "MCQ" ? "one" : "ones"}
+              Options · tick the correct {type === "MCQ" ? "one" : "ones"} · add a figure where the option is a diagram
             </p>
             <div className="flex flex-col gap-2">
               {options.map((o, i) => {
@@ -184,8 +190,13 @@ export function QuestionEditor({
                     <input
                       value={o}
                       onChange={(e) => setOptions(options.map((x, j) => (j === i ? e.target.value : x)))}
-                      className={inputCls}
-                      placeholder={`Option ${key}`}
+                      className={cx(inputCls, err[`options.${i}`] && "border-bad")}
+                      placeholder={optionImages[i] ? `Option ${key} (optional with a figure)` : `Option ${key}`}
+                    />
+                    <InlineImageUpload
+                      value={optionImages[i] ?? null}
+                      onChange={(url) => setOptionImages(optionImages.map((x, j) => (j === i ? url : x)))}
+                      label={`figure for option ${key}`}
                     />
                     {options.length > 2 && (
                       <button
@@ -193,6 +204,7 @@ export function QuestionEditor({
                         aria-label={`Remove option ${key}`}
                         onClick={() => {
                           setOptions(options.filter((_, j) => j !== i));
+                          setOptionImages(optionImages.filter((_, j) => j !== i));
                           // Keys shift after removal, so clear the answer rather than guess.
                           setCorrect([]);
                         }}
@@ -206,11 +218,22 @@ export function QuestionEditor({
               })}
             </div>
             {options.length < OPTION_KEYS.length && (
-              <button type="button" onClick={() => setOptions([...options, ""])} className={cx(btn.soft, btn.small, "mt-2")}>
+              <button
+                type="button"
+                onClick={() => {
+                  setOptions([...options, ""]);
+                  setOptionImages([...optionImages, null]);
+                }}
+                className={cx(btn.soft, btn.small, "mt-2")}
+              >
                 + Add option
               </button>
             )}
-            {(err.options || err.correctOptions) && <p className="mt-1.5 text-xs font-semibold text-bad-ink">{err.options ?? err.correctOptions}</p>}
+            {(() => {
+              const optionError =
+                err.options ?? err.optionImages ?? options.map((_, i) => err[`options.${i}`]).find(Boolean) ?? err.correctOptions;
+              return optionError && <p className="mt-1.5 text-xs font-semibold text-bad-ink">{optionError}</p>;
+            })()}
           </div>
         )}
 
@@ -251,6 +274,7 @@ export function QuestionEditor({
             text={text}
             imageUrl={imageUrl}
             options={type === "NAT" ? [] : options}
+            optionImages={type === "NAT" ? [] : optionImages}
             correct={correct}
             nat={type === "NAT" ? { min: toNum(natMin), max: toNum(natMax) } : null}
             explanation={solution}

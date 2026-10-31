@@ -85,6 +85,7 @@ async function Question({ params }: { params: PageProps<"/admin/papers/[id]/ques
                 text: question.text,
                 imageUrl: question.imageUrl,
                 options: question.options,
+                optionImages: question.optionImages,
                 correctOptions: question.correctOptions,
                 natMin: question.natMin,
                 natMax: question.natMax,

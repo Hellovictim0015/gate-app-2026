@@ -2,7 +2,8 @@ import "server-only";
 import type { PracticeMcq, Question, User } from "@/lib/db-types";
 import { optionKey } from "@/lib/scoring";
 
-export const options = (texts: string[]) => texts.map((text, i) => ({ key: optionKey(i), text }));
+export const options = (texts: string[], images?: (string | null)[] | null) =>
+  texts.map((text, i) => ({ key: optionKey(i), text, imageUrl: images?.[i] ?? null }));
 
 /** User row joined with its selected branch (see USER_WITH_BRANCH in lib/auth/app-auth.ts). */
 export type UserWithBranch = User & { branchCode: string | null; branchName: string | null };
@@ -28,7 +29,7 @@ export function publicQuestion(q: Question) {
     negativeMarks: q.negativeMarks,
     text: q.text,
     imageUrl: q.imageUrl,
-    options: options(q.options),
+    options: options(q.options, q.optionImages),
   };
 }
 

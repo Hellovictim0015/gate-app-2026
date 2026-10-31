@@ -277,6 +277,7 @@ function ColumnHelp({ kind }: { kind: Kind }) {
           ["negative_marks", "Optional. MCQ default is marks ÷ 3; MSQ/NAT always 0."],
           ["text", "Question text"],
           ["option_a … option_f", "MCQ/MSQ options, from A with no gaps. Leave empty for NAT."],
+          ["option_a_image … option_f_image", "Optional figure URL for an option drawn as a diagram; its text may then be empty. JSON: option_images array."],
           ["correct", "A, or A;C for MSQ. Empty for NAT."],
           ["nat_min, nat_max", "NAT answer range (or one nat_answer column for an exact value)"],
           ["solution, image_url", "Optional"],

@@ -68,6 +68,8 @@ export interface Question {
   text: string;
   imageUrl: string | null;
   options: string[];
+  /** Figure URL per option (aligned with `options`), or null when no option has a figure. */
+  optionImages: (string | null)[] | null;
   correctOptions: string[];
   natMin: number | null;
   natMax: number | null;

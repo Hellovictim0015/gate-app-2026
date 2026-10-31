@@ -3,8 +3,10 @@
 import { useRef, useState } from "react";
 import { btn, cx, inputCls } from "./ui";
 
-/** Uploads to /api/admin/upload and reports the stored URL. A URL can also be pasted. */
-export function ImageUpload({ value, onChange, label = "Image" }: { value: string | null; onChange: (url: string | null) => void; label?: string }) {
+const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
+
+/** Upload state shared by both widgets: posts to /api/admin/upload and reports the stored URL. */
+function useUpload(onChange: (url: string | null) => void) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -27,6 +29,50 @@ export function ImageUpload({ value, onChange, label = "Image" }: { value: strin
     }
   }
 
+  return { input, busy, error, upload };
+}
+
+/** One-line figure control for an option row: thumbnail, choose/replace and remove; accepts a dropped file. */
+export function InlineImageUpload({ value, onChange, label }: { value: string | null; onChange: (url: string | null) => void; label: string }) {
+  const { input, busy, error, upload } = useUpload(onChange);
+  return (
+    <div
+      className="flex shrink-0 items-center gap-1.5"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault();
+        const f = e.dataTransfer.files[0];
+        if (f) upload(f);
+      }}
+    >
+      {value && (
+        // eslint-disable-next-line @next/next/no-img-element -- arbitrary uploaded URL
+        <img src={value} alt="" className="size-10 rounded-lg border border-line bg-bg object-contain" />
+      )}
+      <input ref={input} type="file" accept={ACCEPT} className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+      <button
+        type="button"
+        onClick={() => input.current?.click()}
+        disabled={busy}
+        title={error ?? undefined}
+        aria-label={value ? `Replace ${label}` : `Add ${label}`}
+        className={cx(btn.soft, btn.small, error && "text-bad-ink")}
+      >
+        {busy ? "…" : value ? "Replace" : error ? "Retry" : "+ Figure"}
+      </button>
+      {value && (
+        <button type="button" onClick={() => onChange(null)} aria-label={`Remove ${label}`} className={cx(btn.danger, btn.small)}>
+          ×
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Uploads to /api/admin/upload and reports the stored URL. A URL can also be pasted. */
+export function ImageUpload({ value, onChange, label = "Image" }: { value: string | null; onChange: (url: string | null) => void; label?: string }) {
+  const { input, busy, error, upload } = useUpload(onChange);
+
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-xs font-bold text-ink-2">{label}</span>
@@ -48,7 +94,7 @@ export function ImageUpload({ value, onChange, label = "Image" }: { value: strin
         <input
           ref={input}
           type="file"
-          accept="image/png,image/jpeg,image/webp,image/gif"
+          accept={ACCEPT}
           className="sr-only"
           onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])}
         />

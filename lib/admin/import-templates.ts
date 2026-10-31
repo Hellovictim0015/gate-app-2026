@@ -16,6 +16,10 @@ export const QUESTION_COLUMNS = [
   "nat_max",
   "solution",
   "image_url",
+  "option_a_image",
+  "option_b_image",
+  "option_c_image",
+  "option_d_image",
   "topic",
 ] as const;
 
@@ -38,20 +42,20 @@ export const QUESTION_SAMPLES: Record<(typeof QUESTION_COLUMNS)[number], string 
     number: 1, section: "GA", type: "MCQ", marks: 1, negative_marks: "",
     text: "Select the word that is closest in meaning to “candid”.",
     option_a: "Frank", option_b: "Secretive", option_c: "Cautious", option_d: "Bitter",
-    correct: "A", nat_min: "", nat_max: "", solution: "Candid means open and honest.", image_url: "",
+    correct: "A", nat_min: "", nat_max: "", solution: "Candid means open and honest.", image_url: "", option_a_image: "", option_b_image: "", option_c_image: "", option_d_image: "",
     topic: "Vocabulary: words, idioms, phrases",
   },
   {
     number: 12, section: "CORE", type: "MSQ", marks: 1, negative_marks: "",
     text: "Which of the following are intensive properties?",
     option_a: "Temperature", option_b: "Volume", option_c: "Pressure", option_d: "Internal energy",
-    correct: "A;C", nat_min: "", nat_max: "", solution: "They do not depend on the amount of matter.", image_url: "", topic: "",
+    correct: "A;C", nat_min: "", nat_max: "", solution: "They do not depend on the amount of matter.", image_url: "", option_a_image: "", option_b_image: "", option_c_image: "", option_d_image: "", topic: "",
   },
   {
     number: 36, section: "CORE", type: "NAT", marks: 2, negative_marks: "",
     text: "A cantilever of length 2 m carries 5 kN at its free end. The maximum bending moment (kN·m) is ______.",
     option_a: "", option_b: "", option_c: "", option_d: "",
-    correct: "", nat_min: 9.9, nat_max: 10.1, solution: "5 × 2 = 10 kN·m at the fixed end.", image_url: "", topic: "",
+    correct: "", nat_min: 9.9, nat_max: 10.1, solution: "5 × 2 = 10 kN·m at the fixed end.", image_url: "", option_a_image: "", option_b_image: "", option_c_image: "", option_d_image: "", topic: "",
   },
 ];
 
