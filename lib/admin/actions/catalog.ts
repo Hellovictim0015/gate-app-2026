@@ -125,7 +125,14 @@ export async function updatePaper(_: ActionState, fd: FormData): Promise<ActionS
 export async function togglePaperPublish(fd: FormData) {
   await requireAdmin();
   const id = String(fd.get("id"));
-  await db.exec("UPDATE papers SET isPublished = NOT isPublished WHERE id = ?", [id]);
+  // Papers imported from PDFs arrive without an answer key; never publish one while any answer is missing.
+  await db.exec(
+    `UPDATE papers SET isPublished = NOT isPublished
+      WHERE id = ? AND (isPublished = 1 OR NOT EXISTS (
+        SELECT 1 FROM questions q WHERE q.paperId = papers.id
+           AND IF(q.type = 'NAT', q.natMin IS NULL, JSON_LENGTH(q.correctOptions) = 0)))`,
+    [id],
+  );
   refresh();
 }
 

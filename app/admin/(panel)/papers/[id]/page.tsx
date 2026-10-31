@@ -42,6 +42,9 @@ async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["para
 
   const byNumber = new Map(questions.map((q) => [q.number, q]));
   const marks = questions.reduce((s, q) => s + q.marks, 0);
+  // PDF imports have no answer key yet; such a paper can't be published until every answer is filled in.
+  const hasAnswer = (q: Question) => (q.type === "NAT" ? q.natMin !== null : q.correctOptions.length > 0);
+  const unanswered = questions.filter((q) => !hasAnswer(q)).length;
   const label = paperLabel(paper.branchCode, paper.year, paper.shift);
 
   return (
@@ -53,14 +56,19 @@ async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["para
         description={
           <>
             {questions.length}/{paper.totalQuestions} questions · {marks}/{paper.totalMarks} marks · {paper.attemptCount} attempts
+            {unanswered > 0 && <span className="font-semibold text-warn-ink"> · {unanswered} without answer</span>}
           </>
         }
         actions={
           <>
             <PublishedBadge published={paper.isPublished} />
-            <ActionButton action={togglePaperPublish} fields={{ id: paper.id }} variant={paper.isPublished ? "secondary" : "primary"} small={false}>
-              {paper.isPublished ? "Unpublish" : "Publish"}
-            </ActionButton>
+            {!paper.isPublished && unanswered > 0 ? (
+              <Badge tone="warn">Add {unanswered} answers to publish</Badge>
+            ) : (
+              <ActionButton action={togglePaperPublish} fields={{ id: paper.id }} variant={paper.isPublished ? "secondary" : "primary"} small={false}>
+                {paper.isPublished ? "Unpublish" : "Publish"}
+              </ActionButton>
+            )}
             <LinkButton href={`/admin/import?paper=${paper.id}`}>Import CSV/JSON</LinkButton>
           </>
         }
@@ -124,6 +132,7 @@ async function Paper({ params }: { params: PageProps<"/admin/papers/[id]">["para
                   </Link>
                   {q.imageUrl && <span className="text-xs text-muted">· has image</span>}
                   {q.optionImages?.some(Boolean) && <span className="ml-1 text-xs text-muted">· figure options</span>}
+                  {!hasAnswer(q) && <span className="ml-1 text-xs font-semibold text-bad-ink">· no answer</span>}
                   {!q.solution && <span className="ml-1 text-xs font-semibold text-warn-ink">· no solution</span>}
                 </td>
                 <td className="whitespace-nowrap">
