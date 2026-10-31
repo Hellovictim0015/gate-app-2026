@@ -15,20 +15,23 @@ import pymupdf
 ZOOM = 2  # 144 dpi: sharp on phones, still only a few KB per figure
 
 
-# The "GATE" watermark is a light-grey fill inside an artifact block (BDC … EMC), together with the
-# header logo. Dropping such blocks before rendering keeps every figure line intact; the header and
-# footer are never inside a crop anyway.
-WATERMARK = re.compile(rb"/Artifact\s*<<[^>]*>>\s*BDC((?:(?!BDC|EMC).)*?)EMC", re.S)
+# The watermark lives in the page's artifact blocks (BDC … EMC) next to the header logo: a light-grey
+# "GATE 2024" fill, or an image (GATE 2025). Dropping grey-filled blocks and every image an artifact
+# draws keeps the figures intact; the header and footer are never inside a crop anyway.
+ARTIFACT = re.compile(rb"/Artifact\s*<<[^>]*>>\s*BDC((?:(?!BDC|EMC).)*?)EMC", re.S)
 
 
-def is_watermark(body):
-    return re.search(rb"(^|\s)0\.7[0-9]* g\s", body)
+def clean_artifact(m):
+    body = m.group(1)
+    if re.search(rb"(^|\s)0\.7[0-9]* g\s", body):
+        return b""
+    return m.group(0).replace(m.group(1), re.sub(rb"/[^\s/]+\s+Do\b", b"", body))
 
 
 def strip_watermark(doc, page):
     for xref in page.get_contents():
         stream = doc.xref_stream(xref)
-        cleaned = WATERMARK.sub(lambda m: b"" if is_watermark(m.group(1)) else m.group(0), stream)
+        cleaned = ARTIFACT.sub(clean_artifact, stream)
         if cleaned != stream:
             doc.update_stream(xref, cleaned)
 
