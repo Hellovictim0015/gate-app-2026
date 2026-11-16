@@ -11,7 +11,7 @@ const optionalNumber = z.number().finite().nullable().optional();
 
 export const questionInput = z
   .object({
-    number: z.number().int().min(1).max(65),
+    number: z.number().int().min(1).max(200),
     section: z.enum(["GA", "CORE"]),
     type: z.enum(["MCQ", "MSQ", "NAT"]),
     marks: z.union([z.literal(1), z.literal(2)]),

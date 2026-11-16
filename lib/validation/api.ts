@@ -29,8 +29,8 @@ export const checkAnswerBody = answer;
 export const submitPaperBody = z.object({
   timeTakenSec: z.number().int().min(0).max(24 * 3600),
   answers: z
-    .array(answer.extend({ questionNumber: z.number().int().min(1).max(65), timeTakenSec: z.number().int().min(0).optional() }))
-    .max(65),
+    .array(answer.extend({ questionNumber: z.number().int().min(1).max(200), timeTakenSec: z.number().int().min(0).optional() }))
+    .max(200),
 });
 
 export const practiceQuery = z.object({

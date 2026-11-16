@@ -21,16 +21,22 @@ interface PyqQuestion {
   n: number;
   type: "MCQ" | "MSQ" | "NAT";
   text: string;
-  fig?: Fig;
+  /** One rectangle, or several that are stacked (a question that runs over a page break). */
+  fig?: Fig | Fig[];
   options?: string[];
-  optionFigs?: (Fig | null)[];
+  optionFigs?: (Fig | Fig[] | null)[];
   answer?: string | [min: number, max: number];
+  /** Set for papers whose layout differs from the usual 65 (e.g. GE has 84). */
+  marks?: number;
+  section?: "GA" | "CORE";
 }
 interface PyqPaper {
   branch: string;
   year: number;
   shift: "FULL" | "MORNING" | "AFTERNOON";
   pdf: string;
+  /** Defaults to 65. GE papers carry 84 questions (Q47–65 and Q66–84 are alternative sections). */
+  totalQuestions?: number;
   questions: PyqQuestion[];
 }
 
@@ -47,7 +53,7 @@ function check(p: PyqPaper) {
   const seen = new Set<number>();
   for (const q of p.questions) {
     const at = `${p.branch} ${p.year} Q${q.n}`;
-    if (!Number.isInteger(q.n) || q.n < 1 || q.n > 65 || seen.has(q.n)) throw new Error(`${at}: bad or repeated number`);
+    if (!Number.isInteger(q.n) || q.n < 1 || q.n > (p.totalQuestions ?? 65) || seen.has(q.n)) throw new Error(`${at}: bad or repeated number`);
     seen.add(q.n);
     if (!q.text?.trim()) throw new Error(`${at}: no text`);
     const opts = q.options ?? [];
@@ -71,7 +77,7 @@ function check(p: PyqPaper) {
 
 /** Crops every figure; returns name → public URL. Names are stable per paper, so a re-import overwrites in place. */
 function cropFigures(p: PyqPaper) {
-  const specs: Record<string, Fig> = {};
+  const specs: Record<string, Fig | Fig[]> = {};
   for (const q of p.questions) {
     if (q.fig) specs[`q${q.n}`] = q.fig;
     q.optionFigs?.forEach((f, i) => f && (specs[`q${q.n}${"abcd"[i]}`] = f));
@@ -133,6 +139,7 @@ async function main() {
       paper = { id: newId(), shift: p.shift, isPublished: 0 };
       await pool.query("INSERT INTO papers SET ?", [{ id: paper.id, branchId: branch.id, year: p.year, shift: p.shift }]);
     }
+    if (p.totalQuestions) await pool.query("UPDATE papers SET totalQuestions = ? WHERE id = ?", [p.totalQuestions, paper.id]);
     if (paper.isPublished) {
       console.log(`- ${label}: published, skipped`);
       continue;
@@ -162,10 +169,10 @@ async function main() {
             id: newId(),
             paperId: paper.id,
             number: q.n,
-            section: section(q.n),
+            section: q.section ?? section(q.n),
             type: q.type,
-            marks: marks(q.n),
-            negativeMarks: q.type === "MCQ" ? marks(q.n) / 3 : 0,
+            marks: q.marks ?? marks(q.n),
+            negativeMarks: q.type === "MCQ" ? (q.marks ?? marks(q.n)) / 3 : 0,
             text: q.text.trim(),
             imageUrl: q.fig ? urls.get(`q${q.n}`)! : null,
             options: JSON.stringify((q.options ?? []).map((o) => o.trim())),

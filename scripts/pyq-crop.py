@@ -2,7 +2,8 @@
 
   python -I scripts/pyq-crop.py <pdf> <outdir>   (crop specs as JSON on stdin)
 
-stdin is a JSON object {name: [page, x0, y0, x1, y1]} in PDF points (1-based page). Each crop is
+stdin is a JSON object {name: [page, x0, y0, x1, y1]} in PDF points (1-based page); a name may instead map
+to a list of such rectangles, which are stacked top to bottom (a question that runs over a page break). Each crop is
 written to <outdir>/<name>.png. Called by scripts/pyq.ts; needs PyMuPDF (pip install pymupdf).
 """
 import json
@@ -41,11 +42,26 @@ def main():
     specs = json.load(sys.stdin)
     os.makedirs(outdir, exist_ok=True)
     doc = pymupdf.open(pdf)
-    for page in {spec[0] for spec in specs.values()}:
+    rects = {name: (spec if isinstance(spec[0], list) else [spec]) for name, spec in specs.items()}
+    for page in {r[0] for rs in rects.values() for r in rs}:
         strip_watermark(doc, doc[page - 1])
-    for name, (page, x0, y0, x1, y1) in specs.items():
-        pix = doc[page - 1].get_pixmap(matrix=pymupdf.Matrix(ZOOM, ZOOM), clip=pymupdf.Rect(x0, y0, x1, y1), alpha=False)
-        pix.save(os.path.join(outdir, f"{name}.png"))
+    for name, rs in rects.items():
+        pixes = [
+            doc[page - 1].get_pixmap(matrix=pymupdf.Matrix(ZOOM, ZOOM), clip=pymupdf.Rect(x0, y0, x1, y1), alpha=False)
+            for page, x0, y0, x1, y1 in rs
+        ]
+        if len(pixes) == 1:
+            pixes[0].save(os.path.join(outdir, f"{name}.png"))
+            continue
+        from PIL import Image
+
+        imgs = [Image.frombytes("RGB", (p.width, p.height), p.samples) for p in pixes]
+        out = Image.new("RGB", (max(i.width for i in imgs), sum(i.height for i in imgs)), "white")
+        y = 0
+        for i in imgs:
+            out.paste(i, (0, y))
+            y += i.height
+        out.save(os.path.join(outdir, f"{name}.png"))
     print(len(specs))
 
 
