@@ -45,6 +45,12 @@ export async function requireUser(req: Request) {
   return user;
 }
 
+/** Like requireUser, but a request with no token is a guest (null). A bad token is still a 401. */
+export async function optionalUser(req: Request) {
+  if (!req.headers.get("authorization")) return null;
+  return requireUser(req);
+}
+
 /** User row plus its selected branch's code and name. */
 export function findUser(id: string) {
   return db.one<UserWithBranch>(

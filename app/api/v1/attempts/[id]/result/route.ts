@@ -42,13 +42,25 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/attempts/[id]/r
       ? { id: attempt.paperId, branchCode: attempt.branchCode, year: attempt.paperYear, shift: attempt.paperShift }
       : null,
     topic: attempt.topicId ? { id: attempt.topicId, name: attempt.topicName } : null,
+    title: attempt.title,
+    mockTestId: attempt.mockTestId,
   };
   const answers = await db.query<AttemptAnswer>("SELECT * FROM attempt_answers WHERE attemptId = ?", [attempt.id]);
 
-  if (attempt.kind === "PAPER") {
-    const questions = await db.query<Question>("SELECT * FROM questions WHERE paperId = ? ORDER BY number", [
-      attempt.paperId,
-    ]);
+  if (attempt.kind === "PAPER" || attempt.kind === "MOCK") {
+    // A paper attempt reads the paper's questions; a mock reads exactly the questions that were answered.
+    const answeredIds = answers.map((a) => a.questionId).filter((id): id is string => !!id);
+    const questions =
+      attempt.kind === "PAPER"
+        ? await db.query<Question>("SELECT * FROM questions WHERE paperId = ? ORDER BY number", [attempt.paperId])
+        : answeredIds.length
+          ? await db.query<Question>("SELECT * FROM questions WHERE id IN (?)", [answeredIds])
+          : [];
+    if (attempt.kind === "MOCK") {
+      // Keep the order the mock had (GA first, then Core), the order the answer rows were written in.
+      const pos = new Map(answeredIds.map((id, i) => [id, i]));
+      questions.sort((x, y) => (pos.get(x.id) ?? 0) - (pos.get(y.id) ?? 0));
+    }
     const answerOf = new Map(answers.map((a) => [a.questionId, a]));
     const rows = questions.filter((q) => answerOf.has(q.id)).map((q) => ({ q, a: answerOf.get(q.id)! }));
 

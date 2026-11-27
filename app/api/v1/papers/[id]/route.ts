@@ -1,6 +1,7 @@
 import { requireUser } from "@/lib/auth/app-auth";
 import { db } from "@/lib/db";
 import type { Question } from "@/lib/db-types";
+import { requireBranchAccess } from "@/lib/payments/razorpay";
 import { handle } from "@/lib/api/http";
 import { getPublishedPaper } from "@/lib/api/published";
 import { publicQuestion } from "@/lib/api/serializers";
@@ -10,6 +11,7 @@ import { publicQuestion } from "@/lib/api/serializers";
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/papers/[id]">) => {
   const user = await requireUser(req);
   const paper = await getPublishedPaper((await ctx.params).id);
+  await requireBranchAccess(user.id, paper.branchCode);
 
   const [questions, bookmarks] = await Promise.all([
     db.query<Question>("SELECT * FROM questions WHERE paperId = ? ORDER BY number", [paper.id]),

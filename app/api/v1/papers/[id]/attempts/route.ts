@@ -1,6 +1,7 @@
 import { requireUser } from "@/lib/auth/app-auth";
 import { db, json, newId, transaction } from "@/lib/db";
 import type { Question } from "@/lib/db-types";
+import { requireBranchAccess } from "@/lib/payments/razorpay";
 import { badRequest, handle, readJson } from "@/lib/api/http";
 import { getPublishedPaper } from "@/lib/api/published";
 import { round2, scoreQuestion } from "@/lib/scoring";
@@ -10,6 +11,7 @@ import { submitPaperBody } from "@/lib/validation/api";
 export const POST = handle(async (req, ctx: RouteContext<"/api/v1/papers/[id]/attempts">) => {
   const user = await requireUser(req);
   const paper = await getPublishedPaper((await ctx.params).id);
+  await requireBranchAccess(user.id, paper.branchCode);
   const body = await readJson(req, submitPaperBody);
 
   const questions = await db.query<Question>("SELECT * FROM questions WHERE paperId = ? ORDER BY number", [paper.id]);

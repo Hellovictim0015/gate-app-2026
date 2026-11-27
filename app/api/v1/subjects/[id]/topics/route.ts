@@ -1,12 +1,13 @@
-import { requireUser } from "@/lib/auth/app-auth";
+import { optionalUser } from "@/lib/auth/app-auth";
 import { db } from "@/lib/db";
 import type { Topic } from "@/lib/db-types";
-import { handle, notFound } from "@/lib/api/http";
+import { handle, notFound, readQuery } from "@/lib/api/http";
+import { paginate, pagingQuery } from "@/lib/api/paging";
 
 type TopicRow = Topic & { hasLesson: number; practiceCount: number; pyqCount: number };
 
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/subjects/[id]/topics">) => {
-  const user = await requireUser(req);
+  const user = await optionalUser(req);
   const subject = await db.one<{ id: string; name: string }>(
     `SELECT s.id, s.name FROM subjects s
        JOIN course_sections cs ON cs.id = s.sectionId
@@ -16,7 +17,8 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/subjects/[id]/t
   );
   if (!subject) throw notFound("Subject");
 
-  const topics = await db.query<TopicRow>(
+  const paging = readQuery(req, pagingQuery(50));
+  const { items: topics, pageInfo } = paginate(await db.query<TopicRow>(
     `SELECT t.*,
             EXISTS (SELECT 1 FROM lessons l WHERE l.topicId = t.id) AS hasLesson,
             (SELECT COUNT(*) FROM practice_mcqs m WHERE m.topicId = t.id) AS practiceCount,
@@ -25,19 +27,20 @@ export const GET = handle(async (req, ctx: RouteContext<"/api/v1/subjects/[id]/t
       WHERE t.subjectId = ? AND t.isPublished = 1
       ORDER BY t.\`order\``,
     [subject.id],
-  );
+  ), paging);
 
   // Practice progress per topic, from the user's practice attempts.
-  const progress = topics.length
+  const progress = topics.length && user
     ? await db.query<{ topicId: string; correctCount: number; wrongCount: number }>(
         "SELECT topicId, correctCount, wrongCount FROM attempts WHERE userId = ? AND kind = 'PRACTICE' AND topicId IN (?)",
-        [user.id, topics.map((t) => t.id)],
+        [user?.id, topics.map((t) => t.id)],
       )
     : [];
   const progressOf = new Map(progress.map((a) => [a.topicId, a]));
 
   return Response.json({
     subject: { id: subject.id, name: subject.name },
+    pageInfo,
     topics: topics.map((t) => {
       const p = progressOf.get(t.id);
       return {

@@ -9,12 +9,12 @@ export function CourseForm({
   defaults,
 }: {
   branches: { id: string; code: string; name: string }[];
-  defaults: { id?: string; branchId?: string; examYear?: number; title?: string };
+  defaults: { id?: string; branchId?: string; examYear?: number; title?: string; price?: number };
 }) {
   return (
     <ActionForm action={saveCourse}>
       {(errors) => (
-        <div className="grid items-end gap-3 sm:grid-cols-[1.2fr_110px_1.5fr_auto]">
+        <div className="grid items-end gap-3 sm:grid-cols-[1.2fr_110px_1.5fr_120px_auto]">
           {defaults.id && <input type="hidden" name="id" value={defaults.id} />}
           <Field label="Branch" error={errors.branchId}>
             <select name="branchId" defaultValue={defaults.branchId ?? ""} required className={inputCls}>
@@ -33,6 +33,9 @@ export function CourseForm({
           </Field>
           <Field label="Title" error={errors.title}>
             <input name="title" defaultValue={defaults.title} placeholder="GATE 2027 Mechanical" required className={inputCls} />
+          </Field>
+          <Field label="Price (₹)" error={errors.price} hint="0 = free">
+            <input name="price" type="number" min={0} step={1} defaultValue={defaults.price ?? 999} required className={`${inputCls} font-mono`} />
           </Field>
           <SubmitButton>{defaults.id ? "Save" : "Create course"}</SubmitButton>
         </div>

@@ -26,6 +26,10 @@ const NAV: { group: string; items: { href: string; label: string }[] }[] = [
       { href: "/admin/users", label: "App users" },
     ],
   },
+  {
+    group: "Money",
+    items: [{ href: "/admin/payments", label: "Payments & keys" }],
+  },
 ];
 
 export function SideNav() {

@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "@/lib/db";
 import type { Course, CourseSection, Subject } from "@/lib/db-types";
+import { courseAccess } from "@/lib/payments/razorpay";
 
 type SubjectRow = Subject & { topicCount: number };
 
@@ -13,7 +14,7 @@ export const PUBLISHED_COURSES = `
    WHERE c.isPublished = 1 AND b.isActive = 1`;
 
 /** `{ course }` body of GET /branches/:code/course and GET /courses/:id: sections with their subjects. */
-export async function courseBody(course: CourseWithBranch) {
+export async function courseBody(course: CourseWithBranch, userId: string | null) {
   const sections = await db.query<CourseSection>(
     "SELECT * FROM course_sections WHERE courseId = ? ORDER BY `order`",
     [course.id],
@@ -32,6 +33,7 @@ export async function courseBody(course: CourseWithBranch) {
       branch: { code: course.branchCode, name: course.branchName },
       examYear: course.examYear,
       title: course.title,
+      access: await courseAccess(userId, course),
       subjectCount: subjects.length,
       sections: sections.map((s) => ({
         id: s.id,

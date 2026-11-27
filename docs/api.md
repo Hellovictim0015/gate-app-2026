@@ -434,3 +434,20 @@ Exactly one parameter. **204** on success, `404` if there was no such bookmark.
 
 - **v1** (2026-10-21): first version.
 - 2026-10-21: papers have `shift` (`FULL` / `MORNING` / `AFTERNOON`) instead of `session`; added `GET /courses` and `GET /courses/:id`.
+
+
+## Payments (Razorpay)
+
+Keys are saved by an admin in **Admin → Payments** (stored encrypted, never sent to the app except the public key id).
+While payments are OFF, or a course price is 0, every course stays open.
+
+- Prices are in **paise** on `courses.price` (default 99900 = ₹999), edited per course on the Courses page or for all
+  courses on the Payments page.
+- `GET /courses`, `GET /courses/:id`, `GET /branches/:code/course` include `access: { price, currency, paid, owned, locked }`.
+- `POST /courses/:id/order` → `{ keyId, orderId, amount, currency, name, description }` (price taken from the database).
+  Errors: `409 FREE_COURSE`, `409 ALREADY_OWNED`, `503 PAYMENTS_OFF`, `502 GATEWAY_ERROR`.
+- `POST /payments/verify` body `{ razorpayOrderId, razorpayPaymentId, razorpaySignature }`. The server checks
+  `HMAC_SHA256(orderId|paymentId, keySecret)` and only then grants the course.
+- `POST /payments/razorpay/webhook` (public, signed with the webhook secret): backup for `payment.captured` / `order.paid`.
+- Locked content (`/topics/:id/lesson`, `/practice`, `/practice/summary`, `/pyqs`, `POST /practice/answers`) answers
+  `402 PAYMENT_REQUIRED` with `details: { courseId, price }` until the course is bought. PYQ papers and mock tests are free.

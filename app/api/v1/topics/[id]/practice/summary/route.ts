@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { handle } from "@/lib/api/http";
 import { getPracticeAttempt } from "@/lib/api/practice";
 import { getPublishedTopic } from "@/lib/api/published";
+import { requireTopicAccess } from "@/lib/payments/razorpay";
 
 const LEVELS = ["EASY", "MEDIUM", "HARD"] as const;
 
@@ -11,6 +12,7 @@ type AnswerRow = { isCorrect: boolean | null; timeTakenSec: number | null; diffi
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/topics/[id]/practice/summary">) => {
   const user = await requireUser(req);
   const topic = await getPublishedTopic((await ctx.params).id);
+  await requireTopicAccess(user.id, topic.id);
 
   const [available, attempt] = await Promise.all([
     db.query<{ difficulty: string; n: number }>(

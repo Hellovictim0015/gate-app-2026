@@ -16,11 +16,16 @@ const envSchema = z.object({
     .regex(/^\d{6}$/, "OTP_DEV_CODE must be 6 digits")
     .optional()
     .or(z.literal("").transform(() => undefined)),
-  SMS_PROVIDER: z.enum(["console"]).default("console"),
+  SMS_PROVIDER: z.enum(["console", "fast2sms_whatsapp"]).default("console"),
   SMS_API_KEY: z.string().optional(),
+  // Approved Fast2SMS WhatsApp template id for the OTP message.
+  FAST2SMS_MESSAGE_ID: z.string().optional().or(z.literal("").transform(() => undefined)),
 
   // Admin panel
   ADMIN_SESSION_SECRET: z.string().min(32, "ADMIN_SESSION_SECRET must be at least 32 characters"),
+
+  // Encrypts secrets saved from the admin panel (Razorpay keys). Falls back to JWT_SECRET when empty.
+  SETTINGS_ENCRYPTION_KEY: z.string().min(16).optional().or(z.literal("").transform(() => undefined)),
 
   // Uploads
   UPLOAD_PUBLIC_PATH: z.string().default("/uploads"),

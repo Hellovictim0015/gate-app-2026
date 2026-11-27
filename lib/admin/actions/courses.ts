@@ -8,6 +8,7 @@ import { db, json, newId, transaction } from "@/lib/db";
 import type { Course, CourseSection, Subject, Topic } from "@/lib/db-types";
 import { ActionError, type ActionState, bool, num, runAction, str } from "@/lib/admin/action-state";
 import { lessonBlocks } from "@/lib/validation/content";
+import { toPaise } from "@/lib/payments/money";
 
 const id = z.string().min(1);
 const name = z.string().trim().min(1, "Name is required").max(160);
@@ -19,13 +20,16 @@ const courseSchema = z.object({
   branchId: id,
   examYear: z.number().int().min(2000).max(2100),
   title: z.string().trim().min(2, "Title is required").max(120),
+  price: z.number().min(0, "Price cannot be negative").max(1_000_000, "Price is too high").optional(),
 });
 
 export async function saveCourse(_: ActionState, fd: FormData): Promise<ActionState> {
   let createdId = "";
   const result = await runAction(async () => {
     await requireAdmin();
-    const data = courseSchema.parse({ branchId: str(fd, "branchId"), examYear: num(fd, "examYear"), title: str(fd, "title") });
+    const parsed = courseSchema.parse({ branchId: str(fd, "branchId"), examYear: num(fd, "examYear"), title: str(fd, "title"), price: num(fd, "price") });
+    const { price, ...rest } = parsed;
+    const data = price === undefined ? rest : { ...rest, price: toPaise(price) };
     const courseId = str(fd, "id");
     if (courseId) {
       await db.exec("UPDATE courses SET ? WHERE id = ?", [data, courseId]);

@@ -5,6 +5,7 @@ import { handle, notFound, readJson } from "@/lib/api/http";
 import { getPracticeAttempt, refreshPracticeTotals } from "@/lib/api/practice";
 import { getPublishedTopic } from "@/lib/api/published";
 import { practiceAnswerBody } from "@/lib/validation/api";
+import { requireTopicAccess } from "@/lib/payments/razorpay";
 
 // Records (or replaces) the user's answer to one practice MCQ and reveals the answer.
 export const POST = handle(async (req) => {
@@ -14,6 +15,7 @@ export const POST = handle(async (req) => {
   const mcq = await db.one<PracticeMcq>("SELECT * FROM practice_mcqs WHERE id = ?", [body.mcqId]);
   if (!mcq) throw notFound("Practice question");
   await getPublishedTopic(mcq.topicId);
+  await requireTopicAccess(user.id, mcq.topicId);
 
   const attempt = await getPracticeAttempt(user.id, mcq.topicId, true);
   const isCorrect = body.selectedOption === mcq.correctOption;

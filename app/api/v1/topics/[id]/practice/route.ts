@@ -6,12 +6,14 @@ import { getPracticeAttempt } from "@/lib/api/practice";
 import { getPublishedTopic } from "@/lib/api/published";
 import { publicMcq } from "@/lib/api/serializers";
 import { practiceQuery } from "@/lib/validation/api";
+import { requireTopicAccess } from "@/lib/payments/razorpay";
 
 // Paged practice MCQs. Unanswered items have no answer; answered items include the user's
 // choice plus the correct option and explanation, so the palette can be restored.
 export const GET = handle(async (req, ctx: RouteContext<"/api/v1/topics/[id]/practice">) => {
   const user = await requireUser(req);
   const topic = await getPublishedTopic((await ctx.params).id);
+  await requireTopicAccess(user.id, topic.id);
   const { difficulty, page, pageSize } = readQuery(req, practiceQuery);
 
   const levelSql = difficulty !== "ALL" ? "AND difficulty = ?" : "";

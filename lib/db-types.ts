@@ -6,7 +6,7 @@ import type { PaperShift } from "@/lib/shifts";
 export type QuestionSection = "GA" | "CORE";
 export type QuestionType = "MCQ" | "MSQ" | "NAT";
 export type Difficulty = "EASY" | "MEDIUM" | "HARD";
-export type AttemptKind = "PAPER" | "PRACTICE";
+export type AttemptKind = "PAPER" | "PRACTICE" | "MOCK";
 export type AttemptStatus = "IN_PROGRESS" | "SUBMITTED";
 
 export interface Branch {
@@ -84,6 +84,8 @@ export interface Course {
   branchId: string;
   examYear: number;
   title: string;
+  /** Price in paise (100 paise = ₹1). 0 means free. */
+  price: number;
   isPublished: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -142,7 +144,9 @@ export interface Attempt {
   kind: AttemptKind;
   status: AttemptStatus;
   paperId: string | null;
+  mockTestId: string | null;
   topicId: string | null;
+  title: string | null;
   score: number;
   maxScore: number;
   correctCount: number;

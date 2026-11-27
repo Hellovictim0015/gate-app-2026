@@ -8,6 +8,7 @@ import { PageShell } from "@/components/admin/page-shell";
 import { ActionButton } from "@/components/admin/forms";
 import { Badge, Card, Empty, LinkButton, PageHeader, PublishedBadge, Table } from "@/components/admin/ui";
 import { CourseForm } from "./course-form";
+import { PriceForm } from "./price-form";
 
 export const metadata: Metadata = { title: "Courses" };
 
@@ -54,6 +55,7 @@ async function Courses() {
             <tr>
               <th>Course</th>
               <th>Status</th>
+              <th>Price</th>
               <th className="text-right">Sections</th>
               <th className="text-right">Subjects</th>
               <th className="text-right">Topics</th>
@@ -74,6 +76,9 @@ async function Courses() {
                   </td>
                   <td>
                     <PublishedBadge published={c.isPublished} />
+                  </td>
+                  <td>
+                    <PriceForm id={c.id} rupees={c.price / 100} />
                   </td>
                   <td className="text-right font-mono">{c.sectionCount}</td>
                   <td className="text-right font-mono">{c.subjectCount}</td>

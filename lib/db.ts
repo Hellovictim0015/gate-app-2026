@@ -57,9 +57,11 @@ function pool(): Pool {
  * Creates the database and tables (and the first admin) once per server process, before the first query.
  * A failure is not cached, so fixing .env and reloading retries it.
  */
+let lastScan = 0;
 function ready(): Promise<void> {
   // In development a new migration file is picked up without restarting the server.
-  if (process.env.NODE_ENV !== "production") {
+  if (process.env.NODE_ENV !== "production" && Date.now() - lastScan > 2000) {
+    lastScan = Date.now();
     const files = migrationFiles().join(",");
     if (globalForDb.dbReadyFor !== files) {
       globalForDb.dbReady = undefined;
