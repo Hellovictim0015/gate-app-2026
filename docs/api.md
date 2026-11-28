@@ -1,4 +1,4 @@
-# Prashn mobile API — v1
+# GateX mobile API — v1
 
 **This file is the single source of truth for the API the Flutter app calls.** Update it in the same commit as any change under `app/api/v1/`.
 

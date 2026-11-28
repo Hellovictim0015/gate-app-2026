@@ -9,7 +9,11 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
       <aside className="bg-navy text-white lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
         <div className="flex items-center justify-between gap-3 px-5 py-5">
           <div>
-            <p className="text-lg font-extrabold tracking-tight">Prashn</p>
+            <div className="flex items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/gatex-logo.png" alt="" width={30} height={30} className="size-[30px] rounded-full" />
+              <p className="text-lg font-extrabold tracking-tight">GateX</p>
+            </div>
             <p className="font-mono text-[11px] font-bold text-yellow">ADMIN</p>
           </div>
         </div>

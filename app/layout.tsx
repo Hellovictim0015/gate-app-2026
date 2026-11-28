@@ -15,8 +15,8 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Prashn Admin", template: "%s · Prashn Admin" },
-  description: "Content and users admin for the Prashn GATE app",
+  title: { default: "GateX Admin", template: "%s · GateX Admin" },
+  description: "Content and users admin for the GateX GATE app",
   robots: { index: false, follow: false },
 };
 

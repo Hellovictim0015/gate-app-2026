@@ -74,17 +74,21 @@ export default function PrivacyPolicyPage() {
 
       <h2>How long we keep it</h2>
       <p>
-        We keep your account and test history while your account is active. If you ask us to delete your account, we delete your profile,
-        results and activity. Purchase and payment records may be kept for as long as tax and accounting laws require.
+        We keep your account and test history while your account is active. When you delete your account, we delete your profile, results,
+        activity and course purchases. Payment records held by Razorpay are kept by Razorpay for as long as the law requires.
       </p>
 
       <h2>Your choices: access and deletion</h2>
       <p>
-        You can ask to see, correct or delete your data, or to delete your account, by emailing{" "}
+        You can delete your account yourself in the app (Profile, then Delete account) or follow the steps on our{" "}
+        <a className="font-semibold text-accent underline" href="/delete-account">
+          delete account page
+        </a>
+        . To see or correct your data, or if you cannot open the app, email{" "}
         <a className="font-semibold text-accent underline" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}
         </a>{" "}
-        and include your registered mobile number. We act on deletion requests within 30 days.
+        and include your registered mobile number. We act on email requests within 30 days.
       </p>
 
       <h2>Children</h2>

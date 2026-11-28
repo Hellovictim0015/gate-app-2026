@@ -14,6 +14,7 @@ export const SITE_LINKS = {
   contact: "/contact",
   privacy: "/privacy-policy",
   terms: "/terms",
+  deleteAccount: "/delete-account",
   download: "/#download",
 } as const;
 
@@ -55,14 +56,9 @@ export function ArrowIcon() {
 export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
   return (
     <span className="flex items-center gap-2.5">
-      <span
-        className={`flex size-[42px] items-center justify-center rounded-xl text-[19px] font-extrabold ${
-          tone === "dark" ? "bg-yellow text-navy" : "bg-accent text-white"
-        }`}
-      >
-        प्र
-      </span>
-      <span className="text-[22px] font-extrabold tracking-[-0.02em]">Prashn</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/gatex-logo.png" alt="" width={42} height={42} className="size-[42px] rounded-full" />
+      <span className="text-[22px] font-extrabold tracking-[-0.02em]">GateX</span>
     </span>
   );
 }
@@ -176,6 +172,7 @@ const FOOTER_COLUMNS = [
     links: [
       { href: SITE_LINKS.privacy, label: "Privacy Policy" },
       { href: SITE_LINKS.terms, label: "Terms of Use" },
+      { href: SITE_LINKS.deleteAccount, label: "Delete account" },
     ],
   },
 ];
@@ -206,7 +203,7 @@ export function SiteFooter() {
         </div>
         <div className="h-px bg-[#232B5C]" />
         <div className="flex flex-wrap justify-between gap-3 text-[13px] text-[#9AA0C8]">
-          <span>© 2026 Prashn. All rights reserved.</span>
+          <span>© 2026 GateX. All rights reserved.</span>
           <span>Not affiliated with IISc, the IITs or the GATE organising institute.</span>
         </div>
       </div>

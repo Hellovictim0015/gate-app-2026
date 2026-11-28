@@ -1,6 +1,6 @@
-# Prashn admin + API
+# GateX admin + API
 
-Backend and admin panel for **Prashn**, the GATE previous-year-papers and prep app.
+Backend and admin panel for **GateX**, the GATE previous-year-papers and prep app.
 
 - **Mobile API** at `/api/v1`. The contract the Flutter app codes against is [docs/api.md](docs/api.md).
 - **Admin panel** at `/admin` (email + password, separate from app users).

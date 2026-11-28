@@ -43,6 +43,14 @@ export default function TermsPage() {
         </li>
       </ul>
 
+      <h2>Payments outside Google Play</h2>
+      <p>
+        Courses in GateX are paid for through Razorpay, our own payment provider. They are not purchased through Google Play Billing, and
+        Google is not a party to the sale. Your payment, receipt and any payment problem are handled between you, Razorpay and us. If
+        Google Play&apos;s rules about in-app payments change or apply to the app, we may change how courses are sold; any course you
+        already bought stays yours.
+      </p>
+
       <h2>Acceptable use</h2>
       <ul>
         <li>Do not copy, resell, share or publish the app&apos;s content, or build another product from it.</li>

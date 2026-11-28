@@ -19,7 +19,7 @@ export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
             <span className="text-yellow">Every answer.</span>
           </h1>
           <p className="mt-4 max-w-sm text-[15px] text-[#B9BEDA]">
-            Manage previous-year papers, prep courses, lessons and practice questions for the Prashn app.
+            Manage previous-year papers, prep courses, lessons and practice questions for the GateX app.
           </p>
         </div>
         <div className="relative flex flex-wrap gap-2">

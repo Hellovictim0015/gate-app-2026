@@ -10,6 +10,14 @@ export const GET = handle(async (req) => {
   return Response.json({ user: publicUser(user) });
 });
 
+// Deletes the signed-in user's account. Attempts, answers, bookmarks, orders and purchases go with it (FK cascade).
+export const DELETE = handle(async (req) => {
+  const user = await requireUser(req);
+  await db.exec("DELETE FROM otp_requests WHERE phone = ?", [user.phone]);
+  await db.exec("DELETE FROM users WHERE id = ?", [user.id]);
+  return new Response(null, { status: 204 });
+});
+
 export const PATCH = handle(async (req) => {
   const user = await requireUser(req);
   const body = await readJson(req, updateMeBody);

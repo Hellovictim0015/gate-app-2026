@@ -11,7 +11,7 @@ import {
 } from "./_components/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Prashn — GATE previous year papers" },
+  title: { absolute: "GateX — GATE previous year papers" },
   description:
     "Every GATE paper from the last 10 years in one app. Solve full 65-question papers for all 30 GATE papers and prepare for GATE 2027 with visual lessons and 100 MCQs per topic.",
   robots: { index: true, follow: true },
@@ -306,10 +306,9 @@ function PhoneMockup() {
         <div className="flex size-full flex-col overflow-hidden rounded-[36px] bg-bg">
           <div className="flex flex-col gap-2.5 rounded-b-[22px] bg-yellow px-4 pt-[22px] pb-[18px]">
             <div className="flex items-center gap-2">
-              <span className="flex size-[26px] items-center justify-center rounded-lg bg-accent text-xs font-extrabold text-white">
-                प्र
-              </span>
-              <span className="text-sm font-extrabold">Prashn</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/gatex-logo.png" alt="" width={26} height={26} className="size-[26px] rounded-full" />
+              <span className="text-sm font-extrabold">GateX</span>
             </div>
             <span className="text-lg leading-[1.15] font-extrabold tracking-[-0.02em]">
               Every GATE paper.
