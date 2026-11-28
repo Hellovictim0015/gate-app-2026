@@ -5,6 +5,7 @@ import type { OtpRequest } from "@/lib/db-types";
 import { env, isProduction } from "@/lib/env";
 import { ApiError } from "@/lib/api/http";
 import { getSmsSender } from "./sms";
+import { REVIEW_CODE, isReviewPhone } from "./review-account";
 
 export const OTP_TTL_SEC = 10 * 60;
 export const OTP_RESEND_AFTER_SEC = 30;
@@ -19,6 +20,8 @@ function sameHash(a: string, b: string) {
 }
 
 export async function sendOtp(phone: string) {
+  // The Play review demo number needs no message: it signs in with a fixed code.
+  if (isReviewPhone(phone)) return { expiresInSec: OTP_TTL_SEC, resendAfterSec: OTP_RESEND_AFTER_SEC };
   const latest = await db.one<OtpRequest>("SELECT * FROM otp_requests WHERE phone = ? ORDER BY createdAt DESC LIMIT 1", [
     phone,
   ]);
@@ -50,6 +53,10 @@ export async function sendOtp(phone: string) {
 
 /** Throws ApiError on any failure; returns normally when the code is accepted. */
 export async function verifyOtp(phone: string, code: string) {
+  if (isReviewPhone(phone)) {
+    if (code === REVIEW_CODE) return;
+    throw new ApiError(400, "OTP_INVALID", "Incorrect code", { attemptsLeft: OTP_MAX_ATTEMPTS });
+  }
   const req = await db.one<OtpRequest>(
     "SELECT * FROM otp_requests WHERE phone = ? AND consumedAt IS NULL ORDER BY createdAt DESC LIMIT 1",
     [phone],
