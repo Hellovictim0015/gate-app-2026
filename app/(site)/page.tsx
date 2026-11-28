@@ -9,6 +9,7 @@ import {
   SiteFooter,
   SiteNav,
 } from "./_components/site";
+import { PAPERS } from "./_components/papers";
 
 export const metadata: Metadata = {
   title: { absolute: "GateX — GATE previous year papers" },
@@ -17,38 +18,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const PAPERS: [string, string][] = [
-  ["AE", "Aerospace"],
-  ["AG", "Agricultural"],
-  ["AR", "Architecture & Planning"],
-  ["BM", "Biomedical"],
-  ["BT", "Biotechnology"],
-  ["CE", "Civil"],
-  ["CH", "Chemical"],
-  ["CS", "Computer Science & IT"],
-  ["CY", "Chemistry"],
-  ["DA", "Data Science & AI"],
-  ["EC", "Electronics & Comm."],
-  ["EE", "Electrical"],
-  ["ES", "Environmental Science"],
-  ["EY", "Ecology & Evolution"],
-  ["GE", "Geomatics"],
-  ["GG", "Geology & Geophysics"],
-  ["IN", "Instrumentation"],
-  ["MA", "Mathematics"],
-  ["ME", "Mechanical"],
-  ["MN", "Mining"],
-  ["MT", "Metallurgical"],
-  ["NM", "Naval Arch. & Marine"],
-  ["PE", "Petroleum"],
-  ["PH", "Physics"],
-  ["PI", "Production & Industrial"],
-  ["ST", "Statistics"],
-  ["TF", "Textile & Fibre"],
-  ["XE", "Engineering Sciences"],
-  ["XH", "Humanities & Social Sci."],
-  ["XL", "Life Sciences"],
-];
 
 const PHONE_BRANCHES: [string, string][] = [
   ["ME", "Mechanical"],

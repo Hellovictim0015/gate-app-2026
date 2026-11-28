@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 
 // Shared parts of the public marketing site (website-design/README.md "Shared parts").
 
-// TODO: swap for the real Play Store listing and Google's official badge before going live.
-export const PLAY_STORE_URL = "#download";
+// The app on Google Play. Every download button and the QR code point here.
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.techbytex.gatex";
 
 export const SITE_LINKS = {
   home: "/",
@@ -15,7 +15,7 @@ export const SITE_LINKS = {
   privacy: "/privacy-policy",
   terms: "/terms",
   deleteAccount: "/delete-account",
-  download: "/#download",
+  download: PLAY_STORE_URL,
 } as const;
 
 export function PlayIcon({ size }: { size: number }) {
@@ -68,6 +68,8 @@ export function PlayStoreButton({ size = "md" }: { size?: "md" | "lg" }) {
   return (
     <a
       href={PLAY_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       className={`inline-flex items-center gap-3 rounded-2xl bg-ink text-white transition-colors hover:bg-navy-2 ${
         lg ? "h-16 pr-6 pl-5" : "h-[60px] pr-[22px] pl-[18px]"
       }`}
@@ -131,6 +133,8 @@ export function SiteNav() {
       </div>
       <a
         href={SITE_LINKS.download}
+        target="_blank"
+        rel="noopener noreferrer"
         className="flex h-[46px] items-center gap-2 rounded-xl bg-ink px-[18px] text-sm font-bold text-white transition-colors hover:bg-navy-2"
       >
         <svg
