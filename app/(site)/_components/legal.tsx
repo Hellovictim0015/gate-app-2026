@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import { SiteFooter, SiteNav } from "./site";
 
 // Where users write for support, privacy requests and account deletion.
-// TODO: set the real support address before the pages go live.
-export const CONTACT_EMAIL = "support@example.com";
+export const CONTACT_EMAIL = "techbytexsoftware@gmail.com";
 export const LEGAL_UPDATED = "28 November 2026";
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
