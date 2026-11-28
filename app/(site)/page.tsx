@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowIcon,
+  PLAY_STORE_URL,
   PlayStoreButton,
   Ring,
   SITE_LINKS,
@@ -96,9 +97,6 @@ const FAQS = [
     a: "With your mobile number. We send a 6-digit OTP; there is no password to remember.",
   },
 ];
-
-// Placeholder QR pattern from the design, 9 × 9. Replace with the real QR code before going live.
-const QR_PATTERN = "111010111100110001101011101000101011100011101110110010110100011101110100111011101";
 
 const chip = "font-mono text-[13px] font-bold text-[#2A1F06] bg-[#FAD48A] rounded-[10px] px-3 py-2";
 const card = "flex flex-col rounded-[26px] border border-line bg-surface p-[26px] gap-[18px]";
@@ -514,16 +512,17 @@ function DownloadBand() {
           </div>
         </div>
         <div className="relative flex flex-[0_1_220px] flex-col items-center gap-3">
-          <div
-            role="img"
-            aria-label="QR code placeholder"
-            className="grid size-[180px] grid-cols-9 gap-[3px] rounded-3xl bg-surface p-[18px]"
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open GateX on Google Play"
+            className="block size-[180px] rounded-3xl bg-surface p-[14px]"
           >
-            {Array.from(QR_PATTERN, (bit, i) => (
-              <span key={i} className={`aspect-square rounded-[2px] ${bit === "1" ? "bg-ink" : ""}`} />
-            ))}
-          </div>
-          <span className="text-[13px] font-bold text-[#3D2E0B]">Scan to download · [QR placeholder]</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/play-store-qr.svg" alt="QR code: GateX on Google Play" width={152} height={152} className="size-full" />
+          </a>
+          <span className="text-[13px] font-bold text-[#3D2E0B]">Scan to download on Google Play</span>
         </div>
       </div>
     </section>
