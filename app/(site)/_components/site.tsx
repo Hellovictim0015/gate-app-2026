@@ -114,43 +114,56 @@ const NAV = [
   { href: SITE_LINKS.contact, label: "Contact" },
 ];
 
-/** Main nav for pages with a yellow hero (Home, Papers): it sits inside the hero. */
+/** Main nav for pages with a yellow hero (Home, Papers): it sits inside the hero. Links collapse into a menu on phones. */
 export function SiteNav() {
-  return (
-    <nav
-      aria-label="Main"
-      className="relative mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-5"
+  const playButton = (
+    <a
+      href={SITE_LINKS.download}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex h-[46px] items-center gap-2 rounded-xl bg-ink px-[18px] text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-navy-2"
     >
-      <Link href={SITE_LINKS.home} className="text-ink">
-        <Logo />
-      </Link>
-      <div className="flex flex-wrap items-center gap-x-7 gap-y-1 text-[15px] font-semibold">
-        {NAV.map((l) => (
-          <Link key={l.href} href={l.href} className="text-[#2A1F06] hover:text-accent-ink">
-            {l.label}
-          </Link>
-        ))}
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B544" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6 4l13 8-13 8z" />
+      </svg>
+      Get the app
+    </a>
+  );
+  return (
+    <nav aria-label="Main" className="relative z-20 mx-auto max-w-[1200px] px-6 py-5">
+      <div className="flex items-center justify-between gap-4">
+        <Link href={SITE_LINKS.home} className="text-ink">
+          <Logo />
+        </Link>
+        <div className="hidden items-center gap-x-7 text-[15px] font-semibold md:flex">
+          {NAV.map((l) => (
+            <Link key={l.href} href={l.href} className="text-[#2A1F06] hover:text-accent-ink">
+              {l.label}
+            </Link>
+          ))}
+        </div>
+        <div className="hidden md:block">{playButton}</div>
+
+        <details className="group relative md:hidden">
+          <summary
+            aria-label="Menu"
+            className="flex size-[46px] cursor-pointer list-none items-center justify-center rounded-xl bg-ink text-white [&::-webkit-details-marker]:hidden"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path className="group-open:hidden" d="M4 7h16M4 12h16M4 17h16" />
+              <path className="hidden group-open:block" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </summary>
+          <div className="absolute top-[58px] right-0 flex w-[min(327px,calc(100vw-48px))] flex-col gap-1 rounded-2xl bg-surface p-3 shadow-[0_20px_40px_rgba(16,22,51,0.2)]">
+            {NAV.map((l) => (
+              <Link key={l.href} href={l.href} className="rounded-xl px-4 py-3 text-base font-semibold text-ink hover:bg-accent-soft">
+                {l.label}
+              </Link>
+            ))}
+            <div className="p-1 pt-2">{playButton}</div>
+          </div>
+        </details>
       </div>
-      <a
-        href={SITE_LINKS.download}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex h-[46px] items-center gap-2 rounded-xl bg-ink px-[18px] text-sm font-bold text-white transition-colors hover:bg-navy-2"
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#F5B544"
-          strokeWidth="2.2"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M6 4l13 8-13 8z" />
-        </svg>
-        Get the app
-      </a>
     </nav>
   );
 }
@@ -192,15 +205,21 @@ export function SiteFooter() {
               GATE previous year papers and topic-wise preparation for all 30 papers.
             </p>
           </div>
-          <div className="flex flex-wrap gap-12">
+          <div className="flex flex-wrap gap-x-12 gap-y-8">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title} className="flex flex-col gap-3 text-[14.5px]">
                 <span className="text-xs font-bold tracking-[0.08em] text-yellow">{col.title}</span>
-                {col.links.map((l) => (
-                  <Link key={l.href} href={l.href} className="text-[#DDE0F5] hover:text-white">
-                    {l.label}
-                  </Link>
-                ))}
+                {col.links.map((l) =>
+                  l.href.startsWith("http") ? (
+                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-[#DDE0F5] hover:text-white">
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link key={l.href} href={l.href} className="text-[#DDE0F5] hover:text-white">
+                      {l.label}
+                    </Link>
+                  ),
+                )}
               </div>
             ))}
           </div>

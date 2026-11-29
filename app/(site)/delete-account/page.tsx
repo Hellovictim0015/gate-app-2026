@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CONTACT_EMAIL, LegalPage } from "../_components/legal";
 
 export const metadata: Metadata = {
-  title: "Delete your account — GateX",
+  title: { absolute: "Delete your account — GateX" },
   description: "How to delete your GateX account and what happens to your data.",
   robots: { index: true, follow: true },
 };

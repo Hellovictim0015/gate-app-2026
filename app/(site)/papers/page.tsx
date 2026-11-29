@@ -3,7 +3,7 @@ import { InfoPage } from "../_components/info-page";
 import { PAPERS } from "../_components/papers";
 
 export const metadata: Metadata = {
-  title: "GATE previous year papers (PYQ) — GateX",
+  title: { absolute: "GATE previous year papers (PYQ) — GateX" },
   description: "Previous year papers for all 30 GATE papers, with answers and solutions, in the GateX app.",
   robots: { index: true, follow: true },
 };

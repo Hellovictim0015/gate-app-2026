@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { InfoPage } from "../_components/info-page";
 
 export const metadata: Metadata = {
-  title: "About — GateX",
+  title: { absolute: "About — GateX" },
   description: "GateX is a GATE exam preparation app by TechByteX Software Solutions.",
   robots: { index: true, follow: true },
 };

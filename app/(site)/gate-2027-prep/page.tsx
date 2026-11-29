@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { InfoPage } from "../_components/info-page";
 
 export const metadata: Metadata = {
-  title: "GATE 2027 prep course — GateX",
+  title: { absolute: "GATE 2027 prep course — GateX" },
   description: "Topic-wise GATE 2027 preparation: lessons, practice MCQs, previous year questions and mock tests for every branch.",
   robots: { index: true, follow: true },
 };

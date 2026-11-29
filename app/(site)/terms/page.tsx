@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CONTACT_EMAIL, LegalPage } from "../_components/legal";
 
 export const metadata: Metadata = {
-  title: "Terms of Use — GateX",
+  title: { absolute: "Terms of Use — GateX" },
   description: "The rules for using the GateX app and buying its courses.",
   robots: { index: true, follow: true },
 };

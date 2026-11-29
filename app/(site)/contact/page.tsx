@@ -4,7 +4,7 @@ import { CONTACT_EMAIL } from "../_components/legal";
 import { InfoPage } from "../_components/info-page";
 
 export const metadata: Metadata = {
-  title: "Contact — GateX",
+  title: { absolute: "Contact — GateX" },
   description: "Write to the GateX team for help, payment problems or to delete your account.",
   robots: { index: true, follow: true },
 };
