@@ -3,7 +3,17 @@ import { SiteFooter, SiteNav } from "./site";
 
 // Where users write for support, privacy requests and account deletion.
 export const CONTACT_EMAIL = "techbytexsoftware@gmail.com";
-export const LEGAL_UPDATED = "28 November 2026";
+export const LEGAL_UPDATED = "30 November 2026";
+
+// Business details shown on the Contact page (payment providers ask for them).
+// Fill in phone and address; a line left empty is not shown.
+export const BUSINESS = {
+  name: "TechByteX Software Solutions",
+  email: CONTACT_EMAIL,
+  phone: "",
+  address: "",
+  hours: "Monday to Saturday, 10:00 AM to 6:00 PM IST",
+};
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (

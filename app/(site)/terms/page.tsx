@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CONTACT_EMAIL, LegalPage } from "../_components/legal";
 
 export const metadata: Metadata = {
@@ -38,8 +39,16 @@ export default function TermsPage() {
           and we will sort it out.
         </li>
         <li>
-          Because course content is digital and available immediately, purchases are generally not refundable, except where the law
-          requires it or the course cannot be opened because of a fault on our side.
+          Because course content is digital and available immediately, purchases are generally not refundable, except in the cases
+          listed in our{" "}
+          <Link className="font-semibold text-accent underline" href="/refund-policy">
+            Cancellation &amp; Refund Policy
+          </Link>
+          . How a course is delivered is described in the{" "}
+          <Link className="font-semibold text-accent underline" href="/shipping-policy">
+            Shipping &amp; Delivery Policy
+          </Link>
+          .
         </li>
       </ul>
 

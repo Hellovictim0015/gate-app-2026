@@ -18,6 +18,14 @@ export default function AboutPage() {
         The app brings previous year papers for all 30 GATE papers, topic-wise lessons and practice, full-length mock tests and a results
         screen that shows how you are improving, all in one place and for your own branch.
       </p>
+      <h2>What we sell</h2>
+      <p>
+        GateX courses are one-time digital purchases for a branch: previous year papers, mock tests, topic lessons and practice, unlocked
+        inside the app after payment. Browsing papers and the course outline is free. The price of a course is shown in the app before you
+        pay, in Indian rupees, and payments are handled by Razorpay.
+      </p>
+      <h2>Who we are</h2>
+      <p>GateX is run by TechByteX Software Solutions, India. Write to us any time from the Contact page.</p>
       <p>
         GateX is not affiliated with or endorsed by the organising institutes of GATE. Question papers are used for educational
         preparation.

@@ -14,6 +14,8 @@ export const SITE_LINKS = {
   contact: "/contact",
   privacy: "/privacy-policy",
   terms: "/terms",
+  refund: "/refund-policy",
+  shipping: "/shipping-policy",
   deleteAccount: "/delete-account",
   download: PLAY_STORE_URL,
 } as const;
@@ -189,6 +191,8 @@ const FOOTER_COLUMNS = [
     links: [
       { href: SITE_LINKS.privacy, label: "Privacy Policy" },
       { href: SITE_LINKS.terms, label: "Terms of Use" },
+      { href: SITE_LINKS.refund, label: "Cancellation & Refund" },
+      { href: SITE_LINKS.shipping, label: "Shipping & Delivery" },
       { href: SITE_LINKS.deleteAccount, label: "Delete account" },
     ],
   },
