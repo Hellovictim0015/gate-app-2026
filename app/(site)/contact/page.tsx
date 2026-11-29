@@ -20,6 +20,7 @@ export default function ContactPage() {
       </p>
       <div className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6 text-[16px]">
         <span className="font-extrabold text-navy">{BUSINESS.name}</span>
+        <span>Operated by {BUSINESS.operator}</span>
         <span>
           Email:{" "}
           <a className={link} href={`mailto:${CONTACT_EMAIL}`}>

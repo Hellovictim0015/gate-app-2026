@@ -232,6 +232,12 @@ export function SiteFooter() {
         <div className="flex flex-wrap justify-between gap-3 text-[13px] text-[#9AA0C8]">
           <span>© 2026 GateX. All rights reserved.</span>
           <span>Not affiliated with IISc, the IITs or the GATE organising institute.</span>
+          <span>
+            Designed &amp; developed by{" "}
+            <a href="https://techbytex.in" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#DDE0F5] hover:text-white">
+              TechByteX
+            </a>
+          </span>
         </div>
       </div>
     </footer>

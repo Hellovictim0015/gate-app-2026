@@ -9,6 +9,7 @@ export const LEGAL_UPDATED = "30 November 2026";
 // Fill in phone and address; a line left empty is not shown.
 export const BUSINESS = {
   name: "TechByteX Software Solutions",
+  operator: "Chandan Bhardwaj",
   email: CONTACT_EMAIL,
   phone: "",
   address: "",
