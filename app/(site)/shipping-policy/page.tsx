@@ -4,6 +4,7 @@ import { CONTACT_EMAIL, LegalPage } from "../_components/legal";
 export const metadata: Metadata = {
   title: { absolute: "Shipping & Delivery Policy — GateX" },
   description: "How GateX courses are delivered: instantly, inside the app, with nothing shipped.",
+  alternates: { canonical: "/shipping-policy" },
   robots: { index: true, follow: true },
 };
 

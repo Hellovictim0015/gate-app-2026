@@ -5,6 +5,7 @@ import { CONTACT_EMAIL, LegalPage } from "../_components/legal";
 export const metadata: Metadata = {
   title: { absolute: "Cancellation & Refund Policy — GateX" },
   description: "When a GateX course purchase can be cancelled or refunded, and how to ask for it.",
+  alternates: { canonical: "/refund-policy" },
   robots: { index: true, follow: true },
 };
 

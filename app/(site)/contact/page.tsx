@@ -6,6 +6,7 @@ import { InfoPage } from "../_components/info-page";
 export const metadata: Metadata = {
   title: { absolute: "Contact — GateX" },
   description: "Write to the GateX team for help, payment problems, refunds or to delete your account.",
+  alternates: { canonical: "/contact" },
   robots: { index: true, follow: true },
 };
 

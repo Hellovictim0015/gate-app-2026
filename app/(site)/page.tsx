@@ -13,7 +13,8 @@ import {
 import { PAPERS } from "./_components/papers";
 
 export const metadata: Metadata = {
-  title: { absolute: "GateX — GATE previous year papers" },
+  title: { absolute: "GateX — GATE Previous Year Papers, Mock Tests & GATE 2027 Preparation" },
+  alternates: { canonical: "/" },
   description:
     "Every GATE paper from the last 10 years in one app. Solve full 65-question papers for all 30 GATE papers and prepare for GATE 2027 with visual lessons and 100 MCQs per topic.",
   robots: { index: true, follow: true },
@@ -108,6 +109,20 @@ const stepText = "m-0 text-[15px] leading-[1.6] text-muted";
 export default function HomePage() {
   return (
     <div className="overflow-x-clip bg-bg text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQS.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }),
+        }}
+      />
       <Hero />
 
       <section className="mx-auto flex max-w-[1200px] flex-col gap-7 px-6 pt-20">
@@ -121,7 +136,7 @@ export default function HomePage() {
           {PAPERS.map(([code, name]) => (
             <Link
               key={code}
-              href={SITE_LINKS.papers}
+              href={`/papers/${code.toLowerCase()}`}
               className="flex h-12 items-center gap-2.5 rounded-full border-2 border-dotted border-accent bg-surface px-4 text-sm font-semibold transition-colors hover:bg-accent-soft"
             >
               <span className="font-mono font-bold text-accent-ink">{code}</span>

@@ -4,6 +4,7 @@ import { InfoPage } from "../_components/info-page";
 export const metadata: Metadata = {
   title: { absolute: "GATE 2027 prep course — GateX" },
   description: "Topic-wise GATE 2027 preparation: lessons, practice MCQs, previous year questions and mock tests for every branch.",
+  alternates: { canonical: "/gate-2027-prep" },
   robots: { index: true, follow: true },
 };
 

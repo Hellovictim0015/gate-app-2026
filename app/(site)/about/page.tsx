@@ -4,6 +4,7 @@ import { InfoPage } from "../_components/info-page";
 export const metadata: Metadata = {
   title: { absolute: "About — GateX" },
   description: "GateX is a GATE exam preparation app by TechByteX Software Solutions.",
+  alternates: { canonical: "/about" },
   robots: { index: true, follow: true },
 };
 
